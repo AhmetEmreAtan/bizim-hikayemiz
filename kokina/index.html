@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<title>Kokinan 🌿</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--red:#d62839;--gold:#e9c46a;--cream:#fff6f0;--paper:#fffaf3;--ink:#5a2340}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:Nunito,"Segoe UI",system-ui,sans-serif;color:var(--cream);min-height:100vh;overflow-x:hidden;
+    background:
+      radial-gradient(900px 500px at 50% -10%, rgba(214,40,57,.35), transparent 60%),
+      radial-gradient(700px 420px at 100% 100%, rgba(233,196,106,.15), transparent 60%),
+      linear-gradient(170deg,#0f1a2e 0%,#1d1b3a 50%,#3a1d3f 100%) fixed;
+  }
+  a.back{position:fixed;top:14px;left:14px;z-index:20;color:#ffd1e0;text-decoration:none;font-weight:600;font-size:14px;
+    background:rgba(20,20,40,.6);padding:7px 14px;border-radius:999px;border:1px solid rgba(255,200,210,.25)}
+  a.back:hover{border-color:var(--gold)}
+  .snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+  @keyframes fall{to{transform:translate(var(--drift),110vh)}}
+  .fx{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+  .fx span{position:absolute;animation:pop 1.5s ease-out forwards}
+  @keyframes pop{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(var(--r));opacity:0}}
+
+  main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:64px 20px 50px;text-align:center}
+  h1{font-family:"Dancing Script",cursive;font-size:clamp(44px,8vw,68px);margin:0;
+    background:linear-gradient(90deg,#fff,#ffd6a5 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{margin:8px auto 0;max-width:560px;color:#f1dbe4;line-height:1.6}
+  .layout{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;margin-top:26px;text-align:left}
+  .plant{position:relative}
+  svg{width:100%;max-width:440px;display:block;margin:0 auto;overflow:visible;filter:drop-shadow(0 20px 30px rgba(0,0,0,.4))}
+  .berry{cursor:pointer;transition:transform .25s;transform-box:fill-box;transform-origin:center}
+  .berry:hover,.berry:focus-visible{transform:scale(1.18);outline:none}
+  .berry .glow{opacity:0;transition:opacity .3s}
+  .berry:not(.found) .glow{animation:pulse 2.2s ease-in-out infinite}
+  .berry:not(.found):nth-of-type(2n) .glow{animation-delay:-1.1s}
+  @keyframes pulse{50%{opacity:.55}}
+  .berry.found{cursor:default}
+  .berry.found .main{fill:#ff4d5e}
+  .tap{color:#ffd6a5;font-size:14px;text-align:center;margin-top:6px}
+
+  .panel{background:rgba(255,255,255,.07);border:1px solid rgba(255,214,165,.25);border-radius:22px;padding:22px 22px 18px}
+  .panel h2{font-family:"Dancing Script",cursive;font-size:36px;margin:0;color:#ffd6a5}
+  .progress{font-size:14px;color:#e9d3dc;margin:2px 0 14px}
+  .bar{height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:16px}
+  .bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .5s}
+  ol{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  li{display:flex;gap:12px;align-items:center;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.06);
+    font-size:15.5px;line-height:1.35;animation:in .5s ease both}
+  li .dot{flex:none;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff7a85,#b5121b);box-shadow:0 0 10px rgba(255,60,80,.6)}
+  li.empty{color:#a993a6;font-style:italic;background:rgba(255,255,255,.03)}
+  li.empty .dot{background:rgba(255,255,255,.15);box-shadow:none}
+  @keyframes in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+
+  .final{display:none;margin:40px auto 0;max-width:680px;background:var(--paper);color:var(--ink);border-radius:8px;
+    padding:clamp(24px,5vw,44px);box-shadow:0 30px 70px rgba(0,0,0,.45);position:relative}
+  .final.show{display:block;animation:in2 .9s ease both}
+  @keyframes in2{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+  .final::before{content:"🌿";position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:40px}
+  .final h3{font-family:"Dancing Script",cursive;font-size:clamp(32px,5vw,42px);margin:6px 0 10px;color:#a3122a}
+  .final p{font-size:17px;line-height:1.7;margin:0 0 10px}
+  .final .sign{font-family:"Dancing Script",cursive;font-size:30px;text-align:right;color:#a3122a;margin:8px 0 0}
+  .ny{margin-top:34px;display:inline-flex;flex-wrap:wrap;justify-content:center;gap:10px}
+  .ny div{min-width:78px;padding:12px 10px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,214,165,.25)}
+  .ny b{display:block;font-size:30px;font-variant-numeric:tabular-nums}
+  .ny small{color:#e9d3dc}
+  .nyt{margin-top:30px;color:#ffd6a5;font-weight:600}
+  @media (max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}.layout>*{min-width:0}}
+  @media (max-width:420px){.ny{gap:7px}.ny div{min-width:64px;padding:10px 6px}.ny b{font-size:24px}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="back" href="../">← Ana ekran</a>
+<div class="snow" aria-hidden="true"></div>
+<div class="fx" aria-hidden="true"></div>
+
+<main>
+  <h1>Sana bir kokina <span style="color:#fff">🌿</span></h1>
+  <p class="lead">Yeni yılda şans getirsin diye… Ama bu kokinanın her kırmızı tanesinde
+    2027 için sana bir dileğim saklı. Tanelere dokun, hepsini bul.</p>
+
+  <div class="layout">
+    <div class="plant">
+      <svg id="kokina" viewBox="0 0 400 470" role="img" aria-label="Kırmızı taneli kokina"></svg>
+      <div class="tap" id="tap">✨ Parlayan tanelere dokun</div>
+    </div>
+    <div class="panel">
+      <h2>2027 dileklerim</h2>
+      <div class="progress" id="progress"></div>
+      <div class="bar"><b id="bar"></b></div>
+      <ol id="list"></ol>
+    </div>
+  </div>
+
+  <!-- ✍️ Son kart: istersen kendi cümlelerinle değiştir -->
+  <article class="final" id="final">
+    <h3>Mutlu yıllar sevgilim</h3>
+    <p>Kokina şans getirirmiş derler. Benim en büyük şansım zaten sensin.</p>
+    <p>2026 bize “neden olmasın?” dedirtti; 2027'de aileler tanışacak, yüzükler takılacak,
+      İstanbul'da kapımızın önüne aynı ayakkabılar dizilecek. Bütün dileklerimin içinde sen varsın.</p>
+    <div class="sign">— Ahmet</div>
+  </article>
+
+  <div class="nyt" id="nyt">Yeni yıla kalan</div>
+  <div class="ny" id="ny"></div>
+</main>
+
+<script>
+  // ---- Dilekler (her biri bir kırmızı tane) — istediğin gibi değiştir ----
+  const WISHES = [
+    '9 Ocak\'ta ailenle tanışmamız çok güzel geçsin 👨‍👩‍👧',
+    '10 Ocak\'ta doğum gününde yanında olayım 🎂',
+    'Mesleğinde istediğin her şey olsun, fizyoterapist hanım 🩺',
+    '29 Mayıs\'ta parmağına yüzüğü ben takayım 💍',
+    'Ekim\'de el ele “evet” diyelim 👰🤵',
+    'İstanbul\'daki yuvamız sıcacık olsun 🏠',
+    'Mesafeler bitsin, her sabah aynı yerde uyanalım ☀️',
+    'Bol kahkaha, bol sağlık, bol biz ❤',
+  ];
+  const NEW_YEAR = new Date(2027, 0, 1, 0, 0, 0);
+
+  /* ---------- Kokina çizimi (SVG) ---------- */
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.getElementById('kokina');
+  const el = (tag, attrs, parent = svg) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+  svg.innerHTML = `
+    <defs>
+      <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#52b788"/><stop offset="1" stop-color="#1b4332"/></linearGradient>
+      <radialGradient id="berry" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#ff7a85"/><stop offset=".6" stop-color="#d62839"/><stop offset="1" stop-color="#8d0f1a"/></radialGradient>
+      <radialGradient id="halo"><stop offset="0" stop-color="#ffd6a5" stop-opacity=".9"/><stop offset="1" stop-color="#ffd6a5" stop-opacity="0"/></radialGradient>
+      <linearGradient id="ribbon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e63946"/><stop offset="1" stop-color="#a4161a"/></linearGradient>
+    </defs>`;
+  const base = { x: 200, y: 392 };
+  const BR = [
+    { a: -56, len: 175 }, { a: -36, len: 245 }, { a: -17, len: 300 }, { a: 0, len: 325 },
+    { a: 17, len: 295 }, { a: 36, len: 250 }, { a: 55, len: 180 },
+  ];
+  const rad = d => d * Math.PI / 180;
+  const stems = BR.map((b, i) => {
+    const e = { x: base.x + Math.sin(rad(b.a)) * b.len, y: base.y - Math.cos(rad(b.a)) * b.len };
+    const bend = (i % 2 ? 1 : -1) * 18;
+    const c = { x: (base.x + e.x) / 2 + Math.cos(rad(b.a)) * bend, y: (base.y + e.y) / 2 + Math.sin(rad(b.a)) * bend };
+    return { ...b, e, c, at(t) { const u = 1 - t; return { x: u * u * base.x + 2 * u * t * c.x + t * t * e.x, y: u * u * base.y + 2 * u * t * c.y + t * t * e.y }; } };
+  });
+  const gStems = el('g', { stroke: '#2d6a4f', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' });
+  stems.forEach(s => el('path', { d: `M${base.x},${base.y} Q${s.c.x},${s.c.y} ${s.e.x},${s.e.y}` }, gStems));
+
+  // Yapraklar (kokina yaprakları sivri uçlu, taneler yaprağın ortasında durur)
+  const gLeaves = el('g', {});
+  const leafSpots = [];
+  stems.forEach((s, si) => {
+    [0.38, 0.55, 0.72, 0.88, 1].forEach((t, k) => {
+      const p = s.at(t), side = k % 2 ? 1 : -1, ang = s.a + (t === 1 ? 0 : side * 38);
+      const L = t === 1 ? 58 : 50 - k * 2;
+      const g = el('g', { transform: `translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) rotate(${ang})` }, gLeaves);
+      el('path', { d: `M0,0 C14,-12 14,-${L * .7} 0,-${L} C-14,-${L * .7} -14,-12 0,0Z`, fill: 'url(#leaf)' }, g);
+      el('path', { d: `M0,-3 L0,-${L - 6}`, stroke: 'rgba(255,255,255,.25)', 'stroke-width': 1.2 }, g);
+      const mid = { x: p.x + Math.sin(rad(ang)) * L * .5, y: p.y - Math.cos(rad(ang)) * L * .5 };
+      leafSpots.push({ ...mid, si, k });
+    });
+  });
+
+  // Süs taneleri (dokunulmaz) + dilek taneleri
+  const pick = [[0, 3], [1, 2], [2, 4], [3, 3], [3, 1], [4, 4], [5, 2], [6, 3]];
+  const wishSpots = pick.map(([si, k]) => leafSpots.find(s => s.si === si && s.k === k));
+  const gDeco = el('g', {});
+  leafSpots.forEach((s, i) => {
+    if (wishSpots.includes(s) || i % 3) return;
+    el('circle', { cx: s.x, cy: s.y, r: 5.5, fill: 'url(#berry)' }, gDeco);
+  });
+  const gWish = el('g', {});
+  const berries = wishSpots.map((s, i) => {
+    const g = el('g', { class: 'berry', tabindex: 0, role: 'button', 'aria-label': `${i + 1}. dilek tanesi` }, gWish);
+    el('circle', { class: 'glow', cx: s.x, cy: s.y, r: 22, fill: 'url(#halo)' }, g);
+    el('circle', { cx: s.x - 7, cy: s.y + 5, r: 6, fill: 'url(#berry)' }, g);
+    el('circle', { cx: s.x + 7, cy: s.y + 6, r: 5.5, fill: 'url(#berry)' }, g);
+    el('circle', { class: 'main', cx: s.x, cy: s.y - 2, r: 9, fill: 'url(#berry)' }, g);
+    el('circle', { cx: s.x - 3, cy: s.y - 5, r: 2.4, fill: 'rgba(255,255,255,.75)' }, g);
+    return g;
+  });
+
+  // Kurdele
+  const gR = el('g', {});
+  el('path', { d: 'M186,384 L214,384 L212,404 L188,404Z', fill: 'url(#ribbon)' }, gR);
+  el('path', { d: 'M200,394 C170,360 140,372 150,392 C158,410 186,402 200,394Z', fill: 'url(#ribbon)' }, gR);
+  el('path', { d: 'M200,394 C230,360 260,372 250,392 C242,410 214,402 200,394Z', fill: 'url(#ribbon)' }, gR);
+  el('path', { d: 'M196,398 C186,425 172,440 160,462 L176,458 L180,470 C192,446 200,425 202,402Z', fill: '#c1121f' }, gR);
+  el('path', { d: 'M204,398 C214,425 228,440 240,462 L224,458 L220,470 C208,446 200,425 198,402Z', fill: '#c1121f' }, gR);
+  el('circle', { cx: 200, cy: 395, r: 10, fill: '#e63946', stroke: '#e9c46a', 'stroke-width': 2.5 }, gR);
+  el('path', { d: 'M154,388 C168,372 186,380 196,392', stroke: '#e9c46a', 'stroke-width': 1.5, fill: 'none', opacity: .8 }, gR);
+  el('path', { d: 'M246,388 C232,372 214,380 204,392', stroke: '#e9c46a', 'stroke-width': 1.5, fill: 'none', opacity: .8 }, gR);
+
+  /* ---------- Etkileşim ---------- */
+  const list = document.getElementById('list'), fx = document.querySelector('.fx');
+  const found = [];
+  function renderList() {
+    list.innerHTML = '';
+    found.forEach(i => { const li = document.createElement('li'); li.innerHTML = `<span class="dot"></span><span></span>`; li.lastChild.textContent = WISHES[i]; list.appendChild(li); });
+    for (let k = found.length; k < WISHES.length; k++) {
+      const li = document.createElement('li'); li.className = 'empty'; li.style.animation = 'none';
+      li.innerHTML = '<span class="dot"></span><span>Saklı bir dilek…</span>'; list.appendChild(li);
+    }
+    document.getElementById('progress').textContent = `${found.length} / ${WISHES.length} dilek bulundu`;
+    document.getElementById('bar').style.width = (found.length / WISHES.length * 100) + '%';
+  }
+  function burst(x, y, n = 18, chars = ['✨', '❤', '🌿', '✨']) {
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement('span');
+      s.textContent = chars[i % chars.length];
+      s.style.left = x + 'px'; s.style.top = y + 'px'; s.style.fontSize = 12 + Math.random() * 14 + 'px';
+      const a = Math.random() * Math.PI * 2, r = 50 + Math.random() * (n > 20 ? 280 : 110);
+      s.style.setProperty('--dx', Math.cos(a) * r + 'px'); s.style.setProperty('--dy', Math.sin(a) * r - 40 + 'px');
+      s.style.setProperty('--r', (Math.random() * 90 - 45) + 'deg');
+      fx.appendChild(s); setTimeout(() => s.remove(), 1600);
+    }
+  }
+  function reveal(i) {
+    if (found.includes(i)) return;
+    found.push(i); berries[i].classList.add('found'); berries[i].setAttribute('aria-label', 'Bulunan dilek: ' + WISHES[i]);
+    const r = berries[i].getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2);
+    renderList();
+    if (found.length === WISHES.length) {
+      document.getElementById('tap').textContent = '🎉 Hepsini buldun!';
+      setTimeout(() => {
+        const f = document.getElementById('final'); f.classList.add('show');
+        f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        burst(innerWidth / 2, innerHeight / 2, 46, ['❤', '🎉', '✨', '🌿', '🍒']);
+      }, 700);
+    }
+  }
+  berries.forEach((b, i) => {
+    b.addEventListener('click', () => reveal(i));
+    b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reveal(i); } });
+  });
+  renderList();
+
+  /* ---------- Yeni yıl geri sayımı ---------- */
+  const ny = document.getElementById('ny');
+  function tick() {
+    const ms = NEW_YEAR - new Date();
+    if (ms <= 0) {
+      document.getElementById('nyt').textContent = '';
+      ny.innerHTML = '<div style="padding:14px 22px"><b>🎆 Mutlu yıllar! 🎆</b><small>2027 bizim yılımız</small></div>';
+      return;
+    }
+    const parts = [[Math.floor(ms / 864e5), 'gün'], [Math.floor(ms / 36e5) % 24, 'saat'], [Math.floor(ms / 6e4) % 60, 'dakika'], [Math.floor(ms / 1e3) % 60, 'saniye']];
+    ny.innerHTML = parts.map(([v, l]) => `<div><b>${String(v).padStart(2, '0')}</b><small>${l}</small></div>`).join('');
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---------- Kar ---------- */
+  const snow = document.querySelector('.snow');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) for (let i = 0; i < 45; i++) {
+    const f = document.createElement('i'), s = 2 + Math.random() * 4;
+    Object.assign(f.style, { left: Math.random() * 100 + 'vw', width: s + 'px', height: s + 'px', opacity: .4 + Math.random() * .5,
+      animationDuration: 8 + Math.random() * 10 + 's', animationDelay: -Math.random() * 18 + 's' });
+    f.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+    snow.appendChild(f);
+  }
+</script>
+</body>
+</html>
