@@ -57,10 +57,22 @@
   .btn .ic{font-size:34px;width:58px;height:58px;display:grid;place-items:center;border-radius:16px;background:rgba(255,143,179,.18);flex:none}
   .btn strong{display:block;font-size:20px;font-weight:800}
   .btn small{display:block;color:#e9c9d9;font-size:14px;margin-top:2px}
-  .btn.kokina{border-color:rgba(233,196,106,.4);background:linear-gradient(135deg,rgba(214,40,57,.35),rgba(45,106,79,.3))}
-  .btn.kokina .ic{background:rgba(233,196,106,.2)}
-  .btn.ev{border-color:rgba(255,210,122,.4);background:linear-gradient(135deg,rgba(40,48,100,.55),rgba(255,210,122,.14))}
-  .btn.ev .ic{background:rgba(255,210,122,.18)}
+  nav .sec{font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#f3c6d8;margin:6px 0 -4px;text-align:left}
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-decoration:none;color:var(--cream);text-align:left;
+    padding:14px 14px 13px;border-radius:18px;border:1px solid rgba(255,180,210,.3);
+    background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.04));backdrop-filter:blur(6px);
+    transition:transform .2s, box-shadow .2s, border-color .2s;min-width:0}
+  .tile:hover,.tile:focus-visible{transform:translateY(-3px);border-color:var(--pink);box-shadow:0 12px 28px rgba(255,77,109,.22);outline:none}
+  .tile .ic{font-size:26px;width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:rgba(255,143,179,.18);margin-bottom:6px}
+  .tile strong{font-size:16px;font-weight:800;line-height:1.15}
+  .tile small{font-size:12.5px;color:#e9c9d9;line-height:1.25}
+  .tile.ev{border-color:rgba(255,210,122,.4);background:linear-gradient(135deg,rgba(40,48,100,.55),rgba(255,210,122,.14))}
+  .tile.ev .ic{background:rgba(255,210,122,.18)}
+  .tile.kokina{border-color:rgba(233,196,106,.4);background:linear-gradient(135deg,rgba(214,40,57,.35),rgba(45,106,79,.3))}
+  .tile.kokina .ic{background:rgba(233,196,106,.2)}
+  .tile.bday{border-color:rgba(255,179,107,.45);background:linear-gradient(135deg,rgba(255,77,109,.25),rgba(255,179,107,.18))}
+  .btn.surprise{margin-top:6px}
   .btn.surprise{background:linear-gradient(135deg,#ff4d6d,#ff8fb3);border-color:transparent;box-shadow:0 12px 30px rgba(255,77,109,.35)}
   .btn.surprise .ic{background:rgba(255,255,255,.25);animation:wiggle 2.4s ease-in-out infinite}
   .btn.surprise small{color:#fff0f5}
@@ -89,22 +101,22 @@
     <p class="sub">26 Nisan'da bir “neden olmasın?” ile başladı…</p>
     <div class="counter"><b id="days">—</b> gündür hayatımızdasın</div>
     <nav>
-      <a class="btn" href="oyun/">
-        <span class="ic">🎮</span>
-        <span><strong>Bizim Hikayemiz</strong><small>İki kişilik oyunumuz • bilgisayarda oyna</small></span>
-      </a>
-      <a class="btn" href="tavla/">
-        <span class="ic">🎲</span>
-        <span><strong>Tavla</strong><small>Online ya da aynı cihazda • düşeş bekliyoruz</small></span>
-      </a>
-      <a class="btn ev" href="ev/">
-        <span class="ic">🏠</span>
-        <span><strong>Bizim Ev</strong><small>Aralık boyunca her gün bir pencere aç</small></span>
-      </a>
-      <a class="btn kokina" href="kokina/">
-        <span class="ic">🌿</span>
-        <span><strong>Kokinan</strong><small>Yeni yılda şans getirsin • içinde dileklerim var</small></span>
-      </a>
+      <h2 class="sec">Oyunlarımız 🎮</h2>
+      <div class="tiles">
+        <a class="tile" href="oyun/"><span class="ic">🎮</span><strong>Bizim Hikayemiz</strong><small>İki kişilik macera</small></a>
+        <a class="tile" href="tavla/"><span class="ic">🎲</span><strong>Tavla</strong><small>Düşeş bekliyoruz</small></a>
+        <a class="tile" href="tanis/"><span class="ic">🧠</span><strong>Kim Kimi Tanıyor?</strong><small>Online soru oyunu</small></a>
+        <a class="tile" href="isimsehir/"><span class="ic">📝</span><strong>İsim Şehir</strong><small>Harf çek, yaz, kazan</small></a>
+      </div>
+      <h2 class="sec">Sana 💌</h2>
+      <div class="tiles">
+        <a class="tile ev" href="ev/"><span class="ic">🏠</span><strong>Bizim Ev</strong><small>Her gün bir pencere</small></a>
+        <a class="tile kokina" href="kokina/"><span class="ic">🌿</span><strong>Kokinan</strong><small>Yeni yıl dileklerim</small></a>
+        <a class="tile bday" href="dogumgunu/"><span class="ic">🎂</span><strong>Doğum Günün</strong><small id="bdaySmall">10 Ocak'ta açılıyor</small></a>
+        <a class="tile" href="mektuplar/"><span class="ic">💌</span><strong>Mektup Kutun</strong><small>"…olduğunda aç"</small></a>
+        <a class="tile" href="harita/"><span class="ic">🗺️</span><strong>Haritamız</strong><small>Bizim zaman tünelimiz</small></a>
+        <a class="tile" href="kuponlar/"><span class="ic">🎟️</span><strong>Kupon Defterin</strong><small>Ciğer, masaj, haklısın…</small></a>
+      </div>
       <a class="btn surprise" href="surpriz/">
         <span class="ic">🎁</span>
         <span><strong>Sürpriz</strong><small>Sana küçük bir şey hazırladım…</small></span>
@@ -118,6 +130,10 @@
   const start = new Date(2026, 3, 26);
   const today = new Date(); today.setHours(0, 0, 0, 0);
   document.getElementById('days').textContent = Math.max(0, Math.round((today - start) / 864e5)).toLocaleString('tr-TR');
+
+  // Doğum günü kutucuğu: kalan gün / bugün
+  const bday = new Date(2027, 0, 10), left = Math.round((bday - today) / 864e5);
+  document.getElementById('bdaySmall').textContent = left > 0 ? `${left} gün kaldı` : left === 0 ? 'Bugün! İyi ki doğdun 🎉' : 'Mumları tekrar üfle';
 
   const box = document.querySelector('.hearts');
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {

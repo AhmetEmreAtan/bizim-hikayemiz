@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<title>Kupon Defterin 🎟️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#b8324a;--paper:#fff8ef}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%}
+  body{font-family:Nunito,"Segoe UI",system-ui,sans-serif;color:#fff6ee;overflow-x:hidden;min-height:100vh;
+    background:radial-gradient(900px 500px at 50% -10%, rgba(255,200,120,.22), transparent 60%),
+      linear-gradient(165deg,#24122f 0%,#43204c 55%,#62294f 100%)}
+  button{font:inherit;color:inherit;cursor:pointer}
+  [hidden]{display:none!important}
+  header{max-width:640px;margin:0 auto;padding:16px 16px 0;display:flex;align-items:center;gap:12px}
+  .home{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:#fff;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+  h1{font-family:Caveat,cursive;font-size:clamp(40px,9vw,56px);line-height:1;margin:0}
+  .sub{max-width:640px;margin:4px auto 18px;padding:0 16px;color:#f0cfe0;font-size:15px}
+  .list{max-width:640px;margin:0 auto;padding:0 14px 30px;display:grid;gap:14px}
+
+  .cp{position:relative;display:flex;background:var(--paper);color:#3d1f30;border-radius:16px;min-height:112px;
+    box-shadow:0 12px 26px rgba(0,0,0,.3);overflow:hidden;transition:transform .2s}
+  .cp::before,.cp::after{content:"";position:absolute;left:92px;width:22px;height:22px;border-radius:50%;background:#3b1c45;transform:translateX(-50%)}
+  .cp::before{top:-11px} .cp::after{bottom:-11px}
+  .stub{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--c);
+    border-right:2px dashed rgba(61,31,48,.35)}
+  .stub .e{font-size:36px;line-height:1}
+  .stub .n{font-size:12px;font-weight:800;background:rgba(255,255,255,.65);border-radius:999px;padding:2px 8px}
+  .body{flex:1;padding:14px 14px 12px 18px;display:flex;flex-direction:column;gap:2px;min-width:0}
+  .body h3{font-family:Caveat,cursive;font-size:30px;line-height:1;margin:0}
+  .body p{margin:0;font-size:15px;line-height:1.35;color:#5e3a4b}
+  .body .row{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .body .row small{font-size:12px;color:#8b6a7a;font-weight:700}
+  .use{border:0;border-radius:999px;padding:8px 16px;font-weight:800;color:#fff;background:linear-gradient(135deg,#ff4d6d,#ff8fb3);font-size:14px}
+  .cp.out{filter:grayscale(.8);opacity:.7}
+  .cp.out .use{display:none}
+  .stamp{position:absolute;right:16px;top:50%;transform:translateY(-50%) rotate(-14deg);border:3px solid var(--ink);color:var(--ink);border-radius:8px;
+    padding:4px 10px;font-weight:800;font-size:16px;letter-spacing:.06em;opacity:.85;background:rgba(255,248,239,.6)}
+
+  .veil{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:rgba(18,8,26,.84);backdrop-filter:blur(4px);animation:fade .25s}
+  @keyframes fade{from{opacity:0}}
+  .dlg{width:min(380px,100%);text-align:center}
+  .dlg .cp{text-align:left;margin-bottom:18px}
+  .dlg h2{font-family:Caveat,cursive;font-size:38px;line-height:1.05;margin:0 0 14px}
+  .btns{display:grid;gap:10px}
+  .btn{border:0;border-radius:999px;padding:13px 20px;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,#ff4d6d,#ff8fb3);
+    box-shadow:0 10px 26px rgba(255,77,109,.3);text-decoration:none;display:block}
+  .btn.sec{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);box-shadow:none}
+  .btn.wa{background:linear-gradient(135deg,#25d366,#128c7e)}
+  .big-stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-14deg) scale(2.4);opacity:0;border:4px solid var(--ink);color:var(--ink);
+    border-radius:10px;padding:6px 14px;font-weight:800;font-size:22px;letter-spacing:.08em;background:rgba(255,248,239,.75);pointer-events:none}
+  .big-stamp.go{animation:stamp .45s cubic-bezier(.3,1.6,.5,1) forwards}
+  @keyframes stamp{to{transform:translate(-50%,-50%) rotate(-14deg) scale(1);opacity:1}}
+  .hist{max-width:640px;margin:0 auto;padding:0 16px 40px}
+  .hist h2{font-family:Caveat,cursive;font-size:32px;margin:0 0 8px}
+  .hist ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .hist li{background:rgba(255,255,255,.07);border-radius:12px;padding:8px 12px;font-size:14px;color:#ecd8e6;display:flex;justify-content:space-between;gap:10px}
+  .undo{border:0;background:rgba(255,255,255,.12);border-radius:8px;padding:0 7px;margin-left:6px;font-size:13px}
+  .confetti{position:fixed;top:-30px;z-index:50;pointer-events:none;animation:conf linear forwards}
+  @keyframes conf{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+</style>
+</head>
+<body>
+<header>
+  <a class="home" href="../" aria-label="Ana ekran">⌂</a>
+  <h1>Kupon Defterin 🎟️</h1>
+</header>
+<p class="sub">Ahmet'ten Sinemcik'e. Son kullanma tarihi yok, itiraz hakkı yok 😌 Kullanınca Ahmet'e haber vermeyi unutma.</p>
+<div class="list" id="list"></div>
+<section class="hist" id="hist" hidden><h2>Kullanılanlar</h2><ul id="histList"></ul></section>
+
+<div class="veil" id="dlg" hidden>
+  <div class="dlg">
+    <div id="dlgCp"></div>
+    <h2 id="dlgQ"></h2>
+    <div class="btns" id="dlgBtns"></div>
+  </div>
+</div>
+
+<script>
+/* ============================== KUPONLAR ==============================
+   n: kaç kez kullanılabilir (0 = sınırsız). Buradan düzenleyebilirsin. */
+const COUPONS = [
+  { e: '🍢', c: '#ffd9b8', t: 'Ciğer ziyafeti', d: 'Bir ciğer ziyafeti benden. Porsiyon sınırı yok, "bir porsiyon daha" serbest.', n: 1 },
+  { e: '🧙‍♀️', c: '#d9c8f2', t: 'Harry Potter gecesi', d: 'Sıradaki filmi beraber izliyoruz, mısır benden. 8 film, 8 kupon.', n: 8 },
+  { e: '💆‍♀️', c: '#c7ead9', t: 'Masaj', d: '20 dakikalık masaj. Uzman görüşün dikkate alınır, eleştirin not edilir.', n: 3 },
+  { e: '✋', c: '#f6c6d2', t: 'Haklısın', d: 'Bir tartışmada otomatik olarak haklı sayılırsın. Dikkatli harca.', n: 2 },
+  { e: '📞', c: '#c9def5', t: 'Uzun telefon', d: 'Bu akşam sen kapatana kadar konuşuyoruz. "Uykum geldi" demek yasak (bana).', n: 3 },
+  { e: '🍫', c: '#f3e6c8', t: 'Tatlı kaçamağı', d: 'Canının çektiği tatlı, nerede olursa olsun.', n: 2 },
+  { e: '🎲', c: '#ffd9b8', t: 'Tavla torpili', d: 'Bir tavla oyununda zarı bir kez yeniden atma hakkı. Ahmet itiraz edemez.', n: 2 },
+  { e: '🌹', c: '#f6c6d2', t: 'Sürpriz çiçek', d: 'Hiç beklemediğin bir günde kapına çiçek gelir.', n: 1 },
+  { e: '🗺️', c: '#c7ead9', t: 'Gezi günü', d: 'Nereyi seçersen bir günlük gezi. Plan senden, yol benden.', n: 1 },
+  { e: '🎤', c: '#d9c8f2', t: 'Sana şarkı', d: 'Seçtiğin şarkıyı sana söylüyorum. Sesimin sorumluluğunu almıyorum.', n: 1 },
+  { e: '🧹', c: '#c9def5', t: 'Bugün ben hallederim', d: 'Bir işini ben hallediyorum, sen dinleniyorsun. (Aynı evde geçerliliği artar.)', n: 2 },
+  { e: '🤗', c: '#ffe0ea', t: 'Sınırsız sarılma', d: 'Süresiz, limitsiz, iadesiz. Gösterildiği an geçerli.', n: 0 },
+];
+/* ===================================================================== */
+
+const $ = id => document.getElementById(id);
+const KEY = 'kupon_used';
+let used; try { used = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { used = []; }
+if (!Array.isArray(used)) used = [];
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(used)); } catch (e) {} };
+const usedCount = i => used.filter(u => u.i === i).length;
+const leftOf = i => COUPONS[i].n === 0 ? Infinity : COUPONS[i].n - usedCount(i);
+const fmt = ts => new Date(ts).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+
+function cardHTML(i, withBtn) {
+  const C = COUPONS[i], left = leftOf(i), out = left <= 0;
+  const n = C.n === 0 ? '∞ sınırsız' : C.n === 1 ? (out ? 'kullanıldı' : '1 hak') : `${Math.max(0, left)}/${C.n} hak`;
+  return `<div class="cp ${out ? 'out' : ''}" style="--c:${C.c}">
+    <div class="stub"><span class="e">${C.e}</span><span class="n">${n}</span></div>
+    <div class="body"><h3>${C.t}</h3><p>${C.d}</p>
+      <div class="row"><small>${usedCount(i) ? `son: ${fmt(used.filter(u => u.i === i).pop().ts)}` : 'Ahmet\'ten'}</small>${withBtn ? `<button class="use" data-i="${i}">Kullan</button>` : ''}</div></div>
+    ${out ? '<span class="stamp">KULLANILDI</span>' : ''}</div>`;
+}
+function build() {
+  $('list').innerHTML = COUPONS.map((_, i) => cardHTML(i, true)).join('');
+  $('list').querySelectorAll('.use').forEach(b => b.onclick = () => ask(+b.dataset.i));
+  const h = used.slice().reverse();
+  $('hist').hidden = !h.length;
+  $('histList').innerHTML = h.map(u => `<li><span>${COUPONS[u.i] ? COUPONS[u.i].e + ' ' + COUPONS[u.i].t : '—'}</span><span>${fmt(u.ts)} <button class="undo" data-ts="${u.ts}" title="Yanlışlıkla mı bastın?">↺</button></span></li>`).join('');
+  $('histList').querySelectorAll('.undo').forEach(b => b.onclick = () => {
+    if (!confirm('Bu kullanımı geri alayım mı?')) return;
+    used = used.filter(u => String(u.ts) !== b.dataset.ts); save(); build();
+  });
+}
+function ask(i) {
+  const C = COUPONS[i];
+  $('dlgCp').innerHTML = cardHTML(i, false);
+  $('dlgQ').textContent = `"${C.t}" kuponunu kullanıyor musun?`;
+  $('dlgBtns').innerHTML = `<button class="btn" id="yes">Evet, kullanıyorum 🎟️</button><button class="btn sec" id="no">Şimdi değil</button>`;
+  $('dlg').hidden = false;
+  $('yes').onclick = () => useIt(i);
+  $('no').onclick = close;
+}
+function useIt(i) {
+  const C = COUPONS[i];
+  used.push({ i, ts: Date.now() }); save();
+  const cp = $('dlgCp').querySelector('.cp');
+  const st = document.createElement('div'); st.className = 'big-stamp'; st.textContent = C.n === 0 ? 'GEÇERLİ ❤' : 'KULLANILDI ✓';
+  cp.appendChild(st); requestAnimationFrame(() => st.classList.add('go'));
+  thump(); confetti(40);
+  const txt = `🎟️ Kuponumu kullanıyorum: ${C.e} ${C.t}! Hazırlan Ahmet 😌 — Sinem`;
+  $('dlgQ').textContent = 'Kupon onaylandı! Şimdi Ahmet\'e haber ver 😌';
+  $('dlgBtns').innerHTML = `<a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">💬 WhatsApp'tan haber ver</a><button class="btn sec" id="ok">Tamam</button>`;
+  $('ok').onclick = close;
+}
+function close() { $('dlg').hidden = true; build(); }
+$('dlg').addEventListener('click', e => { if (e.target === $('dlg')) close(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('dlg').hidden) close(); });
+
+let AC = null;
+function thump() {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime;
+    o.type = 'triangle'; o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(60, t + .15);
+    g.gain.setValueAtTime(.3, t); g.gain.exponentialRampToValueAtTime(.001, t + .2); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + .25);
+  } catch (e) {}
+}
+function confetti(k) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ch = ['❤', '✦', '●', '▲'], cols = ['#ff4d6d', '#ffd166', '#8fd3ff', '#7fe0b0', '#ff8fb3', '#fff'];
+  for (let i = 0; i < k; i++) {
+    const s = document.createElement('span'); s.className = 'confetti'; s.textContent = ch[i % ch.length];
+    s.style.left = Math.random() * innerWidth + 'px'; s.style.color = cols[i % cols.length]; s.style.fontSize = 8 + Math.random() * 12 + 'px';
+    s.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px'); s.style.setProperty('--r', (Math.random() * 900 - 450) + 'deg');
+    s.style.animationDuration = 2.4 + Math.random() * 2 + 's'; document.body.appendChild(s); setTimeout(() => s.remove(), 5000);
+  }
+}
+build();
+</script>
+</body>
+</html>
