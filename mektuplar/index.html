@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<title>Mektup Kutun 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#b8324a}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%}
+  body{font-family:Nunito,"Segoe UI",system-ui,sans-serif;color:#fff6ee;overflow-x:hidden;min-height:100vh;
+    background:radial-gradient(900px 500px at 50% -10%, rgba(255,143,179,.3), transparent 60%),
+      linear-gradient(165deg,#22122f 0%,#3d1b47 55%,#5a2550 100%)}
+  button{font:inherit;color:inherit;cursor:pointer}
+  [hidden]{display:none!important}
+  header{max-width:720px;margin:0 auto;padding:16px 16px 4px;display:flex;align-items:center;gap:12px}
+  .home{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:#fff;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+  h1{font-family:Caveat,cursive;font-size:clamp(40px,9vw,56px);line-height:1;margin:0}
+  .sub{max-width:720px;margin:4px auto 18px;padding:0 16px;color:#f0cfe0;font-size:16px}
+  .grid{max-width:720px;margin:0 auto;padding:0 14px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 14px}
+
+  /* zarf (arka yüz) */
+  .env{position:relative;border:0;padding:0;background:none;aspect-ratio:1.45;width:100%;transition:transform .2s;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+  .env:hover,.env:focus-visible{transform:translateY(-4px) rotate(-1deg);outline:none}
+  .env .bg{position:absolute;inset:0;border-radius:6px;background:var(--c)}
+  .env .bg::before{content:"";position:absolute;inset:0;border-radius:6px;
+    background:linear-gradient(to top right,transparent 49.5%,rgba(0,0,0,.08) 50%,transparent 50.6%),
+               linear-gradient(to top left,transparent 49.5%,rgba(0,0,0,.08) 50%,transparent 50.6%)}
+  .env .flap{position:absolute;left:0;right:0;top:0;height:42%;background:var(--c);clip-path:polygon(0 0,100% 0,50% 100%);
+    filter:brightness(.94);border-radius:6px 6px 0 0}
+  .env .seal{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#e0566e,#9e1f35);display:grid;place-items:center;color:#ffd6de;font-size:16px;
+    box-shadow:0 2px 4px rgba(0,0,0,.3),inset 0 0 0 3px rgba(255,255,255,.12)}
+  .env .lbl{position:absolute;left:6px;right:6px;bottom:6px;text-align:center;font-family:Caveat,cursive;font-weight:700;font-size:20px;
+    line-height:1;color:#5a2a3c}
+  .env.read .seal{background:radial-gradient(circle at 35% 30%,#d98a98,#8a4553);opacity:.8}
+  .env.read .seal::after{content:"";position:absolute;width:2px;height:44px;background:var(--c);transform:rotate(25deg)}
+  .env .tag{position:absolute;right:-6px;top:-8px;background:#fff6ee;color:#7a3a50;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;
+    box-shadow:0 2px 6px rgba(0,0,0,.25)}
+  .env.locked{filter:drop-shadow(0 10px 18px rgba(0,0,0,.35)) grayscale(.35) brightness(.85)}
+
+  /* soru */
+  .veil{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:rgba(18,8,26,.8);backdrop-filter:blur(4px);animation:fade .3s}
+  @keyframes fade{from{opacity:0}}
+  .ask{max-width:340px;text-align:center}
+  .ask h2{font-family:Caveat,cursive;font-size:40px;line-height:1.05;margin:0 0 18px}
+  .ask .btns{display:grid;gap:10px}
+  .btn{border:0;border-radius:999px;padding:13px 20px;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,#ff4d6d,#ff8fb3);
+    box-shadow:0 10px 26px rgba(255,77,109,.3)}
+  .btn.sec{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);box-shadow:none}
+  .quip{margin:14px 0 0;color:#ffd1e0;font-size:17px;min-height:24px}
+
+  /* okuma */
+  .reader{position:fixed;inset:0;z-index:25;overflow-y:auto;background:rgba(18,8,26,.86);backdrop-filter:blur(5px);padding:70px 16px 40px;animation:fade .3s}
+  .close{position:fixed;left:14px;top:14px;z-index:27;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px;font-size:17px}
+  .big{position:relative;width:min(340px,86vw);aspect-ratio:1.45;margin:22vh auto 0;perspective:800px}
+  .big .back{position:absolute;inset:0;border-radius:8px;background:var(--c);filter:brightness(.88)}
+  .big .sheet{position:absolute;left:7%;right:7%;top:8%;height:86%;background:#fff8f0;border-radius:4px;transition:transform .8s cubic-bezier(.3,.8,.3,1) .45s;
+    background-image:repeating-linear-gradient(transparent 0 13px,rgba(184,50,74,.15) 13px 14px)}
+  .big .front{position:absolute;inset:0;border-radius:8px;background:var(--c);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+  .big .flap{position:absolute;left:0;right:0;top:0;height:58%;background:var(--c);filter:brightness(.94);clip-path:polygon(0 0,100% 0,50% 100%);
+    transform-origin:top;transition:transform .5s ease-in;z-index:3}
+  .big .seal{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;z-index:4;
+    background:radial-gradient(circle at 35% 30%,#e0566e,#9e1f35);display:grid;place-items:center;color:#ffd6de;font-size:22px;transition:.3s}
+  .big.open .seal{transform:translate(-50%,-50%) scale(1.4);opacity:0}
+  .big.open .flap{transform:rotateX(180deg);z-index:0}
+  .big.open .sheet{transform:translateY(-70%)}
+  .paper{max-width:480px;margin:0 auto;background:#fff8f0;color:#4a2635;border-radius:8px;padding:26px 24px 30px;position:relative;
+    box-shadow:0 30px 60px rgba(0,0,0,.45);background-image:repeating-linear-gradient(transparent 0 33px,rgba(184,50,74,.12) 33px 34px);
+    animation:rise .6s cubic-bezier(.2,.8,.3,1)}
+  @keyframes rise{from{transform:translateY(40px) scale(.95);opacity:0}}
+  .paper .when{font-family:Caveat,cursive;font-size:24px;color:var(--ink);margin:0 0 4px}
+  .paper h2{font-family:Caveat,cursive;font-size:42px;line-height:1;margin:0 0 10px;color:#3a1c2a}
+  .paper p{font-family:Caveat,cursive;font-size:25px;line-height:34px;margin:0 0 34px}
+  .paper p:last-of-type{margin-bottom:0}
+  .paper .sign{text-align:right;font-family:Caveat,cursive;font-size:30px;color:var(--ink);margin-top:14px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:40;background:#fff6ee;color:#5a2a3c;font-weight:700;padding:10px 18px;border-radius:999px;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+  .toast.show{opacity:1}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="home" href="../" aria-label="Ana ekran">⌂</a>
+  <h1>Mektup Kutun 💌</h1>
+</header>
+<p class="sub">Her zarfın üstünde ne zaman açılacağı yazıyor. Hepsini bir anda açmak yok Sinemcik, söz mü? 🙈</p>
+<div class="grid" id="grid"></div>
+
+<div class="veil" id="ask" hidden>
+  <div class="ask">
+    <h2 id="askQ"></h2>
+    <div class="btns">
+      <button class="btn" id="askYes"></button>
+      <button class="btn sec" id="askNo">Aslında sadece merak ettim 🙈</button>
+      <button class="btn sec" id="askCancel">Vazgeçtim, sonra açarım</button>
+    </div>
+    <p class="quip" id="quip"></p>
+  </div>
+</div>
+
+<div class="reader" id="reader" hidden>
+  <button class="close" id="close">← zarflar</button>
+  <div class="big" id="big">
+    <div class="back"></div><div class="sheet"></div><div class="front"></div><div class="flap"></div><div class="seal">❤</div>
+  </div>
+  <article class="paper" id="paper" hidden></article>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =============================== MEKTUPLAR ===============================
+   Buradan düzenleyebilirsin.
+   label: zarfın üstündeki yazı, q: açmadan önceki soru, yes: evet butonu,
+   lock: bu tarihten önce açılmaz (isteğe bağlı), p: paragraflar */
+const LETTERS = [
+  { label: 'Beni özlediğinde aç', q: 'Şu an beni gerçekten özlüyor musun?', yes: 'Evet, çok 🥺', p: [
+    'Şu an aramızda kilometreler var ama bu mektubu okurken ben de büyük ihtimalle seni düşünüyorum.',
+    'Özlemek, birini gerçekten sevmenin yan etkisi; ben de her gün yaşıyorum. Hemen bana bir sesli mesaj at, ilk işim ona cevap vermek olacak.',
+    'Az kaldı. Bir gün özlemeyeceğiz, çünkü aynı evde olacağız.'] },
+  { label: 'Moralin bozukken aç', q: 'Moralin mi bozuk?', yes: 'Evet, biraz 😔', p: [
+    'Moralini bozan her neyse, şunu bil: sen düşündüğünden çok daha güçlüsün.',
+    'Şimdi derin bir nefes al. Hocam sensin, nasıl alınacağını benden iyi bilirsin. Sonra beni ara. Çözemesem bile dinlerim; bazen dinlemek de çözümdür.',
+    'Ve unutma: o çok güzel gülüşünü kimse elinden alamaz. Biraz sonra yine güleceksin, ben buna eminim.'] },
+  { label: 'Uyuyamadığında aç', q: 'Uyku tutmadı mı?', yes: 'Tutmadı 🌙', p: [
+    'O zaman bir oyun oynayalım: gözlerini kapat ve İstanbul\'daki evimizi düşün.',
+    'Kapıyı aç, ayakkabılarını çıkar. Salonda ben varım, çay demlenmiş, Harry Potter kaldığımız yerden devam ediyor. Hangi filmde kaldığımızı hatırlayana kadar uyumuş olursun.',
+    'Uyuyamazsan bana yaz. Uyanıksam konuşuruz, uyuyorsam sabah ilk iş cevap veririm. İyi geceler Sinemcik.'] },
+  { label: 'Bana kızdığında aç', q: 'Bana kızgın mısın?', yes: 'Evet, kızgınım 😤', p: [
+    'Kızdın demek. Muhtemelen haklısın; bunu yazılı olarak kabul ediyorum, saklayabilirsin.',
+    'Açık sözlülüğünü bu yüzden seviyorum: kızınca da söylüyorsun, ben de neyi yanlış yaptığımı anlıyorum. Kızgınlığını olduğu gibi söyle, dinleyeceğim.',
+    'Ama söyledikten sonra şunu hatırla: ben senin karşında değil, yanındayım. Her tartışmadan sonra yine biz kalacağız.'] },
+  { label: 'Zor bir günden sonra aç', q: 'Bugün zor bir gün müydü?', yes: 'Çok yoruldum 😮‍💨', p: [
+    'Bugün çok yoruldun, biliyorum. Bütün gün başkalarının ağrısıyla ilgilendin, sabırla ve şefkatle.',
+    'Şimdi sıra sende: ayakkabılarını çıkar, sıcak bir şey iç, telefonu al ve bana günün en kötü ve en iyi anını anlat.',
+    'Bir gün bu akşamları aynı evde, aynı koltukta geçireceğiz. O zaman masaj kuponu her akşam geçerli olacak.'] },
+  { label: 'Gülmek istediğinde aç', q: 'Biraz gülmeye mi ihtiyacın var?', yes: 'Evet, güldür beni 😄', p: [
+    'Bu zarfın içinde sadece kanıtlanmış gerçekler var:',
+    '1) Dünyanın en güzel kızı şu an bu mektubu okuyor. 2) Onu seven adam asla boş yapmaz. 3) Ciğer dünyanın en güzel yemeğidir. 4) Ahmet tavlada aslında hep yenmeye çok yakındı.',
+    'Şimdi "Ahmet boş yapıyorsun" dedin, değil mi? Gördün mü, güldün 😄'] },
+  { label: 'Kendinden şüphe ettiğinde aç', q: 'Kendini yetersiz mi hissediyorsun?', yes: 'Biraz öyle…', p: [
+    'Bazen kendini yeterli hissetmeyebilirsin. O zaman bir de benim gözümden bak.',
+    'KPSS\'ye hazırlanırken gösterdiğin emek, her gün hastalarına gösterdiğin şefkat, doğru bildiğini açık açık söyleyebilmen… Ben bunları her gün görüyorum ve her gün biraz daha hayran kalıyorum.',
+    'Sen olduğun haliyle yeterlisin. Fazlasıyla.'] },
+  { label: 'Hasta olduğunda aç', q: 'Hasta mısın Sinemcik?', yes: 'Evet, iyi değilim 🤒', p: [
+    'Geçmiş olsun Sinemcik. Bu sefer hasta olan sensin, doktor da benim (diploma yok ama gönül var).',
+    'Reçete: bol su, sıcak çorba, kalın bir battaniye, bir Harry Potter filmi ve günde en az üç kez benimle görüntülü konuşma.',
+    'Yanında olamadığım her hastalıkta içim içimi yiyor. Az kaldı; çorbanı ben yapacağım.'] },
+  { label: 'Seni neden sevdiğimi merak ettiğinde aç', q: 'Merak mı ettin?', yes: 'Evet, söyle bakalım 🤨', p: [
+    'Çünkü açık sözlüsün; ne düşündüğünü hep bilirim. Çünkü gülünce her şey düzeliyor. Çünkü şefkatin bitmiyor, herkese yetiyor.',
+    'Çünkü "neden olmasın?" dediğimde gerçekten bir şans verdin. Çünkü 26 Kasım\'da Manisa\'da bana ilk kez "seni seviyorum" dedin ve hayatım ikiye ayrıldı: senden önce ve senden sonra.',
+    'Daha uzun bir liste için ömür boyu vaktimiz var.'] },
+  { label: 'Ailenle tanışacağımız sabah aç', lock: new Date(2027, 0, 9), p: [
+    'Bugün büyük gün. Ben heyecanlıyım, sen de heyecanlısındır.',
+    'Merak etme, elimden gelenin en iyisini yapacağım ve ailene seni ne kadar sevdiğimi göstereceğim. Bir terslik olursa bana göz kırp, anlarım.',
+    'Ne olursa olsun, bugün bitince yine biz olacağız. Hem yarın senin doğum günün 🎂'] },
+  { label: 'Nişandan önceki gece aç', lock: new Date(2027, 4, 28), p: [
+    'Yarın nişanlanıyoruz. 26 Nisan\'da bir reels\'le başlayan hikaye yarın parmağına takılacak bir yüzükle devam ediyor.',
+    'Bu gece rahat uyu. Yarın yanında olacağım, elini tutacağım ve hiç bırakmayacağım.',
+    'Seni çok seviyorum Sinemcik. Yarın görüşürüz, nişanlım 💍'] },
+  { label: 'Düğün sabahı aç', q: 'Bugün gerçekten düğün günümüz mü? 👀', yes: 'Evet, bugün! 🤍', p: [
+    'Günaydın gelinim. Bu mektubu yazarken Aralık\'tı ve bu sabah çok uzaktı; şimdi geldi.',
+    'Bugün ellerim heyecandan titriyordur. İstanbul\'daki evimiz bizi bekliyor; ışıklarını bu akşam beraber yakacağız.',
+    'Bugün söyleyeceğim "evet" tüm kalbimle. Seni seviyorum.'] },
+];
+const SIGN = '— Ahmet';
+/* ======================================================================== */
+
+const $ = id => document.getElementById(id);
+const PREVIEW = new URLSearchParams(location.search).has('hepsi');
+const COLS = ['#f6c6d2', '#d9c8f2', '#c7ead9', '#ffd9b8', '#f3e6c8', '#c9def5'];
+const KEY = 'mektup_read';
+let read; try { read = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) { read = new Set(); }
+const save = () => { if (PREVIEW) return; try { localStorage.setItem(KEY, JSON.stringify([...read])); } catch (e) {} };
+const isLocked = L => L.lock && !PREVIEW && Date.now() < L.lock.getTime();
+const fmt = d => d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+
+function build() {
+  const g = $('grid'); g.innerHTML = '';
+  LETTERS.forEach((L, i) => {
+    const b = document.createElement('button');
+    b.className = 'env' + (read.has(i) ? ' read' : '') + (isLocked(L) ? ' locked' : '');
+    b.style.setProperty('--c', COLS[i % COLS.length]);
+    b.setAttribute('aria-label', L.label);
+    b.innerHTML = `<div class="bg"></div><div class="flap"></div><div class="seal">${isLocked(L) ? '🔒' : '❤'}</div><div class="lbl">${L.label}</div>`
+      + (read.has(i) ? '<span class="tag">okundu ✓</span>' : isLocked(L) ? `<span class="tag">${fmt(L.lock)}</span>` : '');
+    b.onclick = () => choose(i);
+    g.appendChild(b);
+  });
+}
+
+let cur = -1;
+function choose(i) {
+  const L = LETTERS[i]; cur = i;
+  if (isLocked(L)) return toast(`Bu zarf ${fmt(L.lock)} tarihinde açılabilir 🔒`);
+  if (read.has(i) || !L.q) return openLetter(i);
+  $('askQ').textContent = L.q; $('askYes').textContent = L.yes || 'Evet'; $('quip').textContent = '';
+  $('ask').hidden = false;
+}
+$('askYes').onclick = () => { $('ask').hidden = true; openLetter(cur); };
+$('askNo').onclick = () => {
+  $('quip').textContent = 'Sabırsız Sinemcik 😄 Peki, bu seferlik…';
+  setTimeout(() => { $('ask').hidden = true; openLetter(cur); }, 1300);
+};
+$('askCancel').onclick = () => { $('ask').hidden = true; };
+
+function openLetter(i) {
+  const L = LETTERS[i];
+  $('reader').hidden = false; $('reader').scrollTop = 0; document.body.style.overflow = 'hidden';
+  $('paper').hidden = true;
+  const big = $('big'); big.hidden = false; big.classList.remove('open'); big.style.setProperty('--c', COLS[i % COLS.length]);
+  big.querySelectorAll('div').forEach(d => d.style.setProperty('--c', COLS[i % COLS.length]));
+  requestAnimationFrame(() => requestAnimationFrame(() => big.classList.add('open')));
+  paperSound();
+  setTimeout(() => {
+    big.hidden = true;
+    $('paper').innerHTML = `<p class="when">${L.label}</p><h2>Sinemcik,</h2>` + L.p.map(t => `<p>${t}</p>`).join('') + `<div class="sign">${SIGN}</div>`;
+    $('paper').hidden = false;
+  }, 1500);
+  if (!read.has(i)) { read.add(i); save(); }
+}
+$('close').onclick = () => { $('reader').hidden = true; document.body.style.overflow = ''; build(); };
+addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (!$('reader').hidden) $('close').click(); else if (!$('ask').hidden) $('ask').hidden = true;
+});
+
+let tT = 0;
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(tT); tT = setTimeout(() => el.classList.remove('show'), 2600); }
+let AC = null;
+function paperSound() {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const len = AC.sampleRate * .5, b = AC.createBuffer(1, len, AC.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / len) * .5;
+    const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
+    f.type = 'bandpass'; f.frequency.value = 2500; f.Q.value = .7; g.gain.value = .25;
+    s.buffer = b; s.connect(f).connect(g).connect(AC.destination); s.start();
+  } catch (e) {}
+}
+build();
+</script>
+</body>
+</html>
