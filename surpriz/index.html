@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<title>Sürpriz 🎁</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--pink:#ff8fb3;--rose:#ff4d6d;--cream:#fff6f0;--paper:#fffaf3;--ink:#5a2340}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:Nunito,"Segoe UI",system-ui,sans-serif;color:var(--cream);min-height:100vh;overflow-x:hidden;
+    background:
+      radial-gradient(1000px 520px at 85% -10%, rgba(255,143,179,.35), transparent 60%),
+      radial-gradient(800px 480px at -10% 100%, rgba(184,140,255,.28), transparent 60%),
+      linear-gradient(170deg,#1c1030 0%,#3a1d4f 55%,#5c2a5c 100%) fixed;
+  }
+  a.back{position:fixed;top:14px;left:14px;z-index:20;color:#ffd1e0;text-decoration:none;font-weight:600;font-size:14px;
+    background:rgba(40,20,55,.6);padding:7px 14px;border-radius:999px;border:1px solid rgba(255,180,210,.25)}
+  a.back:hover{border-color:var(--pink)}
+  .fx{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+  .fx span{position:absolute;animation:pop 1.6s ease-out forwards}
+  @keyframes pop{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(var(--r));opacity:0}}
+
+  /* --- Zarf --- */
+  .stage{min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center}
+  .stage h1{font-family:"Dancing Script",cursive;font-size:clamp(40px,7vw,60px);margin:0 0 6px}
+  .stage p{margin:0 0 34px;color:#f3d6e4}
+  .envelope{position:relative;width:min(340px,82vw);aspect-ratio:3/2;margin:0 auto;cursor:pointer;border:0;padding:0;background:none;
+    filter:drop-shadow(0 24px 40px rgba(0,0,0,.45));animation:bob 3s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-8px)}}
+  .envelope:focus-visible{outline:3px solid var(--pink);outline-offset:8px;border-radius:8px}
+  .env-back,.env-front,.env-flap,.env-letter{position:absolute;inset:0}
+  .env-back{background:#e86a8f;border-radius:8px}
+  .env-letter{left:6%;right:6%;top:8%;bottom:8%;background:var(--paper);border-radius:6px;transition:transform .9s cubic-bezier(.2,.8,.2,1) .35s;
+    display:grid;place-items:center;color:var(--ink);font-family:"Dancing Script",cursive;font-size:26px}
+  .env-front{background:linear-gradient(160deg,#ff9cbd,#ff86ad);border-radius:0 0 8px 8px;
+    clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+  .env-flap{transform-origin:top;transition:transform .6s ease;z-index:3;background:#f06a93;
+    clip-path:polygon(0 0,100% 0,50% 58%)}
+  .seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-30%);z-index:4;width:54px;height:54px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#ff6b8a,#c81d4b);display:grid;place-items:center;font-size:24px;
+    box-shadow:0 4px 10px rgba(0,0,0,.3);transition:opacity .3s}
+  .envelope.open{animation:none}
+  .envelope.open .env-flap{transform:rotateX(180deg);z-index:0}
+  .envelope.open .seal{opacity:0}
+  .envelope.open .env-letter{transform:translateY(-62%)}
+  .hint{margin-top:30px;font-size:14px;color:#e9c9d9;animation:blink 1.8s ease-in-out infinite}
+  @keyframes blink{50%{opacity:.4}}
+
+  /* --- İçerik --- */
+  .content{display:none;max-width:860px;margin:0 auto;padding:70px 20px 60px}
+  .content.show{display:block;animation:fadeUp .9s ease both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .letter{background:var(--paper);color:var(--ink);border-radius:6px;padding:clamp(26px,5vw,52px);
+    box-shadow:0 30px 70px rgba(0,0,0,.4);position:relative;
+    background-image:repeating-linear-gradient(transparent 0 33px, rgba(122,45,85,.08) 33px 34px)}
+  .letter::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:28px;transform:translateX(-50%) rotate(-2deg);
+    background:rgba(255,190,215,.8)}
+  .letter h2{font-family:"Dancing Script",cursive;font-size:clamp(34px,5vw,44px);margin:0 0 14px;color:#a32a5a}
+  .letter p{font-size:18px;line-height:34px;margin:0}
+  .letter .sign{font-family:"Dancing Script",cursive;font-size:32px;text-align:right;margin-top:18px;color:#a32a5a}
+  h3{font-family:"Dancing Script",cursive;font-size:40px;text-align:center;margin:64px 0 22px;color:#ffd1e0}
+  .count-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+  .tile{background:rgba(255,255,255,.08);border:1px solid rgba(255,180,210,.25);border-radius:18px;padding:18px 16px;text-align:center}
+  .tile .e{font-size:30px}
+  .tile .n{font-size:34px;font-weight:800;color:#fff;margin:4px 0 0;font-variant-numeric:tabular-nums}
+  .tile .l{font-size:14px;color:#e9c9d9}
+  .tile.next{background:linear-gradient(135deg,rgba(255,77,109,.55),rgba(255,143,179,.35));border-color:transparent}
+  .tile.next .n{font-size:26px}
+  .tile.done .n{font-size:22px}
+  .gallery{display:flex;flex-wrap:wrap;justify-content:center;gap:26px;padding-top:6px}
+  .gallery figure{margin:0;background:var(--paper);padding:10px 10px 44px;border-radius:3px;position:relative;
+    box-shadow:0 18px 40px rgba(0,0,0,.4);transition:transform .3s}
+  .gallery figure:nth-child(1){transform:rotate(-4deg)}
+  .gallery figure:nth-child(2){transform:rotate(2deg) translateY(10px)}
+  .gallery figure:nth-child(3){transform:rotate(5deg)}
+  .gallery figure:hover{transform:rotate(0) scale(1.04);z-index:2}
+  .gallery img{display:block;width:min(220px,74vw);aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+  .gallery figcaption{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-family:"Dancing Script",cursive;font-size:22px;color:#7a2d55}
+  .end{text-align:center;margin-top:60px;color:#e9c9d9}
+  .end .big{font-family:"Dancing Script",cursive;font-size:44px;color:#fff;margin:0 0 18px}
+  .end a{display:inline-block;text-decoration:none;color:#fff;font-weight:800;padding:14px 26px;border-radius:999px;
+    background:linear-gradient(135deg,#ff4d6d,#ff8fb3);box-shadow:0 12px 30px rgba(255,77,109,.35)}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="back" href="../">← Ana ekran</a>
+<div class="fx" aria-hidden="true"></div>
+
+<section class="stage" id="stage">
+  <div>
+    <h1>Sana bir mektubum var 💌</h1>
+    <p>Açmak için zarfa dokun</p>
+    <button class="envelope" id="env" aria-label="Zarfı aç">
+      <div class="env-back"></div>
+      <div class="env-letter">Sinem'e ❤</div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <div class="seal">💗</div>
+    </button>
+    <div class="hint">↑ dokun ↑</div>
+  </div>
+</section>
+
+<main class="content" id="content">
+  <!-- ✍️ MEKTUP: Bu kısmı kendi cümlelerinle değiştir -->
+  <article class="letter">
+    <h2>Sevgili Sinem'im,</h2>
+    <p>
+      Her şey bir reels ve iki kelimeyle başladı: <em>“Neden olmasın?”</em>
+      O gün bunun hayatımın en güzel kararı olacağını bilmiyordum.
+      Ayrı kaldığımız günlerde bile aklım hep sendeydi; Erzincan'ın soğuğunda beni ısıtan
+      senin mesajlarındı. Şimdi ailenle tanışmaya geliyorum, sonra nişanımız, sonra
+      İstanbul'da bizim evimiz… Her adımı seninle atmak için sabırsızlanıyorum.
+      İyi ki “neden olmasın” dedin. Seni çok seviyorum.
+    </p>
+    <div class="sign">— Ahmet</div>
+  </article>
+
+  <h3>Sayılarla biz</h3>
+  <div class="count-grid" id="since"></div>
+
+  <h3>Geri sayım</h3>
+  <div class="count-grid" id="countdown"></div>
+
+  <h3>Biz</h3>
+  <div class="gallery">
+    <figure><img src="../assets/foto1.jpg" alt="Ahmet ve Sinem" loading="lazy"><figcaption>Sen & ben</figcaption></figure>
+    <figure><img src="../assets/foto2.jpg" alt="Ahmet ve Sinem" loading="lazy"><figcaption>En sevdiğim yer: yanın</figcaption></figure>
+    <figure><img src="../assets/foto3.jpg" alt="Ahmet ve Sinem" loading="lazy"><figcaption>Sonsuza dek</figcaption></figure>
+  </div>
+
+  <div class="end">
+    <p class="big">Daha yazacak çok sayfamız var 💞</p>
+    <a href="../oyun/">🎮 Hikayemizi birlikte oynayalım</a>
+  </div>
+</main>
+
+<script>
+  // ---- Tarihler (gerekirse buradan güncelle) ----
+  const SINCE = [
+    { e: '💬', d: new Date(2026, 3, 26), l: 'gün önce ilk mesaj: “Neden olmasın?”' },
+    { e: '💞', d: new Date(2026, 9, 29), l: 'gündür yeniden biz (29 Ekim\'den beri)' },
+  ];
+  const EVENTS = [
+    { e: '👨‍👩‍👧', d: new Date(2027, 0, 9), l: 'Ailenle tanışma — Manisa' },
+    { e: '🎂', d: new Date(2027, 0, 10), l: 'Doğum günün (24 yaş!)' },
+    { e: '💍', d: new Date(2027, 4, 29), l: 'Nişanımız' },
+    { e: '👰', d: null, label: 'Ekim 2027', l: 'Düğünümüz • İstanbul\'da yeni yuvamız' },
+  ];
+
+  const day = 864e5;
+  const midnight = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; };
+  document.getElementById('since').innerHTML = SINCE.map(s =>
+    `<div class="tile"><div class="e">${s.e}</div><div class="n">${Math.max(0, Math.round((midnight() - s.d) / day)).toLocaleString('tr-TR')}</div><div class="l">${s.l}</div></div>`
+  ).join('') + `<div class="tile"><div class="e">📏</div><div class="n">22 cm</div><div class="l">boy farkı (tam sarılmalık)</div></div>`;
+
+  const cd = document.getElementById('countdown');
+  function renderCountdown() {
+    const now = new Date();
+    let nextMarked = false;
+    cd.innerHTML = EVENTS.map(ev => {
+      if (!ev.d) return `<div class="tile"><div class="e">${ev.e}</div><div class="n">${ev.label}</div><div class="l">${ev.l}</div></div>`;
+      const ms = ev.d - now;
+      if (ms <= -day) return `<div class="tile done"><div class="e">${ev.e}</div><div class="n">Gerçekleşti ✔</div><div class="l">${ev.l}</div></div>`;
+      if (ms <= 0) return `<div class="tile next"><div class="e">${ev.e}</div><div class="n">Bugün! 🎉</div><div class="l">${ev.l}</div></div>`;
+      const isNext = !nextMarked; nextMarked = true;
+      if (isNext) {
+        const dd = Math.floor(ms / day), hh = Math.floor(ms / 36e5) % 24, mm = Math.floor(ms / 6e4) % 60, ss = Math.floor(ms / 1e3) % 60;
+        const p = v => String(v).padStart(2, '0');
+        return `<div class="tile next"><div class="e">${ev.e}</div><div class="n">${dd} gün ${p(hh)}:${p(mm)}:${p(ss)}</div><div class="l">${ev.l}</div></div>`;
+      }
+      return `<div class="tile"><div class="e">${ev.e}</div><div class="n">${Math.ceil(ms / day)} gün</div><div class="l">${ev.l}</div></div>`;
+    }).join('');
+  }
+
+  // ---- Zarf ----
+  const env = document.getElementById('env'), fx = document.querySelector('.fx');
+  function confetti(x, y) {
+    for (let i = 0; i < 36; i++) {
+      const s = document.createElement('span');
+      s.textContent = ['❤', '💕', '✨', '💗'][i % 4];
+      s.style.left = x + 'px'; s.style.top = y + 'px';
+      s.style.fontSize = 14 + Math.random() * 18 + 'px';
+      const a = Math.random() * Math.PI * 2, r = 120 + Math.random() * 260;
+      s.style.setProperty('--dx', Math.cos(a) * r + 'px');
+      s.style.setProperty('--dy', Math.sin(a) * r - 80 + 'px');
+      s.style.setProperty('--r', (Math.random() * 90 - 45) + 'deg');
+      fx.appendChild(s); setTimeout(() => s.remove(), 1700);
+    }
+  }
+  env.addEventListener('click', () => {
+    if (env.classList.contains('open')) return;
+    env.classList.add('open');
+    const r = env.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 2);
+    setTimeout(() => {
+      document.getElementById('stage').style.display = 'none';
+      document.getElementById('content').classList.add('show');
+      window.scrollTo(0, 0);
+      renderCountdown(); setInterval(renderCountdown, 1000);
+    }, 1500);
+  });
+</script>
+</body>
+</html>
