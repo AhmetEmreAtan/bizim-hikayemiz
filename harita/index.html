@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<title>Bizim Haritamız 🗺️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#b8324a;--pink:#ff8fb3;--gold:#ffd27a}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%}
+  body{font-family:Nunito,"Segoe UI",system-ui,sans-serif;color:#fff6ee;overflow-x:hidden;
+    background:linear-gradient(170deg,#141a3a 0%,#2a1e4f 50%,#4a2352 100%);min-height:100vh}
+  [hidden]{display:none!important}
+  .top{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#141a3a 85%,rgba(20,26,58,0));padding:12px 12px 14px}
+  .bar{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .home{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:#fff;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+  h1{font-family:Caveat,cursive;font-size:clamp(36px,8vw,50px);line-height:1;margin:0;flex:1}
+  .km{font-size:13px;color:#d8cdf0;text-align:right;line-height:1.25}
+  .km b{color:#fff;font-size:15px}
+  .mapwrap{max-width:760px;margin:6px auto 0;position:relative}
+  svg.map{display:block;width:100%;height:auto;max-height:38vh}
+  .land{fill:#2d3a72;stroke:#6f7fc4;stroke-width:1.6;stroke-linejoin:round}
+  .sea{fill:none}
+  .route{fill:none;stroke:rgba(255,255,255,.18);stroke-width:2.4;stroke-dasharray:6 7;stroke-linecap:round}
+  .route.on{stroke:var(--pink);stroke-width:3.4;animation:dash 1s linear infinite}
+  @keyframes dash{to{stroke-dashoffset:-26}}
+  .pin circle.dot{fill:#fff;stroke:var(--ink);stroke-width:3}
+  .pin .ring{fill:none;stroke:var(--pink);stroke-width:2;opacity:0}
+  .pin.on .ring{animation:ring 1.6s ease-out infinite}
+  .pin.on circle.dot{fill:var(--pink)}
+  @keyframes ring{0%{r:12;opacity:.9}100%{r:44;opacity:0}}
+  .pin text{font-family:Caveat,cursive;font-weight:700;font-size:42px;fill:#fff;paint-order:stroke;stroke:#141a3a;stroke-width:7px}
+  .plane{font-size:22px}
+
+  main{max-width:640px;margin:0 auto;padding:8px 16px 60px;position:relative}
+  .line{position:absolute;left:35px;top:20px;bottom:60px;width:3px;background:linear-gradient(var(--pink) var(--p,50%),rgba(255,255,255,.18) var(--p,50%));border-radius:3px}
+  .ev{position:relative;padding-left:56px;margin:0 0 22px;cursor:pointer}
+  .ev .ic{position:absolute;left:0;top:4px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:20px;
+    background:#2d3a72;border:3px solid var(--pink);box-shadow:0 0 0 5px rgba(20,26,58,.9);transition:.3s}
+  .ev.plan .ic{border-style:dashed;border-color:rgba(255,255,255,.45);background:#232a52}
+  .card{background:rgba(255,255,255,.08);border:1px solid rgba(255,190,215,.22);border-radius:18px;padding:14px 16px;transition:.3s}
+  .ev.on .card{background:rgba(255,143,179,.16);border-color:var(--pink);transform:translateX(4px)}
+  .ev.on .ic{transform:scale(1.12)}
+  .ev.plan .card{border-style:dashed}
+  .date{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#ffb3c9}
+  .ev.plan .date{color:#c9c2ea}
+  .card h3{font-family:Caveat,cursive;font-size:30px;line-height:1.05;margin:2px 0 4px}
+  .card p{margin:0;color:#eadff2;font-size:16px;line-height:1.45}
+  .left{display:inline-block;margin-top:8px;font-size:13px;font-weight:800;color:var(--gold);background:rgba(255,210,122,.12);border-radius:999px;padding:3px 10px}
+  .today{position:relative;padding-left:56px;margin:0 0 22px;font-family:Caveat,cursive;font-size:26px;color:var(--gold)}
+  .today::before{content:"";position:absolute;left:27px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:var(--gold);box-shadow:0 0 18px var(--gold)}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="bar">
+    <a class="home" href="../" aria-label="Ana ekran">⌂</a>
+    <h1>Bizim Haritamız</h1>
+    <div class="km" id="km"></div>
+  </div>
+  <div class="mapwrap"><svg class="map" id="map" viewBox="0 0 980 440" aria-label="Türkiye haritası"></svg></div>
+</div>
+<main>
+  <div class="line" id="line"></div>
+  <div id="list"></div>
+</main>
+
+<script>
+/* ============================== İÇERİK ==============================
+   Yerler (enlem, boylam) ve olaylar. Buradan düzenleyebilirsin.
+   place: haritada yanacak yer, route: [nereden, nereye] (isteğe bağlı) */
+const PLACES = {
+  ist: { name: 'İstanbul', lat: 41.01, lon: 28.98, dy: -22 },
+  man: { name: 'Manisa', lat: 38.61, lon: 27.43, dy: 48, dx: 30 },
+  erz: { name: 'Erzincan', lat: 39.75, lon: 39.49, dy: -22 },
+};
+const EVENTS = [
+  { d: new Date(2026, 3, 26), e: '💬', t: 'Neden olmasın?', place: 'man', route: ['ist', 'man'],
+    m: 'Instagram\'da beğendiğin bir reels\'i sana attım, altına "neden olmasın?" yazdım. İlk istek de ilk mesaj da benden.' },
+  { d: new Date(2026, 4, 12), e: '💕', t: 'Sevgili olduk', place: 'man', route: ['ist', 'man'],
+    m: 'İlk kez "biz" dediğimiz gün. İstanbul ile Manisa arasında telefonlar hiç susmadı.' },
+  { d: new Date(2026, 8, 5), e: '📚', t: 'KPSS mesajı', place: 'man', route: ['ist', 'man'],
+    m: 'KPSS\'ye girerken sana başarılar diledim. Sonra yeniden konuşmaya başladık.' },
+  { d: new Date(2026, 9, 4), e: '🎖️', t: 'Erzincan', place: 'erz', route: ['ist', 'erz'],
+    m: 'Askerlik için Erzincan\'a gittim. Uzaktaydım ama muhabbetimiz en çok orada büyüdü.' },
+  { d: new Date(2026, 9, 29), e: '❤️', t: 'Yeniden biz', place: 'ist', route: ['erz', 'ist'],
+    m: 'Askerden döndüm ve yeniden sevgili olduk. Bu sefer hiç bırakmamak üzere.' },
+  { d: new Date(2026, 10, 26), e: '🫶', t: 'İlk buluşma', place: 'man', route: ['ist', 'man'],
+    m: 'Manisa\'da ilk kez yüz yüze. Birbirimizi ilk gördüğümüz o an, ilk dokunuş ve bana ilk kez "seni seviyorum" dediğin gün.' },
+  { d: new Date(2027, 0, 9), e: '👨‍👩‍👧', t: 'Ailenle tanışma', place: 'man', route: ['ist', 'man'],
+    m: 'Ailenle tanışmaya geliyorum. Ertesi gün de senin doğum günün 🎂' },
+  { d: new Date(2027, 4, 29), e: '💍', t: 'Nişan', place: 'man',
+    m: 'Parmağına yüzüğü takacağım gün.' },
+  { d: new Date(2027, 9, 1), month: true, e: '🤍', t: 'Düğün', place: 'ist', route: ['man', 'ist'],
+    m: 'Ve sonra İstanbul. Bu sefer yol tek yön.' },
+  { d: null, e: '🏠', t: 'Bizim ev', place: 'ist',
+    m: 'İstanbul\'da aynı evin ışıklarını beraber yakacağımız günler. Bu haritaya daha çok yer ekleyeceğiz.' },
+];
+/* ==================================================================== */
+
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const proj = (lon, lat) => [(lon - 25.6) * 50, (42.3 - lat) * 65];
+
+// Basitleştirilmiş Türkiye kıyı çizgisi (boylam, enlem)
+const THRACE = [[26.05,40.7],[26.2,40.05],[26.7,40.45],[27.5,40.97],[28.6,41.0],[29.05,41.05],[29.1,41.25],[28.6,41.35],[28.0,41.62],[28.0,41.98],[27.0,42.08],[26.55,41.85],[26.35,41.7],[26.6,41.3],[26.3,40.9]];
+const ANATOLIA = [[29.1,41.2],[29.6,41.18],[30.7,41.1],[31.4,41.25],[31.8,41.45],[32.3,41.72],[33.3,42.0],[34.2,41.95],[35.15,42.02],[35.6,41.6],[36.33,41.29],[36.9,41.35],[37.9,41.0],[38.4,40.92],[39.7,41.0],[40.5,41.03],[41.4,41.4],[41.6,41.52],[42.5,41.45],[43.5,41.1],[43.7,40.7],[43.6,40.1],[44.8,39.7],[44.3,39.4],[44.0,38.9],[44.3,38.3],[44.4,37.8],[44.8,37.3],[44.2,37.15],[43.4,37.3],[42.4,37.1],[41.0,37.08],[40.0,36.85],[39.0,36.7],[38.0,36.85],[37.0,36.65],[36.7,36.8],[36.6,36.2],[36.15,35.8],[35.9,36.2],[36.2,36.6],[35.3,36.6],[34.6,36.8],[33.9,36.3],[32.8,36.05],[32.0,36.5],[30.7,36.85],[30.5,36.4],[29.6,36.2],[29.1,36.6],[28.3,36.8],[27.6,36.7],[27.4,37.0],[27.3,37.4],[27.25,37.85],[26.3,38.3],[26.7,38.4],[27.1,38.45],[26.9,39.07],[26.7,39.3],[26.9,39.55],[26.1,39.5],[26.2,39.9],[26.4,40.15],[26.8,40.4],[27.5,40.4],[27.97,40.35],[28.9,40.37],[29.15,40.43],[29.9,40.76],[29.3,40.85],[29.05,41.0]];
+const toPath = pts => 'M' + pts.map(([lo, la]) => proj(lo, la).map(v => v.toFixed(1)).join(' ')).join('L') + 'Z';
+
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; }
+const svg = $('map');
+el('path', { d: toPath(THRACE), class: 'land' }, svg);
+el('path', { d: toPath(ANATOLIA), class: 'land' }, svg);
+
+// rotalar
+const routes = {};
+function routeKey(a, b) { return [a, b].sort().join('-'); }
+for (const ev of EVENTS) if (ev.route) {
+  const k = routeKey(...ev.route); if (routes[k]) continue;
+  const [x1, y1] = proj(PLACES[ev.route[0]].lon, PLACES[ev.route[0]].lat), [x2, y2] = proj(PLACES[ev.route[1]].lon, PLACES[ev.route[1]].lat);
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - Math.hypot(x2 - x1, y2 - y1) * .22;
+  routes[k] = el('path', { d: `M${x1} ${y1}Q${mx} ${my} ${x2} ${y2}`, class: 'route' }, svg);
+}
+// iğneler
+const pins = {};
+for (const id in PLACES) {
+  const p = PLACES[id], [x, y] = proj(p.lon, p.lat);
+  const g = el('g', { class: 'pin' }, svg);
+  el('circle', { cx: x, cy: y, r: 12, class: 'ring' }, g);
+  el('circle', { cx: x, cy: y, r: 12, class: 'dot' }, g);
+  const t = el('text', { x: x + (p.dx || 0), y: y + p.dy, 'text-anchor': 'middle' }, g); t.textContent = p.name;
+  pins[id] = g;
+}
+
+// mesafe
+function km(a, b) {
+  const R = 6371, r = Math.PI / 180, A = PLACES[a], B = PLACES[b];
+  const dLa = (B.lat - A.lat) * r, dLo = (B.lon - A.lon) * r;
+  const h = Math.sin(dLa / 2) ** 2 + Math.cos(A.lat * r) * Math.cos(B.lat * r) * Math.sin(dLo / 2) ** 2;
+  return Math.round(2 * R * Math.asin(Math.sqrt(h)));
+}
+$('km').innerHTML = `İstanbul ⇄ Manisa<br><b>${km('ist', 'man')} km</b> kuş uçuşu`;
+
+// zaman tüneli
+const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const fmt = ev => !ev.d ? 'Sonra…' : ev.month ? ev.d.toLocaleDateString('tr-TR', { month: 'long', year: 'numeric' }) : ev.d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+const list = $('list'); let todayPlaced = false;
+EVENTS.forEach((ev, i) => {
+  const future = !ev.d || ev.d > today;
+  if (future && !todayPlaced) {
+    todayPlaced = true;
+    const t = document.createElement('div'); t.className = 'today'; t.id = 'today';
+    t.textContent = `Bugün • ${today.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' })}`;
+    list.appendChild(t);
+  }
+  const d = document.createElement('div'); d.className = 'ev' + (future ? ' plan' : ''); d.dataset.i = i;
+  let left = '';
+  if (future && ev.d) {
+    const n = Math.round((ev.d - today) / 864e5);
+    left = `<span class="left">${ev.month ? 'yaklaşık ' : ''}${n} gün kaldı</span>`;
+  }
+  d.innerHTML = `<div class="ic">${ev.e}</div><div class="card"><div class="date">${fmt(ev)}${future && ev.d ? ' • plan' : ''}</div><h3>${ev.t}</h3><p>${ev.m}</p>${left}</div>`;
+  d.onclick = () => activate(i, true);
+  list.appendChild(d);
+});
+
+let active = -1;
+function activate(i, scrollMap) {
+  if (i === active) return; active = i;
+  document.querySelectorAll('.ev').forEach(e => e.classList.toggle('on', +e.dataset.i === i));
+  const ev = EVENTS[i];
+  for (const id in pins) pins[id].classList.toggle('on', id === ev.place);
+  for (const k in routes) routes[k].classList.toggle('on', !!ev.route && k === routeKey(...ev.route));
+  if (scrollMap) window.scrollTo({ top: window.scrollY, behavior: 'smooth' });
+}
+// kaydırınca ortadaki olayı haritada göster
+function onScroll() {
+  const mid = innerHeight * .62; let best = -1, bd = 1e9;
+  document.querySelectorAll('.ev').forEach(e => { const r = e.getBoundingClientRect(); const dd = Math.abs(r.top + r.height / 2 - mid); if (dd < bd) { bd = dd; best = +e.dataset.i; } });
+  if (best >= 0) activate(best);
+  // çizgi ilerlemesi: bugüne kadar dolu
+  const t = $('today'), line = $('line');
+  if (t) { const lr = line.getBoundingClientRect(), tr = t.getBoundingClientRect(); line.style.setProperty('--p', Math.max(0, Math.min(100, (tr.top + tr.height / 2 - lr.top) / lr.height * 100)) + '%'); }
+}
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', onScroll);
+onScroll();
+// açılışta bugüne yakın olaya kaydır
+setTimeout(() => { const t = $('today'); if (t && t.getBoundingClientRect().top > innerHeight) t.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 600);
+</script>
+</body>
+</html>

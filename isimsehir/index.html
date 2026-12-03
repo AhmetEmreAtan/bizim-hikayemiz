@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<title>İsim Şehir 📝</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--pink:#ff8fb3;--rose:#ff4d6d;--A:#6fa8ff;--S:#ff8fb3;--paper:#fffaf0}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%}
+  body{font-family:Nunito,"Segoe UI",system-ui,sans-serif;color:#fff6ee;overflow-x:hidden;min-height:100vh;
+    background:radial-gradient(800px 480px at 15% -10%, rgba(120,200,160,.25), transparent 60%),
+      linear-gradient(160deg,#16213a 0%,#2b2550 55%,#4a2752 100%)}
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer}
+  [hidden]{display:none!important}
+  header{max-width:620px;margin:0 auto;padding:12px 14px;display:flex;align-items:center;gap:10px}
+  .ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:#fff;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);font-size:17px}
+  .score{flex:1;display:flex;justify-content:center;align-items:center;gap:10px;font-weight:800}
+  .pl{display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.08)}
+  .pl i{width:10px;height:10px;border-radius:50%} .pl.A i{background:var(--A)} .pl.S i{background:var(--S)}
+  .pl b{font-size:18px}
+  .sub{font-size:12px;color:#cdb7e0;text-align:center;margin-top:-4px}
+  main{max-width:620px;margin:0 auto;padding:8px 16px 40px}
+  .center{text-align:center}
+  .btn{border:0;border-radius:999px;padding:13px 22px;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,#ff4d6d,#ff8fb3);
+    box-shadow:0 10px 24px rgba(255,77,109,.3)}
+  .btn.sec{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);box-shadow:none}
+  .btn.big{font-size:19px;padding:16px 30px}
+  .wait{color:#e6cfe0;font-size:15px;margin-top:10px}
+  .dots::after{content:"";animation:dots 1.2s steps(4) infinite}
+  @keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+  .letter{width:120px;height:120px;margin:10px auto 6px;border-radius:28px;display:grid;place-items:center;font-size:72px;font-weight:800;
+    background:var(--paper);color:#3a2033;box-shadow:0 14px 34px rgba(0,0,0,.35),inset 0 -6px 0 rgba(0,0,0,.08)}
+  .letter.spin{animation:wob .12s linear infinite}
+  @keyframes wob{50%{transform:rotate(6deg) scale(.96)}}
+  .round{font-size:14px;color:#d8c6e8;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+  .timer{height:10px;border-radius:10px;background:rgba(255,255,255,.15);overflow:hidden;margin:12px 0 4px}
+  .timer i{display:block;height:100%;background:linear-gradient(90deg,#7fe0b0,#ffd166);border-radius:10px;transition:width .25s linear}
+  .timer.low i{background:linear-gradient(90deg,#ff4d6d,#ff8fb3)}
+  .tleft{display:flex;justify-content:space-between;font-size:14px;color:#e6d6ee;font-weight:700}
+  .sheet{background:var(--paper);color:#3a2033;border-radius:20px;padding:12px 14px;margin-top:12px;box-shadow:0 16px 36px rgba(0,0,0,.3);
+    background-image:repeating-linear-gradient(transparent 0 47px,rgba(80,120,200,.15) 47px 48px)}
+  .field{display:flex;align-items:center;gap:10px;height:48px}
+  .field label{width:72px;flex:none;font-family:Caveat,cursive;font-weight:700;font-size:26px;color:#b8324a}
+  .field input{flex:1;min-width:0;border:0;background:transparent;font-family:Caveat,cursive;font-size:30px;outline:none;color:#1f2a55;padding:0 4px}
+  .field input::placeholder{color:rgba(31,42,85,.25)}
+  .field .ok{width:22px;text-align:center;font-weight:800}
+  .alert{margin:10px 0 0;padding:10px 14px;border-radius:14px;background:rgba(255,77,109,.2);border:1px solid rgba(255,143,179,.5);font-weight:800;text-align:center}
+  table{width:100%;border-collapse:separate;border-spacing:0 6px;margin-top:10px}
+  th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#d9c6ea;font-weight:800;padding:0 6px;text-align:left}
+  td{background:rgba(255,255,255,.07);padding:8px 8px;vertical-align:middle}
+  td:first-child{border-radius:12px 0 0 12px;font-family:Caveat,cursive;font-size:22px;color:#ffc2d4;width:64px}
+  td:last-child{border-radius:0 12px 12px 0}
+  .cell{display:flex;align-items:center;gap:6px;justify-content:space-between}
+  .cell span{font-family:Caveat,cursive;font-size:24px;line-height:1;word-break:break-word}
+  .cell.bad span{text-decoration:line-through;opacity:.5}
+  .pts{flex:none;min-width:30px;text-align:center;font-weight:800;font-size:13px;border-radius:999px;padding:2px 6px;background:rgba(127,224,176,.2);color:#9ff0c8}
+  .pts.z{background:rgba(255,255,255,.08);color:#bba9c9}
+  .veto{flex:none;border:0;background:rgba(255,255,255,.1);border-radius:8px;font-size:12px;padding:3px 6px;color:#ffd1e0}
+  .tot td{background:rgba(255,143,179,.16);font-weight:800}
+  .hint{font-size:13px;color:#cdb7e0;text-align:center;margin:6px 0 12px}
+  .cover{text-align:center;padding:40px 10px}
+  .cover h2{font-family:Caveat,cursive;font-size:44px;margin:0 0 8px}
+  .cover p{color:#ecd3e2;margin:0 0 20px}
+  .end h2{font-family:Caveat,cursive;font-size:54px;margin:10px 0 4px;text-align:center}
+
+  .overlay{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:18px;background:rgba(14,10,28,.9);backdrop-filter:blur(5px);overflow-y:auto}
+  .menu{width:min(380px,100%);text-align:center;display:grid;gap:10px}
+  .menu h1{font-family:Caveat,cursive;font-size:52px;line-height:1;margin:0}
+  .menu p{margin:0 0 8px;color:#e9cfe0}
+  .box2{background:rgba(255,255,255,.08);border-radius:18px;padding:14px;display:grid;gap:8px}
+  .code{font-size:40px;font-weight:800;letter-spacing:.2em}
+  .menu input{text-align:center;text-transform:uppercase;letter-spacing:.3em;font-size:26px;font-weight:800;border-radius:14px;border:2px solid rgba(255,255,255,.3);
+    background:rgba(0,0,0,.25);padding:10px;outline:none}
+  .st{min-height:20px;font-size:14px;color:#ffd1e0}
+  .seg{display:flex;gap:6px;justify-content:center}
+  .seg button{border:1px solid rgba(255,255,255,.3);background:transparent;border-radius:999px;padding:6px 14px;font-weight:800}
+  .seg button.on{background:#fff;color:#3a2033}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:40;background:#fff6ee;color:#5a2a3c;font-weight:800;padding:10px 18px;border-radius:999px;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transition:.3s;pointer-events:none;max-width:92vw;text-align:center}
+  .toast.show{opacity:1}
+  .confetti{position:fixed;top:-30px;z-index:50;pointer-events:none;animation:conf linear forwards}
+  @keyframes conf{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+</style>
+</head>
+<body>
+<header>
+  <a class="ic" href="../" aria-label="Ana ekran">⌂</a>
+  <div class="score">
+    <span class="pl A"><i></i>Ahmet <b id="scA">0</b></span>
+    <span class="pl S"><i></i>Sinem <b id="scS">0</b></span>
+  </div>
+  <button class="ic" id="menuBtn" aria-label="Menü">☰</button>
+</header>
+<div class="sub" id="onl"></div>
+<main id="main"></main>
+
+<div class="overlay" id="menu">
+  <div class="menu">
+    <h1>İsim Şehir 📝</h1>
+    <p>Harf gelir, süre başlar. İsim, şehir, hayvan, bitki, eşya, ülke… Aynı cevap 5, farklı cevap 10, bir tek sen bulduysan 20 puan!</p>
+    <div class="seg" id="roundsSeg"><button data-r="3">3 tur</button><button data-r="5" class="on">5 tur</button><button data-r="8">8 tur</button></div>
+    <button class="btn" id="localBtn">📱 Aynı cihazda oyna</button>
+    <button class="btn sec" id="hostBtn">🌐 Online: Oda kur</button>
+    <button class="btn sec" id="joinBtn">🌐 Online: Odaya katıl</button>
+    <div class="box2" id="hostBox" hidden>
+      <div>Oda kodun:</div><div class="code" id="codeTxt">····</div>
+      <button class="btn sec" id="roleBtn">Ben: Ahmet (değiştir)</button>
+      <div class="st" id="hostSt"></div>
+    </div>
+    <div class="box2" id="joinBox" hidden>
+      <input id="codeIn" maxlength="4" placeholder="KOD" autocomplete="off">
+      <button class="btn" id="connectBtn">Bağlan</button>
+      <div class="st" id="joinSt"></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="../ortak/oda.js"></script>
+<script>
+const CATS = ['İsim', 'Şehir', 'Hayvan', 'Bitki', 'Eşya', 'Ülke'];
+const LETTERS = 'ABCÇDEFGHIİKLMNOÖPRSŞTUÜVYZ'.split('');
+const TIME = 90000, STOP_GRACE = 10000;
+
+const $ = id => document.getElementById(id);
+const NAME = { A: 'Ahmet', S: 'Sinem' }, other = p => p === 'A' ? 'S' : 'A';
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const norm = t => (t || '').toLocaleLowerCase('tr').replace(/\s+/g, '');
+let state = null, myP = 'A', rounds = 5, localReady = null, deadlineLocal = 0;
+
+/* ---------- puanlama ---------- */
+function valid(s, p, i) {
+  const a = (s.ans[p] || [])[i] || '';
+  return !!a.trim() && a.trim().toLocaleUpperCase('tr').startsWith(s.letter) && !(s.veto[p] && s.veto[p][i]);
+}
+function points(s) {
+  const pts = { A: [], S: [] }, tot = { A: 0, S: 0 };
+  CATS.forEach((_, i) => {
+    const va = valid(s, 'A', i), vs = valid(s, 'S', i);
+    let a = 0, b = 0;
+    if (va && vs) { if (norm(s.ans.A[i]) === norm(s.ans.S[i])) a = b = 5; else a = b = 10; }
+    else if (va) a = 20; else if (vs) b = 20;
+    pts.A.push(a); pts.S.push(b); tot.A += a; tot.S += b;
+  });
+  return { pts, tot };
+}
+
+/* ---------- kurallar (host / aynı cihaz) ---------- */
+function newGame() {
+  return { v: (state ? state.v : 0) + 1, phase: 'spin', round: 1, rounds, letter: '', used: [], deadline: 0, remain: 0,
+    done: { A: false, S: false }, ans: { A: null, S: null }, veto: { A: {}, S: {} }, scores: { A: 0, S: 0 }, stopBy: null };
+}
+function act(by, a) {
+  const s = state; if (!s) return;
+  const now = Date.now();
+  if (a.a === 'spin' && s.phase === 'spin') {
+    const pool = LETTERS.filter(l => !s.used.includes(l));
+    s.letter = pool[Math.floor(Math.random() * pool.length)]; s.used.push(s.letter);
+    s.phase = 'write'; s.done = { A: false, S: false }; s.ans = { A: null, S: null }; s.veto = { A: {}, S: {} }; s.stopBy = null;
+    s.deadline = Oda.mode === 'local' ? 0 : now + TIME + 1200;
+  } else if (a.a === 'ready' && s.phase === 'write' && Oda.mode === 'local') {
+    s.deadline = now + TIME;
+  } else if (a.a === 'done' && s.phase === 'write' && !s.done[by] && Array.isArray(a.ans)) {
+    s.ans[by] = CATS.map((_, i) => String(a.ans[i] || '').slice(0, 30));
+    s.done[by] = true;
+    if (s.done.A && s.done.S) s.phase = 'score';
+    else if (Oda.mode !== 'local' && !s.stopBy) { s.stopBy = by; s.deadline = Math.min(s.deadline, now + STOP_GRACE); }
+    else if (Oda.mode === 'local') s.deadline = 0;
+  } else if (a.a === 'veto' && s.phase === 'score' && (a.p === 'A' || a.p === 'S') && a.i >= 0 && a.i < CATS.length) {
+    s.veto[a.p][a.i] = !s.veto[a.p][a.i];
+  } else if (a.a === 'next' && s.phase === 'score') {
+    const { tot } = points(s); s.scores.A += tot.A; s.scores.S += tot.S;
+    if (s.round >= s.rounds) s.phase = 'end'; else { s.round++; s.phase = 'spin'; }
+  } else if (a.a === 'again' && s.phase === 'end') {
+    state = newGame();
+  } else return;
+  commit();
+}
+function commit() {
+  state.v++;
+  if (Oda.mode === 'host') { state.remain = state.deadline ? state.deadline - Date.now() : 0; Oda.send({ t: 'state', s: state }); }
+  render();
+}
+function send(a) {
+  if (Oda.mode === 'guest') return Oda.send({ t: 'act', a });
+  act(Oda.mode === 'local' ? (a.by || 'A') : myP, a);
+}
+// host: süre bittiği halde cevap gelmezse boş say
+setInterval(() => {
+  const s = state; if (!s || Oda.mode !== 'host' || s.phase !== 'write' || !s.deadline) return;
+  if (Date.now() > s.deadline + 4000) for (const p of ['A', 'S']) if (!s.done[p]) act(p, { a: 'done', ans: [] });
+}, 1000);
+
+/* ---------- çizim ---------- */
+let screenKey = '', spinUntil = 0, lastLetter = '';
+function writer() {
+  const s = state;
+  if (Oda.mode !== 'local') return myP;
+  return !s.done.A ? 'A' : 'S';
+}
+function render() {
+  const s = state, m = $('main'); if (!s) return;
+  $('scA').textContent = s.scores.A; $('scS').textContent = s.scores.S;
+  $('onl').textContent = (Oda.mode === 'local' ? '' : `🌐 Online • sen ${NAME[myP]}'sin • `) + `Tur ${Math.min(s.round, s.rounds)}/${s.rounds}`;
+  if (s.phase === 'write' && s.letter !== lastLetter) { lastLetter = s.letter; spinUntil = Date.now() + 1300; }
+  if (Oda.mode === 'guest') deadlineLocal = s.deadline ? Date.now() + s.remain : 0; else deadlineLocal = s.deadline;
+  const me = writer();
+  const key = [s.phase, s.round, s.letter, s.done.A, s.done.S, localReady, me, s.phase === 'score' || s.phase === 'end' ? s.v : ''].join('|');
+  if (key === screenKey) return dyn();
+  // yazarken yeniden çizilirse yazılanları koru
+  const oldIns = [...document.querySelectorAll('.field input')];
+  const keep = s.phase === 'write' ? oldIns.map(i => i.value) : null, focusIdx = oldIns.indexOf(document.activeElement);
+  screenKey = key;
+
+  if (s.phase === 'spin') {
+    m.innerHTML = `<div class="center"><div class="round">Tur ${s.round}/${s.rounds}</div><div class="letter">?</div>
+      <p>${s.round === 1 ? 'Hazır mısınız?' : 'Sıradaki harf…'}</p><button class="btn big" id="spinBtn">🎲 Harf çek</button></div>`;
+    $('spinBtn').onclick = () => send({ a: 'spin' });
+    return;
+  }
+  if (s.phase === 'write') {
+    if (Oda.mode === 'local' && localReady !== me) {
+      m.innerHTML = `<div class="cover"><h2>Sıra ${me === 'A' ? "Ahmet'te" : "Sinem'de"} ✍️</h2><p>${me === 'S' ? 'Ahmet' : 'Sinem'} bakmasın! Harf: <b>${s.letter}</b> • süre 90 saniye</p><button class="btn" id="readyBtn">Ben ${NAME[me]}, başla</button></div>`;
+      $('readyBtn').onclick = () => { localReady = me; send({ a: 'ready', by: me }); };
+      return;
+    }
+    if (s.done[me]) {
+      m.innerHTML = `<div class="center"><div class="round">Tur ${s.round}/${s.rounds}</div><div class="letter">${s.letter}</div>
+        <p>Kağıdını teslim ettin ✓</p><div class="wait">${NAME[other(me)]} yazıyor<span class="dots"></span> <b id="tl"></b></div></div>`;
+      return dyn();
+    }
+    m.innerHTML = `<div class="center"><div class="round">Tur ${s.round}/${s.rounds} • ${NAME[me]}</div><div class="letter spin" id="let">${s.letter}</div></div>
+      <div class="timer" id="timer"><i id="tbar"></i></div><div class="tleft"><span id="tl"></span><span id="stopInfo"></span></div>
+      <div class="sheet">${CATS.map((c, i) => `<div class="field"><label for="f${i}">${c}</label><input id="f${i}" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="30" placeholder="${s.letter}…"><span class="ok" id="ok${i}"></span></div>`).join('')}</div>
+      <div class="center" style="margin-top:14px"><button class="btn big" id="doneBtn">Bitti! ✋</button></div>`;
+    const ins = [...document.querySelectorAll('.field input')];
+    ins.forEach((inp, i) => {
+      if (keep && keep[i]) inp.value = keep[i];
+      inp.oninput = () => markOk(inp, i);
+      inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); (ins[i + 1] || $('doneBtn')).focus(); } };
+      markOk(inp, i);
+    });
+    $('doneBtn').onclick = submit;
+    if (focusIdx >= 0 && ins[focusIdx]) ins[focusIdx].focus({ preventScroll: true });
+    else if (!keep || !keep.some(Boolean)) setTimeout(() => ins[0] && ins[0].focus({ preventScroll: true }), 50);
+    return dyn();
+  }
+  if (s.phase === 'score') {
+    const { pts, tot } = points(s);
+    const cell = (p, i) => {
+      const a = s.ans[p][i] || '', bad = !valid(s, p, i);
+      return `<div class="cell ${a && bad ? 'bad' : ''}"><span>${esc(a) || '—'}</span>${a ? `<button class="veto" data-p="${p}" data-i="${i}">${s.veto[p][i] ? '↺' : '✗'}</button>` : ''}<b class="pts ${pts[p][i] ? '' : 'z'}">${pts[p][i]}</b></div>`;
+    };
+    m.innerHTML = `<div class="center"><div class="round">Tur ${s.round}/${s.rounds} sonucu</div><div class="letter" style="width:84px;height:84px;font-size:50px;border-radius:20px">${s.letter}</div></div>
+      <table><tr><th></th><th>Ahmet</th><th>Sinem</th></tr>
+      ${CATS.map((c, i) => `<tr><td>${c}</td><td>${cell('A', i)}</td><td>${cell('S', i)}</td></tr>`).join('')}
+      <tr class="tot"><td>Tur</td><td>+${tot.A}</td><td>+${tot.S}</td></tr></table>
+      <p class="hint">Uydurma bir cevap mı var? ✗ ile iptal edebilirsiniz. Aynı cevap 5, farklı 10, tek bulan 20 puan.</p>
+      <div class="center"><button class="btn big" id="nextBtn">${s.round >= s.rounds ? 'Sonuçlar 🏆' : 'Sonraki tur →'}</button></div>`;
+    m.querySelectorAll('.veto').forEach(b => b.onclick = () => send({ a: 'veto', p: b.dataset.p, i: +b.dataset.i }));
+    $('nextBtn').onclick = () => send({ a: 'next' });
+    return;
+  }
+  if (s.phase === 'end') {
+    const a = s.scores.A, b = s.scores.S;
+    m.innerHTML = `<div class="end"><h2>${a === b ? 'Berabere! 🤝' : `${a > b ? 'Ahmet' : 'Sinem'} kazandı! 🏆`}</h2>
+      <p class="center" style="font-size:20px">Ahmet <b>${a}</b> – <b>${b}</b> Sinem</p>
+      <p class="center">${a === b ? 'Kafa kafaya!' : a > b ? 'Sinem rövanş istiyor gibi 👀' : 'Sinemcik kelimelerin kraliçesi 👑'}</p>
+      <div class="center"><button class="btn big" id="againBtn">Yeni oyun 🔁</button></div></div>`;
+    $('againBtn').onclick = () => send({ a: 'again' });
+    confetti(80);
+  }
+}
+function markOk(inp, i) {
+  const v = inp.value.trim(), ok = $('ok' + i); if (!ok) return;
+  ok.textContent = !v ? '' : v.toLocaleUpperCase('tr').startsWith(state.letter) ? '✓' : '✗';
+  ok.style.color = ok.textContent === '✓' ? '#2f9a62' : '#d0344f';
+}
+function submit() {
+  const s = state; if (!s || s.phase !== 'write') return;
+  const me = writer(); if (s.done[me]) return;
+  const ans = [...document.querySelectorAll('.field input')].map(i => i.value.trim());
+  if (Oda.mode === 'local') localReady = null;
+  send({ a: 'done', ans, by: me });
+}
+function dyn() {
+  const s = state; if (!s) return;
+  const l = $('let'); if (l) l.classList.toggle('spin', Date.now() < spinUntil);
+  if (l && Date.now() < spinUntil) l.textContent = LETTERS[Math.floor(Math.random() * LETTERS.length)]; else if (l) l.textContent = s.letter;
+  if (s.phase !== 'write') return;
+  const left = deadlineLocal ? Math.max(0, deadlineLocal - Date.now()) : TIME;
+  const tl = $('tl'); if (tl) tl.textContent = `⏱ ${Math.ceil(left / 1000)} sn`;
+  const bar = $('tbar'); if (bar) { bar.style.width = Math.min(100, left / TIME * 100) + '%'; $('timer').classList.toggle('low', left < 15000); }
+  const si = $('stopInfo'); if (si) si.textContent = s.stopBy && s.stopBy !== writer() ? `${NAME[s.stopBy]} bitirdi! ⚡` : '';
+  // süre bitti → otomatik teslim
+  const me = writer();
+  if (deadlineLocal && left <= 0 && !s.done[me] && (Oda.mode !== 'local' || localReady === me) && $('doneBtn')) submit();
+}
+setInterval(dyn, 200);
+
+/* ---------- menü / online ---------- */
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2600); }
+function start(s) { state = s; screenKey = ''; lastLetter = ''; $('menu').hidden = true; render(); }
+let lastStop = null;
+const ROOM = {
+  prefix: 'bizimisim-',
+  onCode: c => { $('codeTxt').textContent = c; $('hostSt').textContent = `Kodu ${NAME[other(myP)]}'e gönder, bekleniyor…`; },
+  onStatus: t => { $('hostSt').textContent = t; $('joinSt').textContent = t; },
+  onConnect: () => {
+    if (Oda.mode === 'host') { Oda.send({ t: 'hello', role: other(myP) }); start(newGame()); commit(); toast(`${NAME[other(myP)]} bağlandı! 💞`); }
+    else $('joinSt').textContent = 'Bağlandı, oyun açılıyor…';
+  },
+  onData: m => {
+    if (!m || typeof m !== 'object') return;
+    if (m.t === 'act' && Oda.mode === 'host' && m.a) act(other(myP), m.a);
+    else if (m.t === 'hello' && Oda.mode === 'guest' && (m.role === 'A' || m.role === 'S')) myP = m.role;
+    else if (m.t === 'state' && Oda.mode === 'guest' && m.s) {
+      const first = !$('menu').hidden; state = m.s;
+      if (first) { start(state); toast('Bağlandı! 💞'); } else render();
+    }
+    if (state && state.stopBy && state.stopBy !== lastStop && state.stopBy !== myP && Oda.mode !== 'local') toast(`${NAME[state.stopBy]} bitirdi! 10 saniyen var ⚡`);
+    lastStop = state && state.stopBy;
+  },
+  onLost: () => { toast('Bağlantı koptu 💔'); openMenu(); },
+};
+// host tarafında da "bitirdi" uyarısı
+const _act = act;
+act = function (by, a) { const before = state && state.stopBy; _act(by, a); if (Oda.mode === 'host' && state && state.stopBy && !before && state.stopBy !== myP) toast(`${NAME[state.stopBy]} bitirdi! 10 saniyen var ⚡`); };
+
+function openMenu() { $('menu').hidden = false; $('hostBox').hidden = true; $('joinBox').hidden = true; }
+document.querySelectorAll('#roundsSeg button').forEach(b => b.onclick = () => { rounds = +b.dataset.r; document.querySelectorAll('#roundsSeg button').forEach(x => x.classList.toggle('on', x === b)); });
+$('localBtn').onclick = () => { Oda.leave(true); localReady = null; start(newGame()); };
+$('hostBtn').onclick = () => { $('hostBox').hidden = false; $('joinBox').hidden = true; $('codeTxt').textContent = '····'; Oda.host(ROOM); };
+$('joinBtn').onclick = () => { Oda.leave(true); $('joinBox').hidden = false; $('hostBox').hidden = true; $('joinSt').textContent = ''; $('codeIn').focus(); };
+$('roleBtn').onclick = () => { myP = other(myP); $('roleBtn').textContent = `Ben: ${NAME[myP]} (değiştir)`; $('hostSt').textContent = `Kodu ${NAME[other(myP)]}'e gönder, bekleniyor…`; };
+$('codeIn').oninput = e => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); };
+$('codeIn').onkeydown = e => { if (e.key === 'Enter') $('connectBtn').click(); };
+$('connectBtn').onclick = () => { const c = $('codeIn').value.trim(); if (c.length !== 4) return $('joinSt').textContent = '4 haneli kodu yaz'; Oda.join(ROOM, c); };
+$('menuBtn').onclick = () => { if (Oda.connected && !confirm('Online bağlantı kesilsin mi?')) return; Oda.leave(true); openMenu(); };
+
+function confetti(k) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ch = ['❤', '✦', '●', '▲'], cols = ['#ff4d6d', '#ffd166', '#8fd3ff', '#7fe0b0', '#ff8fb3', '#fff'];
+  for (let i = 0; i < k; i++) {
+    const s = document.createElement('span'); s.className = 'confetti'; s.textContent = ch[i % ch.length];
+    s.style.left = Math.random() * innerWidth + 'px'; s.style.color = cols[i % cols.length]; s.style.fontSize = 8 + Math.random() * 12 + 'px';
+    s.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px'); s.style.setProperty('--r', (Math.random() * 900 - 450) + 'deg');
+    s.style.animationDuration = 2.4 + Math.random() * 2 + 's'; document.body.appendChild(s); setTimeout(() => s.remove(), 5000);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<title>Kim Kimi Daha İyi Tanıyor? 🧠</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--pink:#ff8fb3;--rose:#ff4d6d;--A:#6fa8ff;--S:#ff8fb3}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%}
+  body{font-family:Nunito,"Segoe UI",system-ui,sans-serif;color:#fff6ee;overflow-x:hidden;min-height:100vh;
+    background:radial-gradient(800px 480px at 80% -10%, rgba(255,143,179,.3), transparent 60%),
+      radial-gradient(700px 420px at -10% 110%, rgba(120,140,255,.25), transparent 60%),
+      linear-gradient(160deg,#1c1030 0%,#33204f 55%,#4f2758 100%)}
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer}
+  [hidden]{display:none!important}
+  header{max-width:600px;margin:0 auto;padding:12px 14px;display:flex;align-items:center;gap:10px}
+  .ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:#fff;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);font-size:17px}
+  .score{flex:1;display:flex;justify-content:center;align-items:center;gap:10px;font-weight:800}
+  .pl{display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.08)}
+  .pl i{width:10px;height:10px;border-radius:50%}
+  .pl.A i{background:var(--A)} .pl.S i{background:var(--S)}
+  .pl b{font-size:18px}
+  .online{font-size:12px;color:#cdb7e0;text-align:center;margin-top:-4px}
+  main{max-width:600px;margin:0 auto;padding:6px 16px 40px}
+  .prog{display:flex;gap:5px;justify-content:center;margin:4px 0 14px}
+  .prog span{width:22px;height:6px;border-radius:6px;background:rgba(255,255,255,.18)}
+  .prog span.done{background:var(--pink)} .prog span.cur{background:#fff}
+  .qcard{background:#fff8f2;color:#3d1f30;border-radius:22px;padding:20px 20px 22px;box-shadow:0 18px 40px rgba(0,0,0,.35);text-align:center;position:relative}
+  .about{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+    padding:4px 12px;border-radius:999px;color:#fff;margin-bottom:8px}
+  .about.A{background:var(--A)} .about.S{background:var(--rose)}
+  .q{font-family:Caveat,cursive;font-weight:700;font-size:clamp(32px,8vw,42px);line-height:1.08;margin:0}
+  .box{margin-top:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,190,215,.25);border-radius:20px;padding:16px}
+  .lbl{font-weight:800;margin:0 0 8px;color:#ffd6e3}
+  .inrow{display:flex;gap:8px}
+  .inrow input{flex:1;min-width:0;border-radius:14px;border:2px solid rgba(255,255,255,.25);background:rgba(0,0,0,.2);padding:12px 14px;font-size:17px;outline:none}
+  .inrow input:focus{border-color:var(--pink)}
+  .btn{border:0;border-radius:999px;padding:12px 20px;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,#ff4d6d,#ff8fb3);
+    box-shadow:0 10px 24px rgba(255,77,109,.3)}
+  .btn.sec{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);box-shadow:none}
+  .btn:disabled{opacity:.45}
+  .wait{color:#e6cfe0;font-size:15px;margin-top:10px}
+  .dots::after{content:"";animation:dots 1.2s steps(4) infinite}
+  @keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+  .reveal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .ans{border-radius:18px;padding:14px;text-align:center;background:rgba(255,255,255,.08);border:2px solid transparent;animation:flip .5s both}
+  .ans:nth-child(2){animation-delay:.25s}
+  @keyframes flip{from{transform:rotateY(90deg);opacity:0}}
+  .ans.A{border-color:var(--A)} .ans.S{border-color:var(--S)}
+  .ans small{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#d9c3e3}
+  .ans b{display:block;font-family:Caveat,cursive;font-size:30px;line-height:1.1;margin-top:4px;word-break:break-word}
+  .judge{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .judge .btn{padding:11px 16px}
+  .verdict{text-align:center;font-family:Caveat,cursive;font-size:34px;margin:14px 0 8px}
+  .center{text-align:center}
+  .cover{text-align:center;padding:40px 10px}
+  .cover h2{font-family:Caveat,cursive;font-size:44px;margin:0 0 8px}
+  .cover p{color:#ecd3e2;margin:0 0 20px}
+  .end{text-align:center}
+  .end h2{font-family:Caveat,cursive;font-size:52px;margin:6px 0}
+  .res{display:grid;gap:10px;margin:16px 0}
+  .res div{background:rgba(255,255,255,.08);border-radius:18px;padding:14px;font-size:17px}
+  .res b{font-size:26px;display:block}
+  .hist{text-align:left;margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+  .hist li{background:rgba(255,255,255,.06);border-radius:14px;padding:10px 12px;font-size:14px;color:#ecd8e6}
+  .hist li b{color:#fff}
+
+  .overlay{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:18px;background:rgba(16,8,26,.88);backdrop-filter:blur(5px);overflow-y:auto}
+  .menu{width:min(380px,100%);text-align:center;display:grid;gap:10px}
+  .menu h1{font-family:Caveat,cursive;font-size:48px;line-height:1;margin:0}
+  .menu p{margin:0 0 8px;color:#e9cfe0}
+  .box2{background:rgba(255,255,255,.08);border-radius:18px;padding:14px;display:grid;gap:8px}
+  .code{font-size:40px;font-weight:800;letter-spacing:.2em}
+  .menu input{text-align:center;text-transform:uppercase;letter-spacing:.3em;font-size:26px;font-weight:800;border-radius:14px;border:2px solid rgba(255,255,255,.3);
+    background:rgba(0,0,0,.25);padding:10px;outline:none}
+  .st{min-height:20px;font-size:14px;color:#ffd1e0}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:40;background:#fff6ee;color:#5a2a3c;font-weight:800;padding:10px 18px;border-radius:999px;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transition:.3s;pointer-events:none}
+  .toast.show{opacity:1}
+  .confetti{position:fixed;top:-30px;z-index:50;pointer-events:none;animation:conf linear forwards}
+  @keyframes conf{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+</style>
+</head>
+<body>
+<header>
+  <a class="ic" href="../" aria-label="Ana ekran">⌂</a>
+  <div class="score">
+    <span class="pl A"><i></i>Ahmet <b id="scA">0</b></span>
+    <span class="pl S"><i></i>Sinem <b id="scS">0</b></span>
+  </div>
+  <button class="ic" id="menuBtn" aria-label="Menü">☰</button>
+</header>
+<div class="online" id="onl"></div>
+<main id="main"></main>
+
+<div class="overlay" id="menu">
+  <div class="menu">
+    <h1>Kim Kimi Daha İyi Tanıyor? 🧠</h1>
+    <p>10 soru: 5'i Sinem hakkında, 5'i Ahmet hakkında. Hakkında soru sorulan dürüstçe cevaplar, diğeri tahmin eder.</p>
+    <button class="btn" id="localBtn">📱 Aynı cihazda oyna</button>
+    <button class="btn sec" id="hostBtn">🌐 Online: Oda kur</button>
+    <button class="btn sec" id="joinBtn">🌐 Online: Odaya katıl</button>
+    <div class="box2" id="hostBox" hidden>
+      <div>Oda kodun:</div><div class="code" id="codeTxt">····</div>
+      <button class="btn sec" id="roleBtn">Ben: Ahmet (değiştir)</button>
+      <div class="st" id="hostSt"></div>
+    </div>
+    <div class="box2" id="joinBox" hidden>
+      <input id="codeIn" maxlength="4" placeholder="KOD" autocomplete="off">
+      <button class="btn" id="connectBtn">Bağlan</button>
+      <div class="st" id="joinSt"></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="../ortak/oda.js"></script>
+<script>
+/* ============================== SORULAR ==============================
+   {T} = hakkında soru sorulan kişinin adı. İstediğin soruyu ekleyebilirsin. */
+const BANK = [
+  '{T}\'in en sevdiği yemek ne?', '{T}\'in en sevdiği tatlı ne?', '{T} çay mı kahve mi? Nasıl içer?', '{T}\'in en sevdiği renk ne?',
+  '{T}\'in en sevdiği mevsim hangisi?', '{T} bir süper gücü olsa ne isterdi?', '{T} bir hayvan olsaydı ne olurdu?',
+  '{T}\'in çocukken olmak istediği meslek neydi?', '{T}\'in en büyük korkusu ne?', '{T}\'i en çok ne sinirlendirir?',
+  '{T} tatilde deniz mi doğa mı şehir mi seçer?', '{T}\'in görmek istediği ülke hangisi?', '{T}\'in telefonunda en çok kullandığı uygulama hangisi?',
+  '{T}\'in en sevdiği dizi ya da film hangisi?', '{T}\'in en sevdiği Harry Potter karakteri kim?', '{T}\'in en sevdiği şarkıcı ya da grup kim?',
+  '{T} piyangodan büyük ikramiye çıksa ilk ne yapar?', '{T} sabah kalkınca ilk ne yapar?', '{T} kendini 3 kelimeyle nasıl anlatır?',
+  '{T}\'in en çok kullandığı laf ne?', '{T}\'in en sevdiği içecek ne?', '{T}\'in en sevmediği yemek ne?', '{T}\'in en sevdiği çiçek ne?',
+  '{T} doğum gününde hediye olarak ne almak ister?', '{T} düğünde hangi şarkıyla dans etmek ister?', '{T}\'in hayalindeki ev nasıl bir yer?',
+  '{T}\'in bizim ilişkimizdeki en sevdiği an hangisi?', '{T}\'in diğerinde en sevdiği özellik ne?', '{T} kızınca ne yapar?',
+  '{T} üzgünken onu en çok ne mutlu eder?', '{T}\'in en sevdiği fast food ne?', '{T}\'in en iyi yaptığı yemek ne?',
+  '{T} gece kuşu mu sabahçı mı?', '{T}\'in en sevdiği oyun ne?', '{T} bir gün başka biri olabilse kim olurdu?',
+  '{T}\'in en çok özlediği şey ne?', '{T}\'in en sevdiği şehir hangisi?', '{T} bir mağazada en çok neye para harcar?',
+  '{T}\'in en garip alışkanlığı ne?', '{T}\'in ilk buluşmamızla ilgili aklında kalan ilk şey ne?',
+];
+const ROUNDS = 10;
+/* ==================================================================== */
+
+const $ = id => document.getElementById(id);
+const NAME = { A: 'Ahmet', S: 'Sinem' }, other = p => p === 'A' ? 'S' : 'A';
+const fill = (q, T) => q.replace(/\{T\}/g, NAME[T]);
+let state = null, myP = 'A', localReady = null;
+
+/* ---------- kurallar (host / aynı cihaz) ---------- */
+function newGame() {
+  const idx = BANK.map((_, i) => i).sort(() => Math.random() - .5).slice(0, ROUNDS);
+  return { v: (state ? state.v : 0) + 1, phase: 'answer', qi: 0, qs: idx, ans: { A: null, S: null }, judge: null, scores: { A: 0, S: 0 }, hist: [] };
+}
+const targetOf = s => s.qi % 2 === 0 ? 'S' : 'A';
+function act(by, a) {
+  const s = state; if (!s) return;
+  if (a.a === 'answer' && s.phase === 'answer' && s.ans[by] == null && typeof a.text === 'string' && a.text.trim()) {
+    s.ans[by] = a.text.trim().slice(0, 80);
+    if (s.ans.A != null && s.ans.S != null) s.phase = 'reveal';
+  } else if (a.a === 'judge' && s.phase === 'reveal' && s.judge == null && ['y', 'h', 'n'].includes(a.r)) {
+    const T = targetOf(s); if (Oda.mode !== 'local' && by !== T) return;
+    s.judge = a.r; const G = other(T);
+    s.scores[G] += a.r === 'y' ? 1 : a.r === 'h' ? .5 : 0;
+    s.hist.push({ q: s.qs[s.qi], T, t: s.ans[T], g: s.ans[G], r: a.r });
+  } else if (a.a === 'next' && s.phase === 'reveal' && s.judge != null) {
+    s.qi++; s.judge = null; s.ans = { A: null, S: null };
+    s.phase = s.qi >= ROUNDS ? 'end' : 'answer';
+  } else if (a.a === 'again' && s.phase === 'end') {
+    state = newGame();
+  } else return;
+  commit();
+}
+function commit() { state.v++; if (Oda.mode === 'host') Oda.send({ t: 'state', s: state }); localReady = null; render(); }
+function send(a) {
+  if (Oda.mode === 'guest') return Oda.send({ t: 'act', a });
+  act(Oda.mode === 'local' ? (a.by || 'A') : myP, a);
+}
+
+/* ---------- çizim ---------- */
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let lastPhaseKey = '';
+function render() {
+  const s = state, m = $('main'); if (!s) { m.innerHTML = ''; return; }
+  $('scA').textContent = fmtN(s.scores.A); $('scS').textContent = fmtN(s.scores.S);
+  $('onl').textContent = Oda.mode === 'local' ? '' : `🌐 Online • sen ${NAME[myP]}'sin`;
+  const key = s.phase + s.qi + (s.judge || '');
+  const fresh = key !== lastPhaseKey; lastPhaseKey = key;
+  const oldIn = $('ansIn'), keepVal = !fresh && oldIn ? oldIn.value : '', hadFocus = oldIn && document.activeElement === oldIn;
+  const prog = `<div class="prog">${Array.from({ length: ROUNDS }, (_, i) => `<span class="${i < s.qi ? 'done' : i === s.qi && s.phase !== 'end' ? 'cur' : ''}"></span>`).join('')}</div>`;
+  if (s.phase === 'end') return renderEnd(s, m, fresh);
+  const T = targetOf(s), G = other(T), q = fill(BANK[s.qs[s.qi]], T);
+  let html = prog + `<div class="qcard"><div class="about ${T}">${T === 'S' ? '👩' : '👨'} ${NAME[T]} hakkında • soru ${s.qi + 1}/${ROUNDS}</div><p class="q">${esc(q)}</p></div>`;
+
+  if (s.phase === 'answer') {
+    let me = myP;
+    if (Oda.mode === 'local') {
+      me = s.ans[T] == null ? T : G; // önce hakkında olan cevaplar
+      if (localReady !== me) {
+        m.innerHTML = prog + `<div class="cover"><h2>Telefonu ${NAME[me]}'e ver 🙈</h2><p>${NAME[other(me)]} bakmasın!</p><button class="btn" id="readyBtn">Ben ${NAME[me]}, hazırım</button></div>`;
+        $('readyBtn').onclick = () => { localReady = me; render(); };
+        return;
+      }
+    }
+    const mine = s.ans[me];
+    if (mine == null) {
+      const lbl = me === T ? 'Senin cevabın (dürüst ol 😇)' : `Sence ${NAME[T]} ne cevap verdi? 🤔`;
+      html += `<div class="box"><p class="lbl">${lbl}</p><div class="inrow"><input id="ansIn" maxlength="80" autocomplete="off" placeholder="Cevabını yaz…"><button class="btn" id="ansBtn">Gönder</button></div>`
+        + (Oda.mode !== 'local' ? `<div class="wait">${s.ans[other(me)] != null ? `${NAME[other(me)]} cevapladı ✓` : `${NAME[other(me)]} düşünüyor<span class="dots"></span>`}</div>` : '') + '</div>';
+      m.innerHTML = html;
+      const inp = $('ansIn'), go = () => { if (inp.value.trim()) send({ a: 'answer', text: inp.value, by: me }); };
+      inp.value = keepVal;
+      $('ansBtn').onclick = go; inp.onkeydown = e => { if (e.key === 'Enter') go(); };
+      if (fresh || hadFocus) inp.focus({ preventScroll: true });
+      return;
+    }
+    html += `<div class="box center"><p class="lbl">Cevabın: “${esc(mine)}” ✓</p><div class="wait">${NAME[other(me)]} cevaplıyor<span class="dots"></span></div></div>`;
+    m.innerHTML = html; return;
+  }
+  // reveal
+  html += `<div class="reveal"><div class="ans ${T}"><small>${NAME[T]}'in cevabı</small><b>${esc(s.ans[T])}</b></div><div class="ans ${G}"><small>${NAME[G]}'in tahmini</small><b>${esc(s.ans[G])}</b></div></div>`;
+  if (s.judge == null) {
+    if (Oda.mode === 'local' || myP === T) {
+      html += `<p class="center" style="margin:14px 0 0">${Oda.mode === 'local' ? NAME[T] : 'Sen'} karar ver: ${NAME[G]} bildi mi?</p>
+        <div class="judge"><button class="btn" data-r="y">Bildi ✓</button><button class="btn sec" data-r="h">Yakın ½</button><button class="btn sec" data-r="n">Bilemedi ✗</button></div>`;
+    } else html += `<div class="wait center" style="margin-top:14px">${NAME[T]} karar veriyor<span class="dots"></span></div>`;
+  } else {
+    const txt = s.judge === 'y' ? `${NAME[G]} bildi! +1 🎉` : s.judge === 'h' ? `Yakın! +½ 👌` : `Bilemedi 😅`;
+    html += `<div class="verdict">${txt}</div><div class="center"><button class="btn" id="nextBtn">${s.qi + 1 >= ROUNDS ? 'Sonuçları gör 🏆' : 'Sonraki soru →'}</button></div>`;
+    if (fresh && s.judge === 'y') confetti(30);
+  }
+  m.innerHTML = html;
+  m.querySelectorAll('[data-r]').forEach(b => b.onclick = () => send({ a: 'judge', r: b.dataset.r }));
+  if ($('nextBtn')) $('nextBtn').onclick = () => send({ a: 'next' });
+}
+const fmtN = n => Number.isInteger(n) ? n : n.toFixed(1).replace('.', ',');
+function renderEnd(s, m, fresh) {
+  const a = s.scores.A, b = s.scores.S, half = ROUNDS / 2;
+  const title = a === b ? 'Berabere! 🤝' : `${a > b ? 'Ahmet' : 'Sinem'} kazandı! 🏆`;
+  const sub = a === b ? 'Birbirinizi aynı derecede tanıyorsunuz.' : a > b ? 'Ahmet ödevine çalışmış 📚' : 'Sinem, Ahmet\'i ezbere biliyor 😎';
+  m.innerHTML = `<div class="end"><h2>${title}</h2><p>${sub}</p>
+    <div class="res"><div><b>${fmtN(a)}/${half}</b>Ahmet, Sinem'i bu kadar tanıyor</div><div><b>${fmtN(b)}/${half}</b>Sinem, Ahmet'i bu kadar tanıyor</div></div>
+    <button class="btn" id="againBtn">Yeni sorularla tekrar 🔁</button>
+    <ul class="hist">${s.hist.map(h => `<li>${esc(fill(BANK[h.q], h.T))}<br><b>${esc(h.t)}</b> • tahmin: ${esc(h.g)} ${h.r === 'y' ? '✓' : h.r === 'h' ? '½' : '✗'}</li>`).join('')}</ul></div>`;
+  $('againBtn').onclick = () => send({ a: 'again' });
+  if (fresh) confetti(80);
+}
+
+/* ---------- menü / online ---------- */
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2600); }
+function start(s) { state = s; $('menu').hidden = true; render(); }
+const ROOM = {
+  prefix: 'bizimquiz-',
+  onCode: c => { $('codeTxt').textContent = c; $('hostSt').textContent = `Kodu ${NAME[other(myP)]}'e gönder, bekleniyor…`; },
+  onStatus: t => { $(Oda.mode === 'host' ? 'hostSt' : 'joinSt').textContent = t; if (!$('joinBox').hidden) $('joinSt').textContent = t; },
+  onConnect: () => {
+    if (Oda.mode === 'host') { Oda.send({ t: 'hello', role: other(myP) }); state = newGame(); start(state); commit(); toast(`${NAME[other(myP)]} bağlandı! 💞`); }
+    else $('joinSt').textContent = 'Bağlandı, oyun açılıyor…';
+  },
+  onData: m => {
+    if (!m || typeof m !== 'object') return;
+    if (m.t === 'act' && Oda.mode === 'host' && m.a) act(other(myP), m.a);
+    else if (m.t === 'hello' && Oda.mode === 'guest' && (m.role === 'A' || m.role === 'S')) myP = m.role;
+    else if (m.t === 'state' && Oda.mode === 'guest' && m.s) { const first = !$('menu').hidden; state = m.s; if (first) { start(state); toast('Bağlandı! 💞'); } else render(); }
+  },
+  onLost: () => { toast('Bağlantı koptu 💔'); openMenu(); },
+};
+function openMenu() { $('menu').hidden = false; $('hostBox').hidden = true; $('joinBox').hidden = true; }
+$('localBtn').onclick = () => { Oda.leave(true); start(newGame()); };
+$('hostBtn').onclick = () => { $('hostBox').hidden = false; $('joinBox').hidden = true; $('codeTxt').textContent = '····'; Oda.host(ROOM); };
+$('joinBtn').onclick = () => { Oda.leave(true); $('joinBox').hidden = false; $('hostBox').hidden = true; $('joinSt').textContent = ''; $('codeIn').focus(); };
+$('roleBtn').onclick = () => { myP = other(myP); $('roleBtn').textContent = `Ben: ${NAME[myP]} (değiştir)`; $('hostSt').textContent = `Kodu ${NAME[other(myP)]}'e gönder, bekleniyor…`; };
+$('codeIn').oninput = e => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); };
+$('codeIn').onkeydown = e => { if (e.key === 'Enter') $('connectBtn').click(); };
+$('connectBtn').onclick = () => { const c = $('codeIn').value.trim(); if (c.length !== 4) return $('joinSt').textContent = '4 haneli kodu yaz'; Oda.join(ROOM, c); };
+$('menuBtn').onclick = () => { if (Oda.connected && !confirm('Online bağlantı kesilsin mi?')) return; Oda.leave(true); openMenu(); };
+
+function confetti(k) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ch = ['❤', '✦', '●', '▲'], cols = ['#ff4d6d', '#ffd166', '#8fd3ff', '#7fe0b0', '#ff8fb3', '#fff'];
+  for (let i = 0; i < k; i++) {
+    const s = document.createElement('span'); s.className = 'confetti'; s.textContent = ch[i % ch.length];
+    s.style.left = Math.random() * innerWidth + 'px'; s.style.color = cols[i % cols.length]; s.style.fontSize = 8 + Math.random() * 12 + 'px';
+    s.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px'); s.style.setProperty('--r', (Math.random() * 900 - 450) + 'deg');
+    s.style.animationDuration = 2.4 + Math.random() * 2 + 's'; document.body.appendChild(s); setTimeout(() => s.remove(), 5000);
+  }
+}
+</script>
+</body>
+</html>
