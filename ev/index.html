@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<title>Bizim Ev — Aralık Takvimi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#b8324a; --paper:#fbf3e4; --night:#141933; --glass:#262e57; --glow:#ffd27a;
+    --hand:"Caveat",cursive; --body:"Patrick Hand","Segoe UI",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%}
+  body{
+    font-family:var(--body);color:var(--paper);overflow-x:hidden;
+    background:
+      radial-gradient(900px 500px at 85% -5%, rgba(120,110,200,.35), transparent 60%),
+      linear-gradient(180deg,#0f1330 0%,#1b2147 55%,#2a2551 100%);
+    min-height:100vh;
+  }
+  button{font:inherit;color:inherit}
+  [hidden]{display:none!important}
+
+  /* ---------- gökyüzü ---------- */
+  .sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+  @keyframes tw{50%{opacity:.2}}
+  .moon{position:absolute;right:max(14px,calc(50% - 330px));top:86px;width:46px;height:46px;border-radius:50%;
+    box-shadow:-14px 8px 0 0 #fff4d6;transform:rotate(-20deg);filter:drop-shadow(0 0 18px rgba(255,240,200,.35))}
+  .snow{position:absolute;top:-12px;color:#fff;opacity:.8;animation:fall linear infinite}
+  @keyframes fall{to{transform:translate(30px,110vh)}}
+
+  .scene{position:relative;z-index:1}
+
+  /* ---------- hediye (giriş) ---------- */
+  #intro{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center}
+  #intro h1{font-family:var(--hand);font-weight:700;font-size:clamp(46px,10vw,72px);margin:0;line-height:1;color:#fff}
+  #intro p{margin:0;font-size:20px;color:#d9d3f0}
+  .gift{background:none;border:0;padding:0;cursor:pointer;width:min(280px,66vw);margin:14px 0 4px;animation:wob 3.2s ease-in-out infinite}
+  .gift svg{width:100%;display:block;overflow:visible}
+  @keyframes wob{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-6px)}}
+  .gift .pl,.gift .pr,.gift .ribbon,.gift .bow,.gift .tag{transform-box:fill-box;transform-origin:center;transition:transform 1s cubic-bezier(.5,-0.2,.6,1),opacity 1s}
+  .gift.open{animation:none}
+  .gift.open .bow{transform:translateY(-40px) scale(1.4) rotate(15deg);opacity:0;transition-duration:.5s}
+  .gift.open .ribbon,.gift.open .tag{transform:translateY(60px);opacity:0;transition-delay:.15s}
+  .gift.open .pl{transform:translate(-170px,90px) rotate(-40deg);opacity:0;transition-delay:.35s}
+  .gift.open .pr{transform:translate(170px,90px) rotate(40deg);opacity:0;transition-delay:.35s}
+  .tap{font-family:var(--hand);font-size:28px;color:#ffc9d6;animation:bob 1.6s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-5px)}}
+
+  /* ---------- ev ---------- */
+  #home{padding:14px 10px 40px;overflow:hidden;display:flex;flex-direction:column;align-items:center}
+  .top{width:min(460px,100%);display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .top a{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:#fff;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font-size:18px}
+  .top .tt{flex:1;min-width:0}
+  .top h1{font-family:var(--hand);font-weight:700;font-size:40px;line-height:1;margin:0;color:#fff}
+  .top p{margin:2px 0 0;color:#cfc8ea;font-size:16px}
+  .prog{flex:none;font-size:17px;background:rgba(255,210,122,.14);border:1px solid rgba(255,210,122,.4);color:var(--glow);border-radius:999px;padding:6px 12px;white-space:nowrap}
+
+  .house{width:min(460px,100%);position:relative;margin-top:14px}
+  .roof{display:block;width:100%;position:relative;z-index:2;overflow:visible}
+  .attic{position:absolute;z-index:3;left:50%;top:9.5%;width:21%;transform:translateX(-50%)}
+  .body{position:relative;margin:-2px 5% 0;background:var(--paper);padding:14px 4% 0;z-index:1}
+  .body::before{content:"";position:absolute;inset:0;border:3px solid var(--ink);border-bottom:0;filter:url(#rough);pointer-events:none}
+  .floor{display:grid;grid-template-columns:repeat(4,1fr);gap:6%;padding:6px 2% 10px;position:relative}
+  .floor::after{content:"";position:absolute;left:-4%;right:-4%;bottom:0;height:0;border-top:2.5px solid var(--ink);opacity:.55;filter:url(#rough)}
+  .floor.ground::after{display:none}
+  .floor.ground{padding-bottom:0;align-items:end}
+
+  .win{position:relative;background:none;border:0;padding:0;cursor:pointer;display:block;width:100%;transition:transform .2s}
+  .win svg{display:block;width:100%;overflow:visible}
+  .win:hover,.win:focus-visible{transform:translateY(-3px);outline:none}
+  .win.open svg{filter:drop-shadow(0 0 9px rgba(255,196,90,.65))}
+  .win.locked{cursor:default}
+  .win.locked:hover{transform:none}
+  .win .today{position:absolute;left:50%;top:-20px;transform:translateX(-50%);font-family:var(--hand);font-weight:700;font-size:18px;
+    background:var(--ink);color:#fff;border-radius:10px;padding:0 8px;white-space:nowrap;animation:bob 1.2s ease-in-out infinite;z-index:2}
+  .win .today::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+  .win.ready .spark{position:absolute;right:6%;top:10%;color:#fff;font-size:12px;animation:tw 1.6s ease-in-out infinite}
+  .door{grid-column:span 2;background:none;border:0;padding:0;cursor:pointer}
+  .door svg{display:block;width:100%}
+
+  .street{--sw:min(760px,150vw);width:var(--sw);margin-top:calc(var(--sw) * -76 / 560);position:relative;z-index:0}
+  .house{z-index:1}
+  .street svg{display:block;width:100%}
+  .foot{margin:18px 0 0;text-align:center;color:#cfc8ea;font-size:17px;max-width:420px;line-height:1.35}
+  .foot button{background:none;border:0;color:#ffc9d6;text-decoration:underline;cursor:pointer;font-size:15px;margin-top:8px}
+  .house.lit .body{box-shadow:0 0 80px rgba(255,200,110,.45)}
+
+  /* ---------- pencere (modal) ---------- */
+  .modal{position:fixed;inset:0;z-index:10;background:rgba(10,12,30,.82);backdrop-filter:blur(5px);overflow-y:auto;
+    display:flex;flex-direction:column;align-items:center;padding:64px 16px 30px;animation:fade .25s}
+  @keyframes fade{from{opacity:0}}
+  .back{position:fixed;left:14px;top:14px;z-index:12;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:999px;
+    padding:6px 14px;font-size:18px;cursor:pointer}
+  .bigwin{position:relative;width:min(300px,72vw,46vh);aspect-ratio:100/124;perspective:900px;touch-action:none;cursor:grab;user-select:none;flex:none;
+    border:4px solid var(--ink);border-radius:6px;background:var(--paper);padding:3.5%}
+  .bigwin::after{content:"";position:absolute;left:-7%;right:-7%;bottom:-16px;height:14px;background:var(--paper);border:3px solid var(--ink);border-radius:3px}
+  .inside{position:absolute;inset:3.5%;overflow:hidden;border-radius:2px;
+    background:radial-gradient(circle at 50% 45%,#fff3c9,#ffd27a 45%,#f2a65a);display:grid;place-items:center}
+  .inside img{width:100%;height:100%;object-fit:cover;display:block}
+  .inside .emo{font-size:min(110px,22vw);filter:drop-shadow(0 6px 10px rgba(150,60,20,.3))}
+  .sh{position:absolute;top:3.5%;bottom:3.5%;width:46.5%;background:var(--paper);box-shadow:0 0 0 1px rgba(184,50,74,.3);
+    transition:transform .9s cubic-bezier(.2,.8,.25,1);will-change:transform}
+  .sh.l{left:3.5%;transform-origin:left center}
+  .sh.r{right:3.5%;transform-origin:right center}
+  .sh svg{position:absolute;inset:0;width:100%;height:100%}
+  .sh .num{position:absolute;right:12%;bottom:8%;font-family:var(--hand);font-weight:700;font-size:clamp(46px,13vw,66px);color:var(--ink);line-height:1}
+  .sh .lock{position:absolute;left:100%;top:44%;z-index:2;transform:translate(-50%,-50%);font-size:30px}
+  .bigwin.drag .sh{transition:none}
+  .bigwin.shake{animation:shake .45s}
+  @keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+  .hint{margin:30px 0 0;font-family:var(--hand);font-size:24px;color:#ffc9d6;text-align:center}
+  .card{margin-top:28px;width:min(420px,100%);background:var(--paper);color:#4a2a36;border-radius:6px;padding:20px 22px 22px;position:relative;
+    box-shadow:0 18px 40px rgba(0,0,0,.4);opacity:0;transform:translateY(14px);transition:.5s .2s}
+  .card.show{opacity:1;transform:none}
+  .card::before{content:"";position:absolute;inset:6px;border:2px solid var(--ink);border-radius:4px;opacity:.5;filter:url(#rough);pointer-events:none}
+  .card .d{font-family:var(--hand);font-size:22px;color:var(--ink);margin:0}
+  .card h2{font-family:var(--hand);font-weight:700;font-size:38px;line-height:1.05;margin:0 0 8px;color:#3a1c2a}
+  .card p{margin:0;font-size:20px;line-height:1.4}
+  .card .go{display:inline-block;margin-top:14px;background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:8px 18px;font-size:18px}
+  .card.solo{opacity:1;transform:none}
+
+  .confetti{position:fixed;top:-30px;z-index:20;pointer-events:none;animation:conf linear forwards}
+  @keyframes conf{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- el çizimi görünüm için ortak filtre ve renkler -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <radialGradient id="warm" cx="50%" cy="45%" r="70%">
+      <stop offset="0" stop-color="#fff2c4"/><stop offset=".55" stop-color="#ffd27a"/><stop offset="1" stop-color="#f0a457"/>
+    </radialGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2d3766"/><stop offset="1" stop-color="#1c2246"/>
+    </linearGradient>
+    <linearGradient id="ready" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a5a9a"/><stop offset="1" stop-color="#2f3b72"/>
+    </linearGradient>
+    <pattern id="wrap" width="26" height="26" patternUnits="userSpaceOnUse">
+      <rect width="26" height="26" fill="#f7dbe2"/>
+      <path d="M6 8c0-2.6 3.4-2.6 3.4 0 0-2.6 3.4-2.6 3.4 0 0 2.4-3.4 4.6-3.4 4.6S6 10.4 6 8z" fill="#d9536b"/>
+      <circle cx="20" cy="20" r="1.8" fill="#fff"/><circle cx="20" cy="6" r="1.2" fill="#e88aa0"/>
+    </pattern>
+    <clipPath id="houseClip"><path d="M20 104 L100 30 L180 104 V262 H20 Z"/></clipPath>
+    <clipPath id="cl"><rect x="-10" y="0" width="110" height="300"/></clipPath>
+    <clipPath id="cr"><rect x="100" y="0" width="110" height="300"/></clipPath>
+  </defs>
+</svg>
+
+<div class="sky" id="sky" aria-hidden="true"><div class="moon"></div></div>
+
+<!-- ============ GİRİŞ: paketli ev ============ -->
+<section id="intro" class="scene">
+  <h1>Sinem'e</h1>
+  <p>küçük bir ev, kocaman bir Aralık</p>
+  <button class="gift" id="gift" aria-label="Paketi aç">
+    <svg viewBox="0 0 200 270">
+      <!-- paketin altındaki ev -->
+      <g filter="url(#rough)">
+        <path d="M20 104 L100 30 L180 104 V262 H20 Z" fill="#fbf3e4" stroke="#b8324a" stroke-width="3"/>
+        <rect x="88" y="66" width="24" height="24" rx="12" fill="url(#warm)" stroke="#b8324a" stroke-width="2.5"/>
+        <g fill="url(#warm)" stroke="#b8324a" stroke-width="2.5">
+          <rect x="38" y="120" width="26" height="32"/><rect x="87" y="120" width="26" height="32"/><rect x="136" y="120" width="26" height="32"/>
+          <rect x="38" y="172" width="26" height="32"/><rect x="136" y="172" width="26" height="32"/>
+        </g>
+        <path d="M84 262 V222 a16 16 0 0 1 32 0 V262" fill="#e9a3b1" stroke="#b8324a" stroke-width="2.5"/>
+      </g>
+      <!-- ambalaj -->
+      <g class="pl"><g clip-path="url(#cl)"><path d="M20 104 L100 30 L180 104 V262 H20 Z" fill="url(#wrap)" stroke="#b8324a" stroke-width="3" filter="url(#rough)"/></g></g>
+      <g class="pr"><g clip-path="url(#cr)"><path d="M20 104 L100 30 L180 104 V262 H20 Z" fill="url(#wrap)" stroke="#b8324a" stroke-width="3" filter="url(#rough)"/></g></g>
+      <g class="ribbon"><g clip-path="url(#houseClip)" fill="#c8364f">
+        <rect x="92" y="20" width="16" height="250"/><rect x="10" y="176" width="180" height="16"/>
+      </g></g>
+      <g class="tag" filter="url(#rough)">
+        <path d="M108 34 Q130 40 146 60" fill="none" stroke="#7a2d3e" stroke-width="1.5"/>
+        <g transform="rotate(28 156 78)">
+          <rect x="140" y="58" width="32" height="44" rx="3" fill="#fbf3e4" stroke="#b8324a" stroke-width="2"/>
+          <circle cx="156" cy="65" r="2.5" fill="none" stroke="#b8324a" stroke-width="1.5"/>
+          <text x="156" y="84" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="11" fill="#b8324a">Sinem'e</text>
+          <text x="156" y="95" text-anchor="middle" font-size="8">❤</text>
+        </g>
+      </g>
+      <g class="bow" filter="url(#rough)" fill="#c8364f" stroke="#8e2034" stroke-width="2">
+        <path d="M100 30 C76 2 52 16 66 32 C74 40 90 36 100 30 Z"/>
+        <path d="M100 30 C124 2 148 16 134 32 C126 40 110 36 100 30 Z"/>
+        <path d="M96 32 L82 58 L90 56 L94 64 L100 34 Z"/><path d="M104 32 L118 58 L110 56 L106 64 L100 34 Z"/>
+        <circle cx="100" cy="31" r="7"/>
+      </g>
+    </svg>
+  </button>
+  <div class="tap">dokun, aç 🎀</div>
+</section>
+
+<!-- ============ EV ============ -->
+<section id="home" class="scene" hidden>
+  <header class="top">
+    <a href="../" aria-label="Ana ekran">⌂</a>
+    <div class="tt"><h1>Bizim Ev</h1><p id="sub"></p></div>
+    <span class="prog" id="prog"></span>
+  </header>
+
+  <div class="house" id="house">
+    <svg class="roof" viewBox="0 0 400 170" aria-hidden="true">
+      <g filter="url(#rough)">
+        <rect x="292" y="34" width="34" height="80" fill="#fbf3e4" stroke="#b8324a" stroke-width="3"/>
+        <rect x="286" y="26" width="46" height="12" fill="#fbf3e4" stroke="#b8324a" stroke-width="3"/>
+        <path d="M6 168 L200 16 L394 168 Z" fill="#e9a3b1" stroke="#b8324a" stroke-width="3.5" stroke-linejoin="round"/>
+        <g fill="none" stroke="#b8324a" stroke-width="1.6" opacity=".55">
+          <path d="M120 80 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0"/>
+          <path d="M80 112 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0"/>
+          <path d="M40 144 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0 q10 8 20 0"/>
+        </g>
+      </g>
+      <g fill="#fff" opacity=".5">
+        <circle cx="309" cy="16" r="6"><animate attributeName="cy" values="18;-20" dur="4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".6;0" dur="4s" repeatCount="indefinite"/></circle>
+        <circle cx="314" cy="10" r="8"><animate attributeName="cy" values="14;-30" dur="4s" begin="1.5s" repeatCount="indefinite"/><animate attributeName="opacity" values=".5;0" dur="4s" begin="1.5s" repeatCount="indefinite"/></circle>
+      </g>
+    </svg>
+    <div class="attic" id="attic"></div>
+    <div class="body" id="body"></div>
+  </div>
+  <div class="street" aria-hidden="true">
+    <svg viewBox="0 0 560 90" preserveAspectRatio="xMidYMax meet">
+      <g fill="#0d1130">
+        <!-- Galata ve kubbeler -->
+        <rect x="40" y="22" width="26" height="60"/><path d="M36 24 L53 -4 L70 24 Z"/><rect x="34" y="20" width="38" height="6"/>
+        <path d="M74 78 a14 12 0 0 1 28 0 Z"/>
+        <path d="M472 74 a28 26 0 0 1 56 0 Z"/><path d="M516 78 a18 16 0 0 1 36 0 Z"/><path d="M460 78 a12 10 0 0 1 24 0 Z"/>
+        <rect x="465" y="20" width="5" height="58"/><path d="M463 22 L467.5 6 L472 22 Z"/>
+        <rect x="544" y="26" width="5" height="52"/><path d="M542 28 L546.5 14 L551 28 Z"/>
+        <rect x="0" y="76" width="560" height="14"/>
+      </g>
+      <g fill="#ffd27a" opacity=".7"><rect x="49" y="40" width="4" height="6"/><rect x="56" y="54" width="4" height="6"/></g>
+      <path d="M0 80 q20 -4 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#3a4380" stroke-width="2"/>
+    </svg>
+  </div>
+  <p class="foot">Her gün bir pencere aç. Açtığın pencerenin ışığı yanar, ay bitince bütün ev aydınlanır.<br>
+    <button id="rewrap">🎀 paketi bir daha aç</button></p>
+</section>
+
+<!-- ============ PENCERE ============ -->
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true">
+  <button class="back" id="back">← geri</button>
+  <div class="bigwin" id="bigwin">
+    <div class="inside" id="inside"></div>
+    <div class="sh l" id="shL"></div>
+    <div class="sh r" id="shR"></div>
+  </div>
+  <p class="hint" id="hint"></p>
+  <article class="card" id="card"></article>
+</div>
+
+<script>
+/* =====================================================================
+   İÇERİK — her günün penceresinin arkasındakiler. Buradan düzenleyebilirsin.
+   e: emoji (fotoğraf yoksa pencerede görünür), t: başlık, m: mesaj,
+   img: fotoğraf (isteğe bağlı), link: [adres, buton yazısı] (isteğe bağlı)
+   ===================================================================== */
+const YEAR = 2026, MONTH = 11; // Aralık 2026
+const DAYS = [
+  null,
+  { e: '🏠', t: 'Hoş geldin', m: 'Burası bizim ev. Aralık boyunca her gün bir pencere açacaksın; açtığın pencerenin ışığı yanacak. Ay bitince bütün ışıklar yanmış olacak. Bir gün gerçek evimizin ışıklarını da beraber yakacağız.' },
+  { e: '💬', t: 'Neden olmasın?', m: '26 Nisan\'da beğendiğin bir reels\'i sana atıp altına "neden olmasın?" yazdım. Hayatımda yazdığım en kısa ama en doğru cümleymiş.' },
+  { e: '📸', t: 'İyi ki', img: '../assets/foto1.jpg', m: 'Bu fotoğrafa her baktığımda aynı şeyi düşünüyorum: iyi ki.' },
+  { e: '☕', t: 'Kupon: Sıcak çikolata', m: 'Bir sonraki buluşmamızda geçerli bir sıcak çikolata kuponu. Yanındaki sohbet bedava, süresi sınırsız. Ekran görüntüsünü al, kaybetme 😄' },
+  { e: '🎵', t: 'Şarkı takası', m: 'Bugün bana şu an en çok dinlediğin şarkıyı gönder. Ben de sana seni düşündüren şarkıyı göndereceğim. Bu akşam ikimiz de aynı anda dinleyelim.' },
+  { e: '🩺', t: 'Fizyoterapiste not', m: 'Bütün gün herkesin ağrısını dinliyorsun. Bu akşam sıra sende: beni ara, günün nasıl geçti en ince ayrıntısına kadar anlat. Ben dinliyorum.' },
+  { e: '🏔️', t: 'Erzincan', m: '4 Ekim\'de Erzincan\'a gittiğimde her şey soğuk ve uzaktı. Akşamları seninle konuşmak o soğuğun tek ilacıydı. Muhabbetimiz orada büyüdü, ben de orada anladım.' },
+  { e: '💆‍♀️', t: 'Kupon: Masaj', m: 'Bu sefer masajı ben yapıyorum. Teknik eleştirilerini not alacağım ama kuponun iadesi yoktur.' },
+  { e: '❓', t: 'Bir soru', m: 'İlk mesajımı gördüğünde aklından ilk ne geçti? Bu akşam bana sesli mesajla anlat. Dürüst ol, kaldırabilirim 😅' },
+  { e: '🎂', t: 'Tam bir ay kaldı', m: 'Bugünden tam bir ay sonra 10 Ocak: senin doğum günün ve ailenle tanışacağım gün. Şimdiden heyecanlıyım, bir yandan da çok mutluyum.' },
+  { e: '📸', t: 'Biz', img: '../assets/foto2.jpg', m: 'Yorulduğumda açıp baktığım fotoğraflardan biri. Sen de bugün bana bir tane gönder, koleksiyon büyüsün.' },
+  { e: '🗓️', t: 'Ayın 12\'si', m: '12 Mayıs, ilk "biz" dediğimiz gün. Ayın 12\'si benim için hep biraz özel kalacak.' },
+  { e: '🎬', t: 'Kupon: Film gecesi', m: 'Filmi sen seçiyorsun, mısır benden. Uzaktaysak aynı anda başlatıp görüntülü izliyoruz. İtiraz hakkım yok (birazcık var).' },
+  { e: '🎲', t: 'Rövanş', m: 'Bu akşam bir tavla maçına ne dersin? Kaybeden, bir sonraki buluşmada tatlı ısmarlar.', link: ['../tavla/', 'Tavlayı aç 🎲'] },
+  { e: '🌗', t: 'Yarı yol', m: 'Ayın yarısı geçti, evin yarısında ışık yanıyor. Bu evin her ışığı biraz sen, biraz ben.' },
+  { e: '🙈', t: 'Beş saniye', m: 'Gözlerini kapat, beşe kadar say. Şimdi aç. İşte o beş saniyede seni düşünüyordum. (Diğer saniyelerde de, ama saymak zor.)' },
+  { e: '🤸‍♀️', t: 'Hocam, egzersiz', m: 'Bugün 10 dakika esneme yapıyoruz, ikimiz de. Sen hocasın, ben öğrenci. Akşam görüntülü kontrol var, kopya çekmek yok.' },
+  { e: '🚌', t: 'İstanbul ⇄ Manisa', m: 'Aramızdaki yol bazen çok uzun geliyor. Ama biliyorum, yakında bu yol tek yön olacak: aynı şehir, aynı ev.' },
+  { e: '📸', t: 'En sevdiğim', img: '../assets/foto3.jpg', m: 'Bu fotoğraf ana ekranımızda duruyor, çünkü "biz" deyince aklıma ilk bu geliyor.' },
+  { e: '✋', t: 'Kupon: Haklısın', m: 'Bir tartışmada bu kuponu gösterirsen otomatik olarak sen haklı sayılırsın. Tek kullanımlık, dikkatli harca 😄' },
+  { e: '🌙', t: 'En uzun gece', m: 'Bugün yılın en uzun gecesi. Ama yarından itibaren günler uzuyor. Bizim için de öyle: zor kısım geride, aydınlık günler önümüzde.' },
+  { e: '🤳', t: 'Görev: Selfie', m: 'Bugün bana bir selfie gönder. Ama güzel olanından değil, en komik olanından. Ben de göndereceğim, söz.' },
+  { e: '🥐', t: 'Bir pazar sabahı', m: 'Hayal et: İstanbul\'da bir pazar sabahı. Kahvaltı hazır, çay demlendi, hiç acelemiz yok. Bu pencereden o sabaha bakıyoruz.' },
+  { e: '🌿', t: 'Kokinan', m: 'Kokinan hâlâ yerinde mi? İçindeki dilekleri bir daha oku, çünkü hepsinin peşindeyim.', link: ['../kokina/', 'Kokinayı aç 🌿'] },
+  { e: '🍽️', t: 'Aynı menü', m: 'Bu akşam görüntülü konuşurken ikimiz de aynı şeyi yiyelim mi? Menüyü sen seç, ben uyarım.' },
+  { e: '🔢', t: 'Bizim sayımız', m: '26 Nisan\'da başladı. Bugün ayın 26\'sı ve tanışalı tam 8 ay oldu. Hayatımın en güzel 8 ayı.' },
+  { e: '✍️', t: '2027 dileğin', m: '2027\'de en çok ne yapmak istiyorsun? Bana yaz. Ben saklayacağım, seneye bu zaman beraber bakacağız.' },
+  { e: '🎁', t: 'Bir tavsiye', m: 'Ocak\'ta ailenle tanışmaya geliyorum. Bana bir taktik ver: elim boş gitmeyeyim, ne götüreyim?' },
+  { e: '💍', t: '29\'lar', m: '29 Ekim\'de yeniden başladık, bugün tam iki ay oldu. 29 Mayıs\'a da 5 ay kaldı. Benim doğum günüm de 29. Tesadüf mü? Bence değil.' },
+  { e: '🕯️', t: 'Son gece', m: 'Yarın son pencere. Bu ay açtığın her pencere için teşekkür ederim; hepsinin arkasında ben vardım 🙂' },
+  { e: '🥂', t: 'Mutlu yıllar Sinem!', m: '2027 bizim yılımız: ailenle tanışma, nişan, düğün, aynı şehir, aynı ev. Bu evin bütün ışıkları yandı. Bir sonraki evimizin ışıklarını beraber yakacağız. Seni seviyorum. — Ahmet' },
+];
+const DOOR = { e: '🚪', t: 'Bizim kapı', m: 'Kapı numarası 26, tabii ki. Ekim 2027\'den sonra bu kapının anahtarı ikimizde olacak.' };
+
+/* ===================================================================== */
+const $ = id => document.getElementById(id);
+const HEPSI = new URLSearchParams(location.search).has('hepsi'); // önizleme: ?hepsi
+const now = new Date();
+const today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const unlocked = n => HEPSI || now >= new Date(YEAR, MONTH, n);
+const daysLeft = n => Math.round((new Date(YEAR, MONTH, n) - today0) / 864e5);
+const isToday = n => now.getFullYear() === YEAR && now.getMonth() === MONTH && now.getDate() === n;
+const KEY = 'bizimev_opened';
+let opened;
+try { opened = new Set(HEPSI ? [] : JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) { opened = new Set(); }
+const save = () => { if (HEPSI) return; try { localStorage.setItem(KEY, JSON.stringify([...opened])); } catch (e) {} };
+
+/* ---------- gökyüzü ---------- */
+(() => {
+  const sky = $('sky'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement('span'); s.className = 'star';
+    s.style.left = Math.random() * 100 + '%'; s.style.top = Math.random() * 70 + '%';
+    s.style.animationDelay = -Math.random() * 3 + 's'; s.style.opacity = .3 + Math.random() * .7;
+    sky.appendChild(s);
+  }
+  if (still) return;
+  for (let i = 0; i < 26; i++) {
+    const s = document.createElement('span'); s.className = 'snow'; s.textContent = '❄';
+    s.style.left = Math.random() * 100 + '%'; s.style.fontSize = 6 + Math.random() * 10 + 'px';
+    s.style.animationDuration = 9 + Math.random() * 12 + 's'; s.style.animationDelay = -Math.random() * 20 + 's';
+    sky.appendChild(s);
+  }
+})();
+
+/* ---------- pencere çizimleri ---------- */
+function glassFill(st) { return st === 'open' ? 'url(#warm)' : st === 'ready' ? 'url(#ready)' : 'url(#dark)'; }
+function numText(n, st, x = 50, y = 96) {
+  const c = st === 'open' ? '#b8324a' : st === 'ready' ? '#fff' : '#b3badf';
+  return `<text x="${x}" y="${y}" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="30" fill="${c}">${n}</text>`;
+}
+const INK = 'stroke="#b8324a" stroke-width="3" stroke-linejoin="round"';
+const STYLES = [
+  // 0 kare + haç
+  (g, n, st) => `<rect x="12" y="16" width="76" height="94" fill="#fbf3e4" ${INK}/><rect x="19" y="23" width="62" height="80" fill="${g}" ${INK}/>
+    <path d="M50 23V103M19 60H81" ${INK} fill="none"/><rect x="6" y="110" width="88" height="8" fill="#fbf3e4" ${INK}/>${numText(n, st, 66, 98)}`,
+  // 1 kemer
+  (g, n, st) => `<path d="M12 110V48a38 38 0 0 1 76 0V110Z" fill="#fbf3e4" ${INK}/><path d="M19 103V50a31 31 0 0 1 62 0V103Z" fill="${g}" ${INK}/>
+    <path d="M50 19V103M19 62H81" ${INK} fill="none"/><rect x="6" y="110" width="88" height="8" fill="#fbf3e4" ${INK}/>${numText(n, st, 66, 98)}`,
+  // 2 perdeli
+  (g, n, st) => `<rect x="12" y="16" width="76" height="94" fill="#fbf3e4" ${INK}/><rect x="19" y="23" width="62" height="80" fill="${g}" ${INK}/>
+    <path d="M19 23h24q-3 32 -24 52z" fill="#f4c9d2" ${INK}/><path d="M81 23h-24q3 32 24 52z" fill="#f4c9d2" ${INK}/>
+    <path d="M19 23q5 7 10 0q5 7 10 0q5 7 11 0q5 7 10 0q5 7 10 0q5 7 11 0" fill="none" ${INK}/>
+    <rect x="6" y="110" width="88" height="8" fill="#fbf3e4" ${INK}/>${numText(n, st, 50, 98)}`,
+  // 3 saksılı
+  (g, n, st) => `<rect x="12" y="14" width="76" height="92" fill="#fbf3e4" ${INK}/><rect x="19" y="21" width="62" height="78" fill="${g}" ${INK}/>
+    <path d="M50 21V99M19 58H81" ${INK} fill="none"/>${numText(n, st, 34, 50)}
+    <path d="M30 106V92M42 106V88M58 106V90M70 106V93" stroke="#3f7a4a" stroke-width="2.5"/>
+    <g fill="#e2566f" stroke="#b8324a" stroke-width="2"><circle cx="30" cy="89" r="5"/><circle cx="42" cy="85" r="5"/><circle cx="58" cy="87" r="5"/><circle cx="70" cy="90" r="5"/></g>
+    <rect x="8" y="104" width="84" height="16" rx="2" fill="#e9a3b1" ${INK}/>`,
+  // 4 kalpli
+  (g, n, st) => `<path d="M50 14c-4-9-17-7-15 3 1 6 15 12 15 12s14-6 15-12c2-10-11-12-15-3z" fill="#e2566f" ${INK}/>
+    <rect x="12" y="30" width="76" height="80" fill="#fbf3e4" ${INK}/><rect x="19" y="37" width="62" height="66" fill="${g}" ${INK}/>
+    <path d="M50 37V103M19 70H81" ${INK} fill="none"/><rect x="6" y="110" width="88" height="8" fill="#fbf3e4" ${INK}/>${numText(n, st, 66, 98)}`,
+  // 5 tenteli
+  (g, n, st) => `<rect x="14" y="26" width="72" height="84" fill="#fbf3e4" ${INK}/><rect x="21" y="34" width="58" height="69" fill="${g}" ${INK}/>
+    <path d="M50 34V103" ${INK} fill="none"/>
+    <path d="M6 8H94L90 26q-5.5 7 -11 0q-5.5 7 -11 0q-5.5 7 -11 0q-5.5 7 -11 0q-5.5 7 -11 0q-5.5 7 -11 0q-5.5 7 -11 0L6 8Z" fill="#fbf3e4" ${INK}/>
+    <path d="M17 8l-3 18M39 8l-1 18M61 8l1 18M83 8l3 18" stroke="#e2566f" stroke-width="9" opacity=".8"/>
+    <rect x="8" y="110" width="84" height="8" fill="#fbf3e4" ${INK}/>${numText(n, st, 66, 98)}`,
+  // 6 balkonlu
+  (g, n, st) => `<path d="M16 120V26a34 20 0 0 1 68 0V120Z" fill="#fbf3e4" ${INK}/><path d="M23 120V30a27 14 0 0 1 54 0V120Z" fill="${g}" ${INK}/>
+    <path d="M50 18V120" ${INK} fill="none"/>${numText(n, st, 66, 76)}
+    <path d="M4 92H96M4 124H96" ${INK} fill="none"/>
+    <path d="M10 92V124M20 92V124M30 92V124M40 92V124M50 92V124M60 92V124M70 92V124M80 92V124M90 92V124" stroke="#b8324a" stroke-width="2.2"/>`,
+  // 7 yuvarlak
+  (g, n, st) => `<circle cx="50" cy="62" r="40" fill="#fbf3e4" ${INK}/><circle cx="50" cy="62" r="32" fill="${g}" ${INK}/>
+    <path d="M50 30V94M18 62H82" ${INK} fill="none"/>${numText(n, st, 66, 88)}
+    <path d="M30 104h40" ${INK}/>`,
+];
+function winSVG(n, style, st) {
+  return `<svg viewBox="0 0 100 130" aria-hidden="true"><g filter="url(#rough)">${STYLES[style](glassFill(st), n, st)}</g></svg>`;
+}
+function atticSVG(st) {
+  const g = glassFill(st);
+  const rays = st === 'open' ? `<g stroke="#ffd27a" stroke-width="3" stroke-linecap="round">${Array.from({ length: 12 }, (_, i) => {
+    const a = i * Math.PI / 6, c = Math.cos(a), s = Math.sin(a); return `<line x1="${50 + c * 48}" y1="${50 + s * 48}" x2="${50 + c * 58}" y2="${50 + s * 58}"/>`; }).join('')}</g>` : '';
+  return `<svg viewBox="0 0 100 100" style="overflow:visible" aria-hidden="true">${rays}<g filter="url(#rough)">
+    <circle cx="50" cy="50" r="44" fill="#fbf3e4" ${INK}/><circle cx="50" cy="50" r="35" fill="${g}" ${INK}/>
+    <path d="M50 20l6 13 14 2-10 9 3 14-13-7-13 7 3-14-10-9 14-2z" fill="${st === 'open' ? '#ffb347' : 'none'}" stroke="${st === 'open' ? '#b8324a' : '#8790c2'}" stroke-width="2.5"/>
+    <text x="50" y="80" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="20" fill="${st === 'open' ? '#b8324a' : '#b3badf'}">31</text></g></svg>`;
+}
+function doorSVG() {
+  return `<svg viewBox="0 0 200 130" aria-hidden="true"><g filter="url(#rough)">
+    <path d="M60 128V44a40 34 0 0 1 80 0V128Z" fill="#fbf3e4" ${INK}/>
+    <path d="M70 128V48a30 26 0 0 1 60 0V128Z" fill="#e9a3b1" ${INK}/>
+    <path d="M100 26V128" ${INK}/>
+    <rect x="76" y="62" width="18" height="26" rx="2" fill="none" stroke="#b8324a" stroke-width="2"/><rect x="106" y="62" width="18" height="26" rx="2" fill="none" stroke="#b8324a" stroke-width="2"/>
+    <circle cx="93" cy="98" r="3" fill="#b8324a"/><circle cx="107" cy="98" r="3" fill="#b8324a"/>
+    <path d="M84 36h32a4 4 0 0 1 0 12H84a4 4 0 0 1 0-12z" fill="#fbf3e4" stroke="#b8324a" stroke-width="2"/>
+    <text x="100" y="46" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="13" fill="#b8324a">26</text>
+    <path d="M44 128h112" ${INK}/>
+    <rect x="22" y="96" width="26" height="30" fill="#e9a3b1" ${INK}/><path d="M26 96c-4-14 4-22 9-28 5 6 13 14 9 28" fill="#3f7a4a" stroke="#2c5a35" stroke-width="2"/>
+    <rect x="152" y="96" width="26" height="30" fill="#e9a3b1" ${INK}/><path d="M156 96c-4-14 4-22 9-28 5 6 13 14 9 28" fill="#3f7a4a" stroke="#2c5a35" stroke-width="2"/>
+  </g></svg>`;
+}
+
+/* ---------- yerleşim: 1–30 karışık sıra, 31 çatı penceresi ---------- */
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const R = rng(2610);
+const order = Array.from({ length: 30 }, (_, i) => i + 1);
+for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+const styleOf = {}; order.forEach((n, i) => { styleOf[n] = (i * 3 + Math.floor(R() * 8)) % 8; });
+
+function stateOf(n) { return opened.has(n) ? 'open' : unlocked(n) ? 'ready' : 'locked'; }
+function winButton(n) {
+  const st = stateOf(n), b = document.createElement('button');
+  b.className = 'win ' + st; b.dataset.n = n;
+  b.setAttribute('aria-label', `${n} Aralık penceresi` + (st === 'locked' ? ' (kilitli)' : st === 'open' ? ' (açıldı)' : ''));
+  b.innerHTML = (n === 31 ? atticSVG(st) : winSVG(n, styleOf[n], st))
+    + (st === 'ready' ? '<span class="spark">✦</span>' : '')
+    + (isToday(n) && !opened.has(n) ? '<span class="today">bugün!</span>' : '');
+  b.onclick = () => openWindow(n);
+  return b;
+}
+function buildHouse() {
+  const body = $('body'); body.innerHTML = '';
+  for (let f = 0; f < 7; f++) {
+    const fl = document.createElement('div'); fl.className = 'floor';
+    for (let c = 0; c < 4; c++) fl.appendChild(winButton(order[f * 4 + c]));
+    body.appendChild(fl);
+  }
+  const g = document.createElement('div'); g.className = 'floor ground';
+  g.appendChild(winButton(order[28]));
+  const d = document.createElement('button'); d.className = 'door'; d.setAttribute('aria-label', 'Kapı'); d.innerHTML = doorSVG(); d.onclick = openDoor;
+  g.appendChild(d);
+  g.appendChild(winButton(order[29]));
+  body.appendChild(g);
+  $('attic').innerHTML = ''; $('attic').appendChild(winButton(31));
+  updateHeader();
+}
+function refreshWin(n) {
+  const old = document.querySelector(`.win[data-n="${n}"]`);
+  if (old) old.replaceWith(winButton(n));
+  updateHeader();
+}
+function updateHeader() {
+  const c = opened.size;
+  $('prog').textContent = `💡 ${c}/31`;
+  const inMonth = now.getFullYear() === YEAR && now.getMonth() === MONTH;
+  const d = now.getDate();
+  $('sub').textContent = HEPSI ? 'önizleme: bütün pencereler açık'
+    : inMonth ? (opened.has(d) ? `Bugün ${d} Aralık • yarın yeni pencere` : `Bugün ${d} Aralık • ${d} numaralı pencereyi bul`)
+    : now < new Date(YEAR, MONTH, 1) ? 'Pencereler 1 Aralık\'ta açılmaya başlıyor'
+    : 'Aralık bitti, ışıklar yanmaya devam ediyor ✨';
+  $('house').classList.toggle('lit', c >= 31);
+}
+
+/* ---------- giriş ---------- */
+const UNWRAP = 'bizimev_unwrapped';
+function showHome(anim) {
+  $('intro').hidden = true; $('home').hidden = false;
+  if (anim) $('home').animate([{ opacity: 0, transform: 'translateY(20px)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: 'ease-out' });
+}
+$('gift').onclick = () => {
+  if ($('gift').classList.contains('open')) return;
+  $('gift').classList.add('open'); chime(); try { localStorage.setItem(UNWRAP, '1'); } catch (e) {}
+  setTimeout(() => showHome(true), 1500);
+};
+$('rewrap').onclick = () => {
+  $('gift').classList.remove('open'); $('home').hidden = true; $('intro').hidden = false; scrollTo(0, 0);
+};
+
+/* ---------- pencere açma ---------- */
+const OPEN_ANG = 118;
+let cur = null, ang = 0;
+const shutterSVG = side => `<svg viewBox="0 0 50 124" preserveAspectRatio="none" aria-hidden="true"><g filter="url(#rough)" fill="none" stroke="#b8324a" stroke-width="2.5" vector-effect="non-scaling-stroke">
+  <rect x="1.5" y="1.5" width="47" height="121" vector-effect="non-scaling-stroke"/>
+  <rect x="8" y="9" width="34" height="48" vector-effect="non-scaling-stroke"/><rect x="8" y="66" width="34" height="48" vector-effect="non-scaling-stroke"/>
+  ${[17, 25, 33, 41, 49].map(y => `<path d="M8 ${y}H42" stroke-width="1.4" opacity=".55" vector-effect="non-scaling-stroke"/>`).join('')}
+  </g></svg><span style="position:absolute;top:50%;${side === 'l' ? 'right' : 'left'}:7%;width:9px;height:9px;border-radius:50%;background:#b8324a"></span>`;
+
+function setAng(a) {
+  ang = a;
+  $('shL').style.transform = `rotateY(${-a}deg)`;
+  $('shR').style.transform = `rotateY(${a}deg)`;
+}
+function fillCard(d, n) {
+  const dateTxt = n ? (n === 31 ? '31 Aralık • yılbaşı gecesi' : `${n} Aralık`) : 'Ev No: 26';
+  $('card').innerHTML = `<p class="d">${dateTxt}</p><h2>${d.e} ${d.t}</h2><p>${d.m}</p>` + (d.link ? `<a class="go" href="${d.link[0]}">${d.link[1]}</a>` : '');
+}
+function openWindow(n) {
+  cur = n;
+  const d = DAYS[n], can = unlocked(n), was = opened.has(n);
+  $('modal').hidden = false; $('bigwin').hidden = false; document.body.style.overflow = 'hidden';
+  $('inside').innerHTML = d.img ? `<img src="${d.img}" alt="">` : `<span class="emo">${d.e}</span>`;
+  $('shL').innerHTML = shutterSVG('l');
+  $('shR').innerHTML = shutterSVG('r') + `<span class="num">${n}</span>` + (can ? '' : '');
+  if (!can) $('shL').insertAdjacentHTML('beforeend', '<span class="lock">🔒</span>');
+  $('bigwin').classList.add('drag'); setAng(was ? OPEN_ANG : 0); $('bigwin').offsetWidth; $('bigwin').classList.remove('drag');
+  $('card').className = 'card';
+  if (was) { fillCard(d, n); $('card').classList.add('show'); $('hint').textContent = ''; }
+  else if (can) { $('card').innerHTML = ''; $('hint').textContent = 'kapakları kaydır ya da dokun ✋'; }
+  else {
+    const k = daysLeft(n);
+    $('card').innerHTML = ''; $('hint').textContent = `${n} Aralık'ta açılacak • ${k} gün kaldı 🔒`;
+  }
+  $('back').focus({ preventScroll: true });
+}
+function openDoor() {
+  cur = null;
+  $('modal').hidden = false; $('bigwin').hidden = true; $('hint').textContent = ''; document.body.style.overflow = 'hidden';
+  fillCard(DOOR, 0); $('card').className = 'card solo';
+}
+function closeModal() {
+  $('modal').hidden = true; document.body.style.overflow = ''; cur = null;
+}
+function finishOpen() {
+  const n = cur; if (n == null) return;
+  setAng(OPEN_ANG);
+  if (!opened.has(n)) {
+    opened.add(n); save(); chime();
+    fillCard(DAYS[n], n); $('hint').textContent = '';
+    setTimeout(() => $('card').classList.add('show'), 250);
+    refreshWin(n);
+    if (n === 31 || opened.size === 31) confetti(n === 31 ? 90 : 60);
+    else confetti(18);
+  }
+}
+$('back').onclick = closeModal;
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').hidden) closeModal(); });
+$('modal').addEventListener('click', e => { if (e.target === $('modal')) closeModal(); });
+
+// sürükle / dokun
+let drag = null;
+$('bigwin').addEventListener('pointerdown', e => {
+  if (cur == null) return;
+  if (!unlocked(cur)) { $('bigwin').classList.remove('shake'); $('bigwin').offsetWidth; $('bigwin').classList.add('shake'); knock(); return; }
+  if (opened.has(cur)) return;
+  drag = { x: e.clientX, a: ang, moved: false };
+  $('bigwin').classList.add('drag'); $('bigwin').setPointerCapture(e.pointerId);
+});
+$('bigwin').addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x;
+  if (Math.abs(dx) > 6) drag.moved = true;
+  const half = $('bigwin').clientWidth / 2;
+  setAng(Math.max(0, Math.min(OPEN_ANG, drag.a + Math.abs(dx) / half * 130)));
+});
+const endDrag = () => {
+  if (!drag) return;
+  const { moved } = drag; drag = null; $('bigwin').classList.remove('drag');
+  if (!moved || ang > 40) finishOpen(); else setAng(0);
+};
+$('bigwin').addEventListener('pointerup', endDrag);
+$('bigwin').addEventListener('pointercancel', endDrag);
+
+/* ---------- küçük efektler ---------- */
+let AC = null;
+function tone(f, t0, dur, type = 'sine', vol = .08) {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + t0;
+    o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(AC.destination); o.start(t); o.stop(t + dur + .05);
+  } catch (e) {}
+}
+function chime() { [784, 988, 1319].forEach((f, i) => tone(f, i * .09, .6, 'sine', .06)); }
+function knock() { tone(140, 0, .12, 'triangle', .15); tone(130, .14, .12, 'triangle', .15); }
+function confetti(k) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const chars = ['❤', '✦', '❄', '💛', '✨'], cols = ['#ff8fb3', '#ffd27a', '#fff', '#e2566f'];
+  for (let i = 0; i < k; i++) {
+    const s = document.createElement('span'); s.className = 'confetti'; s.textContent = chars[i % chars.length];
+    s.style.left = Math.random() * 100 + 'vw'; s.style.color = cols[i % cols.length]; s.style.fontSize = 10 + Math.random() * 16 + 'px';
+    s.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px'); s.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+    s.style.animationDuration = 2.5 + Math.random() * 2.5 + 's'; s.style.animationDelay = Math.random() * .6 + 's';
+    document.body.appendChild(s); setTimeout(() => s.remove(), 6000);
+  }
+}
+
+/* ---------- başlat ---------- */
+buildHouse();
+let unwrapped = false; try { unwrapped = localStorage.getItem(UNWRAP) === '1'; } catch (e) {}
+if (unwrapped) showHome(false);
+</script>
+</body>
+</html>
