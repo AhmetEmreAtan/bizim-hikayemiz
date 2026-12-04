@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<title>Geleceğimiz 💍</title>
+<script src="../ortak/kilit.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%}
+  body{font-family:Nunito,"Segoe UI",system-ui,sans-serif;color:#fff6ee;overflow-x:hidden;min-height:100vh;
+    background:radial-gradient(800px 460px at 50% -8%, rgba(255,214,150,.25), transparent 62%),
+      linear-gradient(165deg,#24122f 0%,#43204c 55%,#62294f 100%)}
+  button{font:inherit;color:inherit;cursor:pointer}
+  [hidden]{display:none!important}
+  header{max-width:640px;margin:0 auto;padding:16px 16px 0;display:flex;align-items:center;gap:12px}
+  .home{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:#fff;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+  h1{font-family:Caveat,cursive;font-size:clamp(40px,9vw,56px);line-height:1;margin:0}
+  main{max-width:640px;margin:0 auto;padding:6px 16px 40px}
+  .sub{color:#f0cfe0;font-size:15px;margin:2px 0 16px}
+
+  .big{position:relative;border-radius:22px;padding:18px 18px 16px;text-align:center;overflow:hidden;
+    background:linear-gradient(135deg,rgba(255,77,109,.35),rgba(255,179,107,.22));border:1px solid rgba(255,210,170,.4);box-shadow:0 18px 40px rgba(0,0,0,.3)}
+  .big .e{font-size:40px;line-height:1}
+  .big h2{font-family:Caveat,cursive;font-size:36px;line-height:1;margin:4px 0 2px}
+  .big .d{color:#ffe0ea;font-size:14px;font-weight:700}
+  .clock{display:flex;justify-content:center;gap:8px;margin:14px 0 4px}
+  .clock div{min-width:64px;background:rgba(255,255,255,.14);border-radius:14px;padding:8px 6px}
+  .clock b{display:block;font-size:30px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+  .clock small{font-size:11.5px;color:#ffe0ea;font-weight:700}
+  .big .note{font-size:13px;color:#ffe0ea;margin-top:8px}
+
+  .road{margin:22px 0 6px}
+  .bar{position:relative;height:10px;border-radius:999px;background:rgba(255,255,255,.14);margin:44px 26px 8px}
+  .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,#ff8fb3,#ffd27a)}
+  .pin{position:absolute;top:50%;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;
+    background:#3b1c45;border:2px solid rgba(255,255,255,.5)}
+  .pin.past{background:#ff8fb3;border-color:#ff8fb3}
+  .pin span{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11.5px;font-weight:800;color:#f6dce8}
+  .pin.me{width:16px;height:16px;background:#fff;border:3px solid #ff4d6d;font-size:0;z-index:2}
+  .pin.me span{bottom:auto;top:20px;color:#fff}
+  .road .pct{text-align:center;font-size:13px;color:#e9c9d9;margin-top:30px}
+  .miles{display:grid;gap:8px;margin:14px 0 0}
+  .mile{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 12px}
+  .mile .e{font-size:24px}
+  .mile b{display:block;font-size:15px}
+  .mile small{color:#e9c9d9;font-size:12.5px}
+  .mile .left{margin-left:auto;text-align:right;font-weight:800;font-size:15px;white-space:nowrap}
+  .mile.past{opacity:.6}
+
+  h3.sec{font-family:Caveat,cursive;font-size:36px;line-height:1;margin:34px 0 2px}
+  .sec-sub{color:#e9c9d9;font-size:14px;margin:0 0 12px}
+</style>
+</head>
+<body>
+<header>
+  <a class="home" href="../" aria-label="Ana ekran">⌂</a>
+  <h1>Geleceğimiz 💍</h1>
+</header>
+<main>
+  <p class="sub">Önümüzdeki büyük günler ve İstanbul'daki evimizin hayali.</p>
+
+  <section class="big" id="big"></section>
+
+  <section class="road">
+    <div class="bar" id="bar"></div>
+    <div class="pct" id="pct"></div>
+    <div class="miles" id="miles"></div>
+  </section>
+
+  <h3 class="sec">İstanbul'daki evimiz 🏡</h3>
+  <p class="sec-sub">Her odaya hayal ettiklerimizi ekleyelim. Alınınca işaretle, beğendiğine kalp at.</p>
+  <div id="board"></div>
+</main>
+
+<script src="../ortak/veri.js"></script>
+<script src="../ortak/liste.js"></script>
+<script>
+/* ============================ TARİHLER ============================
+   Düğün tarihi kesinleşince DUGUN'u değiştir ve DUGUN_KESIN = true yap. */
+const BASLANGIC = new Date(2026, 9, 29);           // 29 Ekim: yeniden biz
+const DUGUN = new Date(2027, 9, 1), DUGUN_KESIN = false;
+const MILES = [
+  { e: '👨‍👩‍👧', t: 'Aile tanışması', d: new Date(2027, 0, 9), s: '9-10 Ocak 2027' },
+  { e: '💍', t: 'Nişan', d: new Date(2027, 4, 29), s: '29 Mayıs 2027' },
+  { e: '💒', t: 'Düğün', d: DUGUN, s: DUGUN_KESIN ? DUGUN.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Ekim 2027 (tarih kesinleşince)', approx: !DUGUN_KESIN },
+];
+/* ================================================================= */
+
+const $ = id => document.getElementById(id);
+const DAY = 864e5;
+
+function nextMile() { const now = Date.now(); return MILES.find(m => m.d.getTime() + DAY > now) || null; }
+
+function renderBig() {
+  const m = nextMile();
+  if (!m) { $('big').innerHTML = `<div class="e">💞</div><h2>Hepsi gerçek oldu</h2><div class="d">Şimdi sırada mutlu bir ömür var.</div>`; return; }
+  const ms = m.d - Date.now();
+  if (ms <= 0) { $('big').innerHTML = `<div class="e">${m.e}</div><h2>${m.t} bugün!</h2><div class="d">${m.s}</div>`; return; }
+  const d = Math.floor(ms / DAY), h = Math.floor(ms % DAY / 36e5), mi = Math.floor(ms % 36e5 / 6e4), s = Math.floor(ms % 6e4 / 1e3);
+  $('big').innerHTML = `<div class="e">${m.e}</div><h2>${m.t}</h2><div class="d">${m.s}</div>
+    <div class="clock"><div><b>${m.approx ? '~' : ''}${d}</b><small>gün</small></div><div><b>${h}</b><small>saat</small></div><div><b>${mi}</b><small>dakika</small></div><div><b>${s}</b><small>saniye</small></div></div>
+    ${m.approx ? '<div class="note">Tarih kesinleşmedi; şimdilik 1 Ekim\'e göre sayıyorum.</div>' : ''}`;
+}
+
+function renderRoad() {
+  const t0 = BASLANGIC.getTime(), t1 = DUGUN.getTime(), now = Date.now();
+  const at = t => Math.max(0, Math.min(100, (t - t0) / (t1 - t0) * 100));
+  const p = at(now);
+  $('bar').innerHTML = `<i style="width:${p}%"></i>
+    <div class="pin past" style="left:0"><span>29 Ekim</span>💞</div>
+    ${MILES.map(m => `<div class="pin ${m.d <= now ? 'past' : ''}" style="left:${at(m.d.getTime())}%"><span>${m.t}</span>${m.e}</div>`).join('')}
+    <div class="pin me" style="left:${p}%"><span>bugün</span></div>`;
+  $('pct').textContent = p >= 100 ? 'Yolun hepsi bitti 💒' : `29 Ekim'den düğüne giden yol: %${Math.floor(p)} tamam`;
+  $('miles').innerHTML = MILES.map(m => {
+    const ms = m.d - now, left = Math.floor(ms / DAY);
+    const txt = ms > 0 ? (left ? `${m.approx ? '~' : ''}${left} gün` : 'yarın! 🎉') : ms > -DAY ? 'bugün! 🎉' : 'geride kaldı ✓';
+    return `<div class="mile ${ms <= -DAY ? 'past' : ''}"><span class="e">${m.e}</span><div><b>${m.t}</b><small>${m.s}</small></div><span class="left">${txt}</span></div>`;
+  }).join('');
+}
+
+renderBig(); renderRoad();
+setInterval(renderBig, 1000);
+
+Liste.mount($('board'), {
+  path: 'ev',
+  doneWord: 'Alınanlar / tamamlananlar',
+  placeholder: 'Bu odada ne olsun?',
+  cats: [
+    { k: 'salon', e: '🛋️', t: 'Salon', ideas: ['Kocaman rahat bir koltuk', 'Film geceleri için projeksiyon', 'Tavla köşesi', 'Duvarda fotoğraflarımız', 'Kalın bir battaniye'] },
+    { k: 'mutfak', e: '🍳', t: 'Mutfak', ideas: ['Tarhana için büyük tencere', 'Ciğer için döküm tava', 'Kahvaltı masası', 'Güzel bir çay takımı', 'Kahve makinesi'] },
+    { k: 'yatak', e: '🛏️', t: 'Yatak odası', ideas: ['Yumuşacık yorgan', 'Gece lambası', 'Telefonsuz uyuyacağımız ilk gece 😌', 'Kocaman bir dolap (çoğu senin)'] },
+    { k: 'balkon', e: '🪴', t: 'Balkon', ideas: ['Saksı saksı çiçek', 'İki kişilik minder', 'Akşam çayı için küçük masa', 'Küçük bir ışık zinciri'] },
+    { k: 'banyo', e: '🛁', t: 'Banyo', ideas: ['Yumuşak havlular', 'Güzel kokulu mumlar', 'Büyük bir ayna'] },
+    { k: 'ilk', e: '🛒', t: 'İlk alınacaklar', ideas: ['Kapıya isimlik: Ahmet & Sinem', 'İlk akşam yemeğinin malzemeleri', 'Harry Potter maratonu için mısır', 'Bir tavla'] },
+    { k: 'nisan', e: '💍', t: 'Nişan & düğün', ph: 'Hazırlık ekle…', ideas: ['Yüzükleri seçmek', 'Nişan mekanı', 'Davetli listesi', 'Nişan kıyafetleri', 'Fotoğrafçı', 'Düğün tarihini kesinleştirmek'] },
+  ],
+});
+</script>
+</body>
+</html>

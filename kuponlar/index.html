@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noimageindex">
 <title>Kupon Defterin 🎟️</title>
+<script src="../ortak/kilit.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
@@ -41,7 +42,8 @@
   .cp.out{filter:grayscale(.8);opacity:.7}
   .cp.out .use{display:none}
   .stamp{position:absolute;right:16px;top:50%;transform:translateY(-50%) rotate(-14deg);border:3px solid var(--ink);color:var(--ink);border-radius:8px;
-    padding:4px 10px;font-weight:800;font-size:16px;letter-spacing:.06em;opacity:.85;background:rgba(255,248,239,.6)}
+    padding:4px 10px;font-weight:800;font-size:16px;letter-spacing:.06em;opacity:.85;background:rgba(255,248,239,.6);text-align:center}
+  .stamp small{display:block;font-size:10px;letter-spacing:.02em;font-weight:700}
 
   .veil{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:rgba(18,8,26,.84);backdrop-filter:blur(4px);animation:fade .25s}
   @keyframes fade{from{opacity:0}}
@@ -93,8 +95,8 @@ const COUPONS = [
   { e: '✋', c: '#f6c6d2', t: 'Haklısın', d: 'Bir tartışmada otomatik olarak haklı sayılırsın. Dikkatli harca.', n: 2 },
   { e: '📞', c: '#c9def5', t: 'Uzun telefon', d: 'Bu akşam sen kapatana kadar konuşuyoruz. "Uykum geldi" demek yasak (bana).', n: 3 },
   { e: '🍫', c: '#f3e6c8', t: 'Tatlı kaçamağı', d: 'Canının çektiği tatlı, nerede olursa olsun.', n: 2 },
-  { e: '🎲', c: '#ffd9b8', t: 'Tavla torpili', d: 'Bir tavla oyununda zarı bir kez yeniden atma hakkı. Ahmet itiraz edemez.', n: 2 },
-  { e: '🌹', c: '#f6c6d2', t: 'Sürpriz çiçek', d: 'Hiç beklemediğin bir günde kapına çiçek gelir.', n: 1 },
+  { e: '🎲', c: '#ffd9b8', t: 'Tavla torpili', d: 'Bir tavla oyununda zarı bir kez yeniden atma hakkı. Sanki ihtiyacın varmış gibi 🙄 Ahmet itiraz edemez.', n: 2 },
+  { e: '🌹', c: '#f6c6d2', t: 'Sürpriz çiçek', d: 'İstediğin gün kapına çiçek gelir. Hak sınırı yok, ne zaman istersen 🌷', n: 0 },
   { e: '🗺️', c: '#c7ead9', t: 'Gezi günü', d: 'Nereyi seçersen bir günlük gezi. Plan senden, yol benden.', n: 1 },
   { e: '🎤', c: '#d9c8f2', t: 'Sana şarkı', d: 'Seçtiğin şarkıyı sana söylüyorum. Sesimin sorumluluğunu almıyorum.', n: 1 },
   { e: '🧹', c: '#c9def5', t: 'Bugün ben hallederim', d: 'Bir işini ben hallediyorum, sen dinleniyorsun. (Aynı evde geçerliliği artar.)', n: 2 },
@@ -108,17 +110,20 @@ let used; try { used = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e
 if (!Array.isArray(used)) used = [];
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(used)); } catch (e) {} };
 const usedCount = i => used.filter(u => u.i === i).length;
-const leftOf = i => COUPONS[i].n === 0 ? Infinity : COUPONS[i].n - usedCount(i);
+// Haftalık kuponlar: sayım bu haftanın pazartesisinden itibaren
+const weekStart = () => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.getTime(); };
+const periodCount = i => COUPONS[i].week ? used.filter(u => u.i === i && u.ts >= weekStart()).length : usedCount(i);
+const leftOf = i => COUPONS[i].n === 0 ? Infinity : COUPONS[i].n - periodCount(i);
 const fmt = ts => new Date(ts).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
 
 function cardHTML(i, withBtn) {
   const C = COUPONS[i], left = leftOf(i), out = left <= 0;
-  const n = C.n === 0 ? '∞ sınırsız' : C.n === 1 ? (out ? 'kullanıldı' : '1 hak') : `${Math.max(0, left)}/${C.n} hak`;
+  const n = C.n === 0 ? '∞ sınırsız' : C.week ? (out ? 'bu hafta ✓' : 'haftada 1') : C.n === 1 ? (out ? 'kullanıldı' : '1 hak') : `${Math.max(0, left)}/${C.n} hak`;
   return `<div class="cp ${out ? 'out' : ''}" style="--c:${C.c}">
     <div class="stub"><span class="e">${C.e}</span><span class="n">${n}</span></div>
     <div class="body"><h3>${C.t}</h3><p>${C.d}</p>
       <div class="row"><small>${usedCount(i) ? `son: ${fmt(used.filter(u => u.i === i).pop().ts)}` : 'Ahmet\'ten'}</small>${withBtn ? `<button class="use" data-i="${i}">Kullan</button>` : ''}</div></div>
-    ${out ? '<span class="stamp">KULLANILDI</span>' : ''}</div>`;
+    ${out ? (C.week ? '<span class="stamp">BU HAFTA ✓<small>pazartesi yenilenir</small></span>' : '<span class="stamp">KULLANILDI</span>') : ''}</div>`;
 }
 function build() {
   $('list').innerHTML = COUPONS.map((_, i) => cardHTML(i, true)).join('');
@@ -144,7 +149,7 @@ function useIt(i) {
   const C = COUPONS[i];
   used.push({ i, ts: Date.now() }); save();
   const cp = $('dlgCp').querySelector('.cp');
-  const st = document.createElement('div'); st.className = 'big-stamp'; st.textContent = C.n === 0 ? 'GEÇERLİ ❤' : 'KULLANILDI ✓';
+  const st = document.createElement('div'); st.className = 'big-stamp'; st.textContent = C.n === 0 ? 'GEÇERLİ ❤' : C.week ? 'BU HAFTA ✓' : 'KULLANILDI ✓';
   cp.appendChild(st); requestAnimationFrame(() => st.classList.add('go'));
   thump(); confetti(40);
   const txt = `🎟️ Kuponumu kullanıyorum: ${C.e} ${C.t}! Hazırlan Ahmet 😌 — Sinem`;

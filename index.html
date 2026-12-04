@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noimageindex">
 <title>Ahmet & Sinem</title>
+<script src="ortak/kilit.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
@@ -72,6 +73,10 @@
   .tile.kokina{border-color:rgba(233,196,106,.4);background:linear-gradient(135deg,rgba(214,40,57,.35),rgba(45,106,79,.3))}
   .tile.kokina .ic{background:rgba(233,196,106,.2)}
   .tile.bday{border-color:rgba(255,179,107,.45);background:linear-gradient(135deg,rgba(255,77,109,.25),rgba(255,179,107,.18))}
+  .tile.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px}
+  .tile.wide .ic{margin-bottom:0;flex:none}
+  .tile.wide strong,.tile.wide small{display:block}
+  .tile.jar{border-color:rgba(255,194,214,.5);background:linear-gradient(135deg,rgba(255,143,179,.28),rgba(255,214,150,.14))}
   .btn.surprise{margin-top:6px}
   .btn.surprise{background:linear-gradient(135deg,#ff4d6d,#ff8fb3);border-color:transparent;box-shadow:0 12px 30px rgba(255,77,109,.35)}
   .btn.surprise .ic{background:rgba(255,255,255,.25);animation:wiggle 2.4s ease-in-out infinite}
@@ -110,12 +115,18 @@
       </div>
       <h2 class="sec">Sana 💌</h2>
       <div class="tiles">
+        <a class="tile wide jar" href="kavanoz/"><span class="ic">💝</span><span><strong>Seni Seviyorum Kavanozu</strong><small id="jarSmall">Her gün bir sebep</small></span></a>
         <a class="tile ev" href="ev/"><span class="ic">🏠</span><strong>Bizim Ev</strong><small>Her gün bir pencere</small></a>
         <a class="tile kokina" href="kokina/"><span class="ic">🌿</span><strong>Kokinan</strong><small>Yeni yıl dileklerim</small></a>
         <a class="tile bday" href="dogumgunu/"><span class="ic">🎂</span><strong>Doğum Günün</strong><small id="bdaySmall">10 Ocak'ta açılıyor</small></a>
         <a class="tile" href="mektuplar/"><span class="ic">💌</span><strong>Mektup Kutun</strong><small>"…olduğunda aç"</small></a>
         <a class="tile" href="harita/"><span class="ic">🗺️</span><strong>Haritamız</strong><small>Bizim zaman tünelimiz</small></a>
         <a class="tile" href="kuponlar/"><span class="ic">🎟️</span><strong>Kupon Defterin</strong><small>Ciğer, masaj, haklısın…</small></a>
+      </div>
+      <h2 class="sec">Birlikte 💞</h2>
+      <div class="tiles">
+        <a class="tile" href="gelecek/"><span class="ic">💍</span><strong>Geleceğimiz</strong><small>Nişan, düğün, evimiz</small></a>
+        <a class="tile" href="yapacaklar/"><span class="ic">✅</span><strong>Yapacaklarımız</strong><small>Gideceğimiz yerler</small></a>
       </div>
       <a class="btn surprise" href="surpriz/">
         <span class="ic">🎁</span>
@@ -134,6 +145,11 @@
   // Doğum günü kutucuğu: kalan gün / bugün
   const bday = new Date(2027, 0, 10), left = Math.round((bday - today) / 864e5);
   document.getElementById('bdaySmall').textContent = left > 0 ? `${left} gün kaldı` : left === 0 ? 'Bugün! İyi ki doğdun 🎉' : 'Mumları tekrar üfle';
+
+  // Kavanoz kutucuğu: bugünkü not çekildi mi?
+  let jarOpen = -1; try { jarOpen = +(localStorage.getItem('kavanoz_open') ?? -1); } catch (e) {}
+  const jarDay = Math.round((today - new Date(2026, 11, 4)) / 864e5);
+  document.getElementById('jarSmall').textContent = jarOpen === jarDay ? 'Bugünkü notunu çektin ✓ Yarın yenisi var' : 'Bugünkü not seni bekliyor ✨';
 
   const box = document.querySelector('.hearts');
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {

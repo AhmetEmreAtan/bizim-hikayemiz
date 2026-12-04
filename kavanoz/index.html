@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<title>Seni Seviyorum Kavanozu 💝</title>
+<script src="../ortak/kilit.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%}
+  body{font-family:Nunito,"Segoe UI",system-ui,sans-serif;color:#fff6ee;overflow-x:hidden;min-height:100vh;
+    background:radial-gradient(700px 420px at 50% 22%, rgba(255,214,150,.22), transparent 65%),
+      linear-gradient(165deg,#24122f 0%,#43204c 55%,#62294f 100%)}
+  button{font:inherit;color:inherit;cursor:pointer}
+  [hidden]{display:none!important}
+  header{max-width:640px;margin:0 auto;padding:16px 16px 0;display:flex;align-items:center;gap:12px}
+  .home{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:#fff;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+  h1{font-family:Caveat,cursive;font-size:clamp(38px,9vw,54px);line-height:1;margin:0}
+  .sub{max-width:640px;margin:4px auto 0;padding:0 16px;color:#f0cfe0;font-size:15px}
+
+  .stage{position:relative;width:min(300px,78vw);margin:18px auto 0;aspect-ratio:300/380}
+  #jar{width:100%;height:100%;display:block;cursor:pointer;overflow:visible;transform-origin:50% 92%}
+  #jar:focus{outline:none} #jar:focus-visible{outline:2px dashed rgba(255,255,255,.5);outline-offset:6px;border-radius:12px}
+  #jar.shake{animation:shake .7s ease-in-out}
+  @keyframes shake{15%{transform:rotate(-7deg)}35%{transform:rotate(6deg)}55%{transform:rotate(-4deg)}75%{transform:rotate(2deg)}100%{transform:rotate(0)}}
+  #jar.idle{animation:breathe 3.2s ease-in-out infinite}
+  @keyframes breathe{50%{transform:translateY(-4px)}}
+  .tapme{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);white-space:nowrap;font-weight:800;font-size:14px;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px;animation:pulse 1.6s ease-in-out infinite;pointer-events:none}
+  @keyframes pulse{50%{transform:translateX(-50%) scale(1.06)}}
+  .flyer{position:absolute;left:50%;top:6%;width:64px;height:30px;margin-left:-32px;border-radius:4px;background:#ffe3ec;box-shadow:0 6px 14px rgba(0,0,0,.3);
+    z-index:5;pointer-events:none;transition:transform .9s cubic-bezier(.2,.9,.3,1.1),opacity .4s .7s}
+  .flyer.go{transform:translateY(-120px) rotate(380deg) scale(1.6);opacity:0}
+
+  .note{max-width:420px;margin:26px auto 0;padding:0 18px}
+  .paper{position:relative;background:#fff8ef;color:#3d1f30;border-radius:6px;padding:22px 22px 18px;box-shadow:0 18px 40px rgba(0,0,0,.4);
+    transform:rotate(-1.2deg);background-image:repeating-linear-gradient(transparent 0 31px, rgba(184,50,74,.13) 31px 32px);}
+  .paper.open{animation:unfold .7s cubic-bezier(.2,.9,.3,1.2)}
+  @keyframes unfold{from{transform:rotate(-1.2deg) scaleY(.05) scaleX(.6);opacity:0}}
+  .paper .pre{font-family:Caveat,cursive;font-size:24px;color:#b8324a;line-height:1}
+  .paper .txt{font-family:Caveat,cursive;font-size:clamp(30px,7.4vw,36px);line-height:1.12;margin:8px 0 10px}
+  .paper .meta{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:#8b6a7a}
+  .paper::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:22px;transform:translateX(-50%) rotate(2deg);background:rgba(255,190,210,.8)}
+  .next{text-align:center;color:#f0cfe0;font-size:14px;margin-top:14px}
+
+  .coll{max-width:640px;margin:34px auto 0;padding:0 16px 40px}
+  .coll h2{font-family:Caveat,cursive;font-size:32px;margin:0 0 4px}
+  .coll p.c{margin:0 0 12px;color:#d9b9cc;font-size:14px}
+  .slips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .slip{border:0;text-align:left;background:var(--c);color:#3d1f30;border-radius:6px;padding:10px 12px;font-size:14px;line-height:1.3;
+    box-shadow:0 6px 14px rgba(0,0,0,.25);transform:rotate(var(--r))}
+  .slip b{display:block;font-size:11.5px;color:#8b4a62;margin-bottom:3px}
+  .slip:hover,.slip:focus-visible{transform:rotate(0) translateY(-2px);outline:none}
+  .heart{position:fixed;z-index:30;pointer-events:none;font-size:22px;animation:rise 1.6s ease-out forwards}
+  @keyframes rise{to{transform:translate(var(--dx),-180px) scale(.6);opacity:0}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="home" href="../" aria-label="Ana ekran">⌂</a>
+  <h1>Seni Seviyorum Kavanozu</h1>
+</header>
+<p class="sub" id="sub"></p>
+
+<div class="stage">
+  <svg id="jar" viewBox="0 0 300 380" role="button" aria-label="Kavanozdan bugünün notunu çek">
+    <defs>
+      <clipPath id="inside"><path d="M66 112 Q50 120 50 150 V330 Q50 356 78 356 H222 Q250 356 250 330 V150 Q250 120 234 112 Z"/></clipPath>
+      <linearGradient id="glass" x1="0" x2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".18" stop-color="#fff" stop-opacity=".05"/>
+        <stop offset=".8" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="150" cy="362" rx="112" ry="10" fill="rgba(0,0,0,.28)"/>
+    <g clip-path="url(#inside)" id="slipsG"></g>
+    <path d="M66 112 Q50 120 50 150 V330 Q50 356 78 356 H222 Q250 356 250 330 V150 Q250 120 234 112 Z" fill="url(#glass)" stroke="rgba(255,255,255,.55)" stroke-width="3"/>
+    <path d="M68 150 V320" stroke="rgba(255,255,255,.35)" stroke-width="7" stroke-linecap="round"/>
+    <rect x="80" y="92" width="140" height="22" rx="6" fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.5)" stroke-width="3"/>
+    <g id="lid">
+      <rect x="72" y="58" width="156" height="38" rx="10" fill="#d88a5a"/>
+      <rect x="72" y="58" width="156" height="12" rx="6" fill="#eaa877"/>
+      <path d="M84 78 H216 M84 88 H216" stroke="#b96d42" stroke-width="2"/>
+      <path d="M120 58 Q150 30 180 58" fill="none" stroke="#ff8fb3" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(150 236) rotate(-3)">
+      <rect x="-70" y="-30" width="140" height="60" rx="6" fill="#fff8ef" opacity=".94"/>
+      <text y="-6" text-anchor="middle" font-family="Caveat,cursive" font-size="22" fill="#b8324a">Sinemcik'e</text>
+      <text y="19" text-anchor="middle" font-family="Caveat,cursive" font-size="20" fill="#3d1f30">100 sebep ❤</text>
+    </g>
+  </svg>
+  <div class="tapme" id="tapme" hidden>Dokun, bugünkü notu çek ✨</div>
+</div>
+
+<section class="note" id="note" hidden>
+  <div class="paper" id="paper">
+    <div class="pre">Seni seviyorum çünkü…</div>
+    <div class="txt" id="txt"></div>
+    <div class="meta"><span id="num"></span><span>— Ahmet</span></div>
+  </div>
+  <div class="next" id="next"></div>
+</section>
+
+<section class="coll" id="coll" hidden>
+  <h2>Çektiğin notlar</h2>
+  <p class="c" id="collC"></p>
+  <div class="slips" id="slips"></div>
+</section>
+
+<script>
+/* =============================== NOTLAR ===============================
+   Her gün bir tane açılır (START gününden itibaren). Hepsi "Seni seviyorum çünkü…" ile başlar. */
+const START = new Date(2026, 11, 4);
+const NOTES = [
+  'güldüğünde bütün günüm güzelleşiyor.',
+  'bana ilk "seni seviyorum"u Manisa\'da, yüzüme bakarak söyledin.',
+  '"neden olmasın?" dediğin o gün her şey başladı.',
+  'açık sözlüsün; seninle hiçbir şeyi tahmin etmek zorunda kalmıyorum.',
+  'ben iltifat edince "boş yapıyorsun" diyorsun ama gülümsemeni saklayamıyorsun.',
+  'şefkatin bana da, etrafındaki herkese de yetiyor.',
+  'tavlada beni yenince yaptığın o gülüş, yenilmeye değiyor.',
+  'ciğeri benden bile çok seviyor olabilirsin ve bunu saklamıyorsun.',
+  'Harry Potter\'ı benimle izlemeye söz verdin.',
+  'her gece telefonu kapatmadan uyuyoruz ve hattın öbür ucunda olman bana huzur veriyor.',
+  'insanların ağrısını geçirmek için çalışıyorsun; benimkileri de geçiriyorsun.',
+  'kızdığında bile sonunda bana acıyorsun.',
+  'sesin, günün en güzel bildirimi.',
+  'ayrılıktan sonra bize yeniden şans verdin.',
+  'seninle sıradan bir gün bile hikayeye dönüşüyor.',
+  'Erzincan\'ın en soğuk gecelerinde bile sesin içimi ısıttı.',
+  '29 Ekim\'de bize yeniden "evet" dedin.',
+  '298 kilometre bile bize uzak gelmiyor.',
+  'bir gün İstanbul\'daki evimizde aynı kahvaltı masasında oturacağız.',
+  'dürüstlüğün bana güven veriyor.',
+  'haklı olduğunda bunu çok tatlı bir edayla söylüyorsun.',
+  'küçük şeyleri fark ediyorsun.',
+  'yanında kendimi dünyanın en şanslı adamı gibi hissediyorum.',
+  'ilk kez yüz yüze geldiğimiz o an hâlâ dün gibi aklımda.',
+  'gözlerinin içi gülüyor.',
+  'sabırsızsın ve bu kavanozu bile tek seferde boşaltmak istersin.',
+  'sesinden moralinin bozuk olduğunu anlıyorum; sen de benimkini anlıyorsun.',
+  'benim en iyi arkadaşımsın.',
+  'seninle tartışmak bile başkalarıyla sohbet etmekten güzel.',
+  'yorgun olduğunda bile bana vakit ayırıyorsun.',
+  'seninle yaşlanmak istiyorum.',
+  'beni olduğum gibi kabul ediyorsun.',
+  'çoğu zaman benden daha cesursun.',
+  'beni dinlerken gerçekten dinliyorsun.',
+  '"iyi geceler"in bile başka.',
+  'seninle her şeyi konuşabiliyorum.',
+  'en kötü günümü tek bir mesajla düzeltebiliyorsun.',
+  'seninle plan yapmak, o planları yaşamak kadar heyecanlı.',
+  '29 Mayıs\'ı düşündükçe içim kıpır kıpır oluyor.',
+  'bana sabretmeyi öğretiyorsun.',
+  '"Ahmet" deyişin bile başka.',
+  'sen gülünce ben de gülüyorum, sebebini bilmesem bile.',
+  'hayallerimin hepsinde sen varsın.',
+  'fizyoterapist gözüyle duruşumu düzeltmeye çalışıyorsun.',
+  'kalbimin en güzel köşesinde oturuyorsun.',
+  'seninle "biz" demeyi seviyorum.',
+  'yanında daha iyi biri olmak istiyorum.',
+  'seninle sıkılmak imkansız.',
+  'sinirlendiğinde bile güzelsin. (Evet, şu an da boş yapmıyorum.)',
+  'sana sarıldığımda dünya yavaşlıyor.',
+  'mesafeye rağmen her gün buradasın.',
+  'anlattığım küçük şeyleri bile hatırlıyorsun.',
+  'bana güveniyorsun.',
+  '"boş yapıyorsun" demen bile bana iltifat gibi geliyor.',
+  'Manisa artık benim için sadece bir şehir değil.',
+  '26 Nisan takvimimin en önemli günü oldu.',
+  'seninle sessizlik bile rahat.',
+  'kendi ayaklarının üzerinde duruyorsun.',
+  'seni düşünmeden geçen tek bir günüm yok.',
+  'zor zamanlarda pes etmiyorsun.',
+  'sabah ilk mesajın günümü başlatıyor.',
+  'insanlara karşılık beklemeden iyilik yapıyorsun.',
+  'bana bir ev hayal ettirdin.',
+  'yanındayken kendimi evde hissediyorum.',
+  'seninle birlikte büyümek istiyorum.',
+  'affetmeyi biliyorsun.',
+  'seni güldürmek günümün en güzel işi.',
+  'herkesin bir Sinemcik\'i yok, benim var.',
+  'kendine has bir tarzın var.',
+  'seninle konuşunca ben de akıllanıyorum.',
+  'bana inandın.',
+  'ailene çok düşkünsün ve bu çok güzel.',
+  'birlikte geçirdiğimiz her an bir anıya dönüşüyor.',
+  '"Sinemcik" dediğimde yüzün yumuşuyor.',
+  'bir şeye karar verdiğinde arkasında duruyorsun.',
+  'kalbini bana açmayı seçtin.',
+  'benimle tavla oynamayı seviyorsun (ve kazanmayı daha çok).',
+  'sesin en sevdiğim şarkı.',
+  'her şeyi birlikte yapmak istiyorsun.',
+  'eksiklerimi görüyorsun ve yine de yanımdasın.',
+  'üzüldüğünde bana geliyorsun.',
+  'seninle gelecek korkutucu değil, heyecanlı.',
+  '"neden olmasın?" artık en sevdiğim soru.',
+  'hayatımın en güzel tesadüfü gibisin; ama aslında hiç tesadüf değilsin.',
+  'bir gün kapımızda iki isim yazacak: Ahmet & Sinem.',
+  'hoşuma gitmese bile bana hep doğruyu söylüyorsun.',
+  'elini tutunca her şey yerli yerine oturuyor.',
+  'yeni bir şey denemeye hep varsın.',
+  'tarhana çorbası bile seninle bir anlam kazandı.',
+  'şefkatli ellerin birçok insana iyi geliyor; en çok da bana.',
+  'gelecek planlarımızın hepsinde ilk cümle "biz".',
+  'bana her gün yeniden âşık olmam için bir sebep veriyorsun.',
+  'seninle Harry Potter izlemek, büyüden bile güzel olacak.',
+  'ailenle tanışma heyecanını bile seninle paylaşınca hafifliyor.',
+  'en güzel "günaydın"lar senden geliyor.',
+  'senin yanında kendim olabiliyorum.',
+  'sen sensin; daha fazla sebebe gerek yok.',
+  'her gün bu kavanozu açmanı düşünmek bile beni mutlu ediyor.',
+  'kalbim seni ilk gördüğü günden beri aynı hızda atmıyor.',
+  'bu kavanoz bitse de sebeplerim bitmeyecek.',
+];
+/* ===================================================================== */
+
+const $ = id => document.getElementById(id);
+const PREVIEW = new URLSearchParams(location.search).has('hepsi');
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const dayIdx = Math.max(0, Math.round((today - START) / 864e5));   // bugün kaçıncı gün (0'dan)
+const last = Math.min(dayIdx, NOTES.length - 1);                   // bugün açılabilecek en son not
+const finished = dayIdx >= NOTES.length;
+let openedDay = -1; try { openedDay = +(localStorage.getItem('kavanoz_open') ?? -1); } catch (e) {}
+const openedToday = PREVIEW ? false : openedDay === dayIdx;
+const dateOf = i => new Date(START.getTime() + i * 864e5).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' });
+
+// Bitince her gün rastgele (ama gün boyunca aynı) bir not
+const todayNote = finished ? (dayIdx * 37) % NOTES.length : dayIdx;
+
+// Rastgele ama her açılışta aynı görünen kâğıtlar
+let seed = 2610; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const COLORS = ['#ffe3ec', '#ffd9b8', '#d9c8f2', '#c7ead9', '#c9def5', '#f3e6c8', '#f6c6d2'];
+
+function showNote(i, anim) {
+  $('txt').textContent = NOTES[i];
+  $('num').textContent = finished ? `${dateOf(dayIdx)}` : `#${i + 1} · ${dateOf(i)}`;
+  $('note').hidden = false;
+  const p = $('paper'); p.classList.remove('open'); void p.offsetWidth; if (anim) p.classList.add('open');
+  if (finished) $('next').textContent = 'Kavanoz bitti ama sebeplerim bitmedi; her gün yine bir tane 💌';
+  else if (dayIdx >= NOTES.length - 1) $('next').textContent = 'Bu son nottu… ama sebeplerim hiç bitmeyecek 💌';
+  else tick();
+}
+function tick() {
+  const ms = new Date(today.getTime() + 864e5) - new Date();
+  const h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+  $('next').textContent = `Yarınki not ${h ? h + ' saat ' : ''}${m} dakika sonra hazır ⏳`;
+}
+setInterval(() => { if (!$('note').hidden && !finished && dayIdx < NOTES.length - 1) tick(); }, 30000);
+
+function hearts(n) {
+  const r = $('jar').getBoundingClientRect();
+  for (let i = 0; i < n; i++) {
+    const h = document.createElement('div'); h.className = 'heart'; h.textContent = ['❤', '💕', '💖'][i % 3];
+    h.style.left = r.left + r.width / 2 - 10 + 'px'; h.style.top = r.top + r.height * .15 + 'px';
+    h.style.setProperty('--dx', (Math.random() * 200 - 100) + 'px'); h.style.animationDelay = i * 60 + 'ms';
+    document.body.appendChild(h); setTimeout(() => h.remove(), 2000);
+  }
+}
+
+let busy = false, afterOpen = false;
+function draw() {
+  if (busy) return;
+  if (openedToday && !PREVIEW) { showNote(todayNote, true); $('note').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  busy = true;
+  const jar = $('jar'); jar.classList.remove('idle'); jar.classList.add('shake'); $('tapme').hidden = true;
+  setTimeout(() => {
+    const f = document.createElement('div'); f.className = 'flyer'; $('jar').parentNode.appendChild(f);
+    requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('go')));
+    setTimeout(() => f.remove(), 1300);
+    if (!PREVIEW) { try { localStorage.setItem('kavanoz_open', dayIdx); } catch (e) {} }
+    hearts(10);
+    setTimeout(() => {
+      jar.classList.remove('shake');
+      afterOpen = true; refresh(); showNote(todayNote, true);
+      $('note').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      busy = false;
+    }, 650);
+  }, 600);
+}
+function refresh() {
+  const opened = afterOpen || openedToday;
+  // kavanozdaki kâğıtlar: bugünkü de çekildiyse bir eksik
+  const left = finished ? 0 : NOTES.length - (opened ? dayIdx + 1 : dayIdx);
+  const shown = Math.round(Math.min(64, left * .64)), top = 356 - 6 - shown * 3.3;
+  seed = 2610; let s = '';
+  for (let i = 0; i < 64; i++) {
+    const x = 58 + rnd() * 184, y = top + rnd() * (350 - top), r = rnd() * 180 - 90, c = COLORS[Math.floor(rnd() * COLORS.length)];
+    if (i < shown) s += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(0)})"><rect x="-17" y="-8" width="34" height="16" rx="3" fill="${c}" stroke="rgba(61,31,48,.18)"/><path d="M-5 -8 V8" stroke="rgba(61,31,48,.15)"/></g>`;
+  }
+  $('slipsG').innerHTML = s;
+  // koleksiyon
+  const upto = PREVIEW ? NOTES.length - 1 : (opened || finished ? last : last - 1);
+  $('coll').hidden = upto < 0;
+  if (upto >= 0) {
+    $('collC').textContent = PREVIEW ? `Önizleme: ${NOTES.length} notun hepsi` : finished ? `${NOTES.length} notun hepsini çektin 💖` : `${upto + 1} not çektin, kavanozda ${NOTES.length - upto - 1} not kaldı.`;
+    seed = 99; let h = '';
+    for (let i = upto; i >= 0; i--) h += `<button class="slip" data-i="${i}" style="--c:${COLORS[i % COLORS.length]};--r:${(rnd() * 4 - 2).toFixed(1)}deg"><b>#${i + 1} · ${dateOf(i)}</b>${NOTES[i]}</button>`;
+    $('slips').innerHTML = h;
+    $('slips').querySelectorAll('.slip').forEach(b => b.onclick = () => { showNote(+b.dataset.i, true); $('note').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+  }
+  $('sub').textContent = opened && !PREVIEW
+    ? 'Bugünkü notunu çektin. Yarın kavanozda yenisi seni bekliyor 💌'
+    : 'Her gün kavanozdan bir not çekebilirsin. Hepsini bir anda okumak yok Sinemcik 🙈';
+}
+
+$('jar').onclick = draw;
+$('jar').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); draw(); } };
+$('jar').setAttribute('tabindex', '0');
+refresh();
+if (openedToday) showNote(todayNote, false);
+else { $('jar').classList.add('idle'); $('tapme').hidden = false; }
+</script>
+</body>
+</html>

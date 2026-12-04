@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noimageindex">
 <title>Mektup Kutun 💌</title>
+<script src="../ortak/kilit.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
@@ -126,23 +127,23 @@ const LETTERS = [
     'Az kaldı. Bir gün özlemeyeceğiz, çünkü aynı evde olacağız.'] },
   { label: 'Moralin bozukken aç', q: 'Moralin mi bozuk?', yes: 'Evet, biraz 😔', p: [
     'Moralini bozan her neyse, şunu bil: sen düşündüğünden çok daha güçlüsün.',
-    'Şimdi derin bir nefes al. Hocam sensin, nasıl alınacağını benden iyi bilirsin. Sonra beni ara. Çözemesem bile dinlerim; bazen dinlemek de çözümdür.',
+    'Biliyorum, senin moralini düzelten şeyler başka; benim moralimi düzelten tek şey ise seninle konuşmak. O yüzden sana ne iyi gelecekse onu yap, ben bir mesaj uzağındayım. Konuşmak istersen ara; istemezsen sadece "buradayım" yazmam yeter.',
     'Ve unutma: o çok güzel gülüşünü kimse elinden alamaz. Biraz sonra yine güleceksin, ben buna eminim.'] },
   { label: 'Uyuyamadığında aç', q: 'Uyku tutmadı mı?', yes: 'Tutmadı 🌙', p: [
-    'O zaman bir oyun oynayalım: gözlerini kapat ve İstanbul\'daki evimizi düşün.',
-    'Kapıyı aç, ayakkabılarını çıkar. Salonda ben varım, çay demlenmiş, Harry Potter kaldığımız yerden devam ediyor. Hangi filmde kaldığımızı hatırlayana kadar uyumuş olursun.',
-    'Uyuyamazsan bana yaz. Uyanıksam konuşuruz, uyuyorsam sabah ilk iş cevap veririm. İyi geceler Sinemcik.'] },
+    'Zaten telefonu hiç kapatmıyoruz; büyük ihtimalle şu an hattın öbür ucunda ben de varım.',
+    'Gözlerini kapat ve İstanbul\'daki evimizi düşün. Kapıyı aç, ayakkabılarını çıkar. Salonda ben varım, çay demlenmiş, Harry Potter kaldığımız yerden devam ediyor. Hangi filmde kaldığımızı hatırlayana kadar uyumuş olursun.',
+    'Bir gün telefona gerek kalmayacak, yanında uyuyor olacağım. O güne kadar hat açık. İyi geceler Sinemcik.'] },
   { label: 'Bana kızdığında aç', q: 'Bana kızgın mısın?', yes: 'Evet, kızgınım 😤', p: [
     'Kızdın demek. Muhtemelen haklısın; bunu yazılı olarak kabul ediyorum, saklayabilirsin.',
-    'Açık sözlülüğünü bu yüzden seviyorum: kızınca da söylüyorsun, ben de neyi yanlış yaptığımı anlıyorum. Kızgınlığını olduğu gibi söyle, dinleyeceğim.',
-    'Ama söyledikten sonra şunu hatırla: ben senin karşında değil, yanındayım. Her tartışmadan sonra yine biz kalacağız.'] },
+    'Senaryoyu ikimiz de biliyoruz: ben özür dilerim, sen bir süre kızarsın, sonra bana acırsın ve barışırız. Bu mektup o süreyi kısaltmak için var. İşte peşin özrüm: özür dilerim Sinemcik 🥺',
+    'Kızgınlığını olduğu gibi söyle; açık sözlülüğünü bu yüzden seviyorum. Ama sonra şunu hatırla: ben senin karşında değil, yanındayım. Şimdi… bana acıma zamanı geldi mi?'] },
   { label: 'Zor bir günden sonra aç', q: 'Bugün zor bir gün müydü?', yes: 'Çok yoruldum 😮‍💨', p: [
     'Bugün çok yoruldun, biliyorum. Bütün gün başkalarının ağrısıyla ilgilendin, sabırla ve şefkatle.',
     'Şimdi sıra sende: ayakkabılarını çıkar, sıcak bir şey iç, telefonu al ve bana günün en kötü ve en iyi anını anlat.',
     'Bir gün bu akşamları aynı evde, aynı koltukta geçireceğiz. O zaman masaj kuponu her akşam geçerli olacak.'] },
   { label: 'Gülmek istediğinde aç', q: 'Biraz gülmeye mi ihtiyacın var?', yes: 'Evet, güldür beni 😄', p: [
     'Bu zarfın içinde sadece kanıtlanmış gerçekler var:',
-    '1) Dünyanın en güzel kızı şu an bu mektubu okuyor. 2) Onu seven adam asla boş yapmaz. 3) Ciğer dünyanın en güzel yemeğidir. 4) Ahmet tavlada aslında hep yenmeye çok yakındı.',
+    '1) Dünyanın en güzel kızı şu an bu mektubu okuyor. 2) Onu seven adam asla boş yapmaz. 3) Ciğer dünyanın en güzel yemeğidir. 4) Tavlada hep sen kazanıyorsun ama Ahmet her seferinde yenmeye çok yakındı.',
     'Şimdi "Ahmet boş yapıyorsun" dedin, değil mi? Gördün mü, güldün 😄'] },
   { label: 'Kendinden şüphe ettiğinde aç', q: 'Kendini yetersiz mi hissediyorsun?', yes: 'Biraz öyle…', p: [
     'Bazen kendini yeterli hissetmeyebilirsin. O zaman bir de benim gözümden bak.',
@@ -150,15 +151,15 @@ const LETTERS = [
     'Sen olduğun haliyle yeterlisin. Fazlasıyla.'] },
   { label: 'Hasta olduğunda aç', q: 'Hasta mısın Sinemcik?', yes: 'Evet, iyi değilim 🤒', p: [
     'Geçmiş olsun Sinemcik. Bu sefer hasta olan sensin, doktor da benim (diploma yok ama gönül var).',
-    'Reçete: bol su, sıcak çorba, kalın bir battaniye, bir Harry Potter filmi ve günde en az üç kez benimle görüntülü konuşma.',
-    'Yanında olamadığım her hastalıkta içim içimi yiyor. Az kaldı; çorbanı ben yapacağım.'] },
+    'Reçete: bol su, sıcak bir tarhana çorbası, kalın bir battaniye, bir Harry Potter filmi ve günde en az üç kez benimle görüntülü konuşma.',
+    'İyileşince ödülün hazır: et benden. Yanında olamadığım her hastalıkta içim içimi yiyor; az kaldı, tarhanayı ben yapacağım.'] },
   { label: 'Seni neden sevdiğimi merak ettiğinde aç', q: 'Merak mı ettin?', yes: 'Evet, söyle bakalım 🤨', p: [
     'Çünkü açık sözlüsün; ne düşündüğünü hep bilirim. Çünkü gülünce her şey düzeliyor. Çünkü şefkatin bitmiyor, herkese yetiyor.',
     'Çünkü "neden olmasın?" dediğimde gerçekten bir şans verdin. Çünkü 26 Kasım\'da Manisa\'da bana ilk kez "seni seviyorum" dedin ve hayatım ikiye ayrıldı: senden önce ve senden sonra.',
     'Daha uzun bir liste için ömür boyu vaktimiz var.'] },
   { label: 'Ailenle tanışacağımız sabah aç', lock: new Date(2027, 0, 9), p: [
-    'Bugün büyük gün. Ben heyecanlıyım, sen de heyecanlısındır.',
-    'Merak etme, elimden gelenin en iyisini yapacağım ve ailene seni ne kadar sevdiğimi göstereceğim. Bir terslik olursa bana göz kırp, anlarım.',
+    'Bugün büyük gün. Sen de heyecanlısındır, ben de öyleyim. Açık söyleyeyim: en çok babanla tanışmak beni geriyor.',
+    'Ama elini sağlam sıkacağım ve kızına ne kadar değer verdiğimi göstereceğim. Arada bir bana gülümse, o bana yeter. Bir terslik olursa göz kırp, anlarım.',
     'Ne olursa olsun, bugün bitince yine biz olacağız. Hem yarın senin doğum günün 🎂'] },
   { label: 'Nişandan önceki gece aç', lock: new Date(2027, 4, 28), p: [
     'Yarın nişanlanıyoruz. 26 Nisan\'da bir reels\'le başlayan hikaye yarın parmağına takılacak bir yüzükle devam ediyor.',
