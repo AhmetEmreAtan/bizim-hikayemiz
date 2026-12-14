@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<title>Ahmet Dövmece 🥊</title>
+<script src="../ortak/kilit.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+  html,body{margin:0;height:100%}
+  body{font-family:Nunito,"Segoe UI",system-ui,sans-serif;color:#fff;overflow:hidden;touch-action:manipulation;
+    background:linear-gradient(165deg,#0f3b2e 0%,#17573f 60%,#1d6b4b 100%);display:flex;flex-direction:column}
+  button{font:inherit;color:inherit;cursor:pointer}
+  [hidden]{display:none!important}
+
+  header{flex:none;display:flex;align-items:center;gap:10px;padding:10px 12px 6px;max-width:760px;width:100%;margin:0 auto}
+  .home{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:#fff;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
+  h1{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.04em;font-size:clamp(28px,7vw,40px);line-height:1;margin:0;
+    color:#ffe14d;text-shadow:2px 2px 0 #b3261e,4px 4px 0 rgba(0,0,0,.35)}
+  .count{margin-left:auto;text-align:right;font-size:12px;color:#cdebd9;line-height:1.2}
+  .count b{display:block;font-size:18px;color:#fff}
+
+  .meter{flex:none;max-width:760px;width:100%;margin:0 auto;padding:0 12px 8px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800}
+  .meter .face{font-size:24px;width:30px;text-align:center}
+  .bar{flex:1;height:14px;border-radius:999px;background:rgba(0,0,0,.3);overflow:hidden;border:2px solid rgba(255,255,255,.25)}
+  .bar i{display:block;height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#ffb020,#ff3b30);transition:width .35s}
+  .meter .lbl{min-width:84px;text-align:right;color:#ffe7c2}
+
+  .game{flex:1;min-height:0;max-width:760px;width:100%;margin:0 auto;display:flex;gap:8px;padding:0 10px 12px}
+  .tools{flex:none;display:flex;flex-direction:column;justify-content:center;gap:22px}
+  .tool{width:60px;height:60px;border-radius:50%;border:3px solid #0d2e23;background:#2e8a63;font-size:30px;line-height:1;display:grid;place-items:center;
+    box-shadow:0 4px 0 #0d2e23,inset 0 -4px 0 rgba(0,0,0,.18);position:relative;transition:transform .12s, background .12s}
+  .tool small{position:absolute;bottom:-15px;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:800;color:#d9f2e4;white-space:nowrap}
+  .tool.on{background:#ffe14d;transform:scale(1.08);box-shadow:0 4px 0 #8a6d00,0 0 0 4px rgba(255,225,77,.35)}
+  .tool.on small{color:#ffe14d}
+  .tool.kiss{background:#ff7aa2}
+  .tool.kiss.on{background:#ffd1df}
+
+  .stage{flex:1;min-width:0;position:relative;border-radius:26px;overflow:hidden;border:4px solid #0d2e23;box-shadow:0 10px 30px rgba(0,0,0,.35);
+    background:radial-gradient(circle at 50% 45%,#6fd39b 0%,#3fb27a 45%,#2b8f60 100%);cursor:crosshair;touch-action:none;container-type:size}
+  .rays{position:absolute;left:50%;top:45%;width:220%;aspect-ratio:1;transform:translate(-50%,-50%);opacity:.18;pointer-events:none;
+    background:repeating-conic-gradient(#fff 0 8deg, transparent 8deg 22deg);animation:spin 40s linear infinite;
+    -webkit-mask:radial-gradient(circle,#000 25%,transparent 70%);mask:radial-gradient(circle,#000 25%,transparent 70%)}
+  @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+  .floor{position:absolute;left:0;right:0;bottom:0;height:11%;background:rgba(0,0,0,.14)}
+
+  .ahmet{position:absolute;left:50%;bottom:min(7cqh,calc(100cqh - min(94cqw,64cqh)*1.4667 - 2cqh));width:min(94cqw,64cqh);aspect-ratio:300/440;transform:translateX(-50%);transform-origin:50% 100%}
+  .ahmet.idle{animation:sway 3.4s ease-in-out infinite}
+  @keyframes sway{50%{transform:translateX(-50%) rotate(1.2deg)}}
+  .body{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .head{position:absolute;left:23%;top:1%;width:54%;transform-origin:50% 88%;z-index:2}
+  .head img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
+  .head .tint{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 60%,rgba(255,40,40,.9),rgba(255,40,40,0) 70%);opacity:0;mix-blend-mode:multiply;transition:opacity .4s;
+    -webkit-mask:url(yuz.png) center/100% 100%;mask:url(yuz.png) center/100% 100%}
+  .mark{position:absolute;pointer-events:none;border-radius:50%;mix-blend-mode:multiply;transform:translate(-50%,-50%) rotate(var(--r));animation:markfade var(--d,5s) ease-in forwards}
+  .mark.slap{width:34%;height:24%;background:radial-gradient(ellipse,rgba(255,30,40,.7),rgba(255,30,40,0) 70%)}
+  .mark.slip{width:42%;height:12%;border-radius:40%;background:radial-gradient(ellipse,rgba(230,20,40,.75),rgba(230,20,40,0) 72%)}
+  .mark.bruise{width:24%;height:20%;background:radial-gradient(circle,rgba(110,40,140,.6),rgba(110,40,140,0) 70%)}
+  .mark.lips{mix-blend-mode:normal;font-size:clamp(18px,5vw,28px);width:auto;height:auto;border-radius:0}
+  @keyframes markfade{0%{opacity:0}8%{opacity:1}70%{opacity:1}100%{opacity:0}}
+  .band{position:absolute;font-size:clamp(20px,6vw,34px);transform:translate(-50%,-50%) rotate(var(--r));pointer-events:none;animation:pop .3s cubic-bezier(.3,1.7,.5,1)}
+  @keyframes pop{from{transform:translate(-50%,-50%) rotate(var(--r)) scale(0)}}
+  .stars{position:absolute;left:50%;top:6%;width:70%;height:22%;transform:translateX(-50%);pointer-events:none;z-index:3}
+  .stars span{position:absolute;font-size:clamp(16px,4.5vw,24px);animation:orbit 1.1s linear infinite;left:50%;top:50%}
+  @keyframes orbit{from{transform:rotate(0) translateX(140%) rotate(0)}to{transform:rotate(360deg) translateX(140%) rotate(-360deg)}}
+
+  .fx{position:absolute;pointer-events:none;z-index:5;font-size:clamp(46px,13vw,72px);line-height:1;transform:translate(-50%,-50%)}
+  .boom{position:absolute;pointer-events:none;z-index:6;font-family:Bangers,Impact,sans-serif;font-size:clamp(26px,8vw,42px);color:#ffe14d;letter-spacing:.04em;
+    -webkit-text-stroke:2px #b3261e;text-shadow:3px 3px 0 #b3261e;transform:translate(-50%,-50%) rotate(var(--r));animation:boom .7s ease-out forwards}
+  @keyframes boom{0%{transform:translate(-50%,-50%) rotate(var(--r)) scale(.3);opacity:1}25%{transform:translate(-50%,-50%) rotate(var(--r)) scale(1.15)}100%{transform:translate(-50%,-90%) rotate(var(--r)) scale(1);opacity:0}}
+  .heart{position:absolute;pointer-events:none;z-index:6;font-size:26px;animation:rise 1.4s ease-out forwards}
+  @keyframes rise{to{transform:translate(var(--dx),-140px) scale(.6);opacity:0}}
+
+  .bubble{position:absolute;left:50%;top:4%;max-width:58%;z-index:7;background:#fff;color:#222;border:3px solid #111;border-radius:18px;padding:8px 11px;
+    font-weight:800;font-size:clamp(13px,3.6vw,16px);line-height:1.2;box-shadow:3px 3px 0 rgba(0,0,0,.3);transform-origin:0 100%;animation:pop2 .2s ease-out}
+  .bubble::after{content:"";position:absolute;left:12px;bottom:-14px;border:8px solid transparent;border-top:12px solid #111;border-left-width:4px}
+  @keyframes pop2{from{transform:scale(.4);opacity:0}}
+  .cursor{position:fixed;left:0;top:0;z-index:20;pointer-events:none;font-size:40px;line-height:1;transform:translate(-30%,-60%) rotate(-25deg);opacity:0;transition:opacity .15s}
+  .tip{position:absolute;left:50%;bottom:1.2%;transform:translateX(-50%);z-index:4;font-weight:800;font-size:13px;background:rgba(0,0,0,.35);padding:6px 12px;border-radius:999px;white-space:nowrap;pointer-events:none}
+
+  .veil{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:rgba(6,30,22,.82);backdrop-filter:blur(4px);animation:fade .25s}
+  @keyframes fade{from{opacity:0}}
+  .end{width:min(360px,100%);text-align:center}
+  .end .big{font-size:60px;line-height:1}
+  .end h2{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.04em;font-size:42px;margin:6px 0 4px;color:#ffe14d;text-shadow:2px 2px 0 #b3261e}
+  .end p{margin:0 0 6px;color:#d9f2e4}
+  .end .say{background:#fff;color:#222;border-radius:16px;padding:10px 12px;font-weight:800;margin:14px 0 16px;border:3px solid #111}
+  .btn{display:block;width:100%;border:0;border-radius:999px;padding:13px;font-weight:800;font-size:16px;color:#fff;margin-top:8px;background:linear-gradient(135deg,#ff4d6d,#ff8fb3);box-shadow:0 8px 20px rgba(255,77,109,.3)}
+  .btn.sec{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);box-shadow:none}
+
+  @media (max-width:420px){ .tool{width:52px;height:52px;font-size:26px} .tools{gap:20px} }
+  @media (max-height:640px){ .tool{width:46px;height:46px;font-size:23px} .tool small{display:none} .tools{gap:6px} }
+  @media (prefers-reduced-motion:reduce){ .rays,.ahmet.idle{animation:none} }
+</style>
+</head>
+<body>
+<header>
+  <a class="home" href="../" aria-label="Ana ekran">⌂</a>
+  <h1>AHMET DÖVMECE</h1>
+  <div class="count"><b id="total">0</b>toplam darbe</div>
+</header>
+<div class="meter">
+  <span class="face" id="mFace">😤</span>
+  <div class="bar"><i id="mBar"></i></div>
+  <span class="lbl" id="mLbl">Sinir: %100</span>
+</div>
+<div class="game">
+  <aside class="tools" id="tools"></aside>
+  <div class="stage" id="stage">
+    <div class="rays"></div>
+    <div class="floor"></div>
+    <div class="ahmet idle" id="ahmet">
+      <svg class="body" id="body" viewBox="0 0 300 440" aria-hidden="true">
+        <!-- kollar -->
+        <g stroke-linecap="round" fill="none">
+          <path d="M70 262 Q42 320 48 398" stroke="#2a1d1d" stroke-width="44"/>
+          <path d="M230 262 Q258 320 252 398" stroke="#2a1d1d" stroke-width="44"/>
+          <path d="M70 262 Q42 320 48 398" stroke="#e9e1d6" stroke-width="36"/>
+          <path d="M230 262 Q258 320 252 398" stroke="#e9e1d6" stroke-width="36"/>
+        </g>
+        <!-- eller -->
+        <g fill="#f2c4a4" stroke="#2a1d1d" stroke-width="4">
+          <ellipse cx="49" cy="412" rx="19" ry="21"/>
+          <ellipse cx="251" cy="412" rx="19" ry="21"/>
+        </g>
+        <!-- boyun -->
+        <path d="M128 175 L128 240 L172 240 L172 175 Z" fill="#e8b393" stroke="#2a1d1d" stroke-width="4"/>
+        <!-- gövde (sweatshirt) -->
+        <path d="M150 232 C108 232 78 240 64 258 C52 276 58 330 62 446 L238 446 C242 330 248 276 236 258 C222 240 192 232 150 232 Z"
+          fill="#e9e1d6" stroke="#2a1d1d" stroke-width="5"/>
+        <path d="M84 300 Q88 360 86 446 M216 300 Q212 360 214 446" stroke="#cfc4b6" stroke-width="4" fill="none"/>
+        <!-- yaka -->
+        <path d="M114 238 Q150 262 186 238" fill="none" stroke="#2a1d1d" stroke-width="5"/>
+        <path d="M118 236 Q150 254 182 236" fill="none" stroke="#d6cbbd" stroke-width="6"/>
+        <!-- kalp -->
+        <path d="M150 330 c-6 -12 -24 -10 -24 4 c0 12 16 20 24 28 c8 -8 24 -16 24 -28 c0 -14 -18 -16 -24 -4 z" fill="#ff4d6d" stroke="#2a1d1d" stroke-width="3"/>
+      </svg>
+      <div class="head" id="head">
+        <img src="yuz.png" alt="Ahmet" id="face">
+        <div class="tint" id="tint"></div>
+        <div id="marks"></div>
+      </div>
+    </div>
+    <div class="tip" id="tip">Soldan bir şey seç, Ahmet'e dokun 😈</div>
+    <div class="bubble" id="bubble" hidden></div>
+  </div>
+</div>
+<div class="cursor" id="cursor"></div>
+
+<div class="veil" id="end" hidden>
+  <div class="end">
+    <div class="big">🥊💕</div>
+    <h2>SİNİRİN GEÇTİ!</h2>
+    <p id="endP"></p>
+    <div class="say">Ahmet: "Şimdi… bana acıma zamanı geldi mi? 🥺"</div>
+    <button class="btn" id="forgive">Acıdım, barıştık 🤗</button>
+    <button class="btn sec" id="more">Biraz daha döveyim 😈</button>
+  </div>
+</div>
+
+<script>
+/* ============================ ARAÇLAR ============================
+   p: sinirden ne kadar götürdüğü, lines: Ahmet'in tepkileri */
+const TOOLS = [
+  { k: 'tokat', e: '👋', t: 'Tokat', p: 6, boom: ['ŞAK!', 'ŞLAK!', 'PAT!'], mark: 'slap',
+    lines: ['Ay!', 'Tamam haklısın!', 'Boş yapmıyordum ama!', 'Bu neydi şimdi?', 'Özür dilerim Sinemcik 🥺', 'Yanağım!'] },
+  { k: 'yumruk', e: '🤜', t: 'Yumruk', p: 9, boom: ['POW!', 'GÜM!', 'BAM!'], mark: 'bruise',
+    lines: ['Uff!', 'Askerde bile böyle dayak yemedim!', 'Hocam bu fizyoterapi mi?', 'Tavlada yenmen yetmedi mi?', 'Tamam pes!'] },
+  { k: 'terlik', e: '👡', t: 'Terlik', p: 7, boom: ['ŞAP!', 'FLAP!', 'ŞLAP!'], mark: 'slip',
+    lines: ['Terlik isabeti %100!', 'Ayy tam ense!', 'Bu terlik nereden çıktı?', 'Anne terliği gibi!'] },
+  { k: 'tava', e: '🍳', t: 'Tava', p: 14, boom: ['BONG!', 'DONG!', 'TANG!'], mark: 'bruise', stars: true,
+    lines: ['Yıldızlar görüyorum ⭐', 'Tarhanayı bu tavada mı yapacağız?', 'Kafam çınlıyor…', 'Ben kimim, neredeyim?'] },
+  { k: 'gidik', e: '👆', t: 'Gıdıkla', p: 4, boom: ['Kıkır!', 'Hıhı!'], tickle: true,
+    lines: ['Hahaha dur!', 'Gıdıklanmıyorum… hahaha!', 'Tamam tamam pes!', 'Hihihi oraya değil!'] },
+  { k: 'opucuk', e: '💋', t: 'Barış', p: 0, kiss: true,
+    lines: ['😳', 'İşte bunu hak ettim', 'Barıştık mı?', 'Bir tane daha?', 'Bütün acım geçti 🥰'] },
+];
+const IDLE = ['Hadi ama, bu kadar mı?', 'Ben bir şey yapmadım ki 😇', 'Boş yapmıyorum, gerçekten!', 'Sinirin geçti mi?', 'Ciğer ısmarlasam affeder misin?'];
+/* ================================================================= */
+
+const $ = id => document.getElementById(id);
+const stage = $('stage'), ahmet = $('ahmet'), head = $('head'), marks = $('marks');
+let tool = TOOLS[0], anger = 100, session = 0, heat = 0, lastHit = 0, bands = [];
+let total = 0; try { total = +localStorage.getItem('dovmece_total') || 0; } catch (e) {}
+$('total').textContent = total.toLocaleString('tr-TR');
+
+/* ---------- araç butonları ---------- */
+$('tools').innerHTML = TOOLS.map((t, i) => `<button class="tool ${t.kiss ? 'kiss' : ''} ${i === 0 ? 'on' : ''}" data-i="${i}" aria-label="${t.t}">${t.e}<small>${t.t}</small></button>`).join('');
+$('tools').querySelectorAll('.tool').forEach(b => b.onclick = () => pick(+b.dataset.i));
+function pick(i) {
+  tool = TOOLS[i];
+  $('tools').querySelectorAll('.tool').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+  $('cursor').textContent = tool.e;
+}
+addEventListener('keydown', e => { const n = +e.key; if (n >= 1 && n <= TOOLS.length) pick(n - 1); });
+pick(0);
+
+/* ---------- masaüstünde araç imleci ---------- */
+const fine = matchMedia('(pointer:fine)').matches;
+if (fine) {
+  stage.style.cursor = 'none';
+  stage.addEventListener('pointermove', e => { const c = $('cursor'); c.style.left = e.clientX + 'px'; c.style.top = e.clientY + 'px'; c.style.opacity = 1; });
+  stage.addEventListener('pointerleave', () => $('cursor').style.opacity = 0);
+}
+
+/* ---------- ses (WebAudio ile üretiliyor, dosya yok) ---------- */
+let AC = null;
+const ac = () => { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (AC && AC.state === 'suspended') AC.resume(); return AC; };
+function noise(dur, f1, f2, q, vol) {
+  const a = ac(); if (!a) return; const t = a.currentTime;
+  const buf = a.createBuffer(1, Math.floor(a.sampleRate * dur), a.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+  const s = a.createBufferSource(); s.buffer = buf;
+  const f = a.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = q; f.frequency.setValueAtTime(f1, t); f.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  const g = a.createGain(); g.gain.value = vol;
+  s.connect(f).connect(g).connect(a.destination); s.start();
+}
+function tone(type, f1, f2, dur, vol, delay = 0) {
+  const a = ac(); if (!a) return; const t = a.currentTime + delay;
+  const o = a.createOscillator(), g = a.createGain(); o.type = type;
+  o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .02);
+}
+const SFX = {
+  tokat: () => { noise(.16, 2600, 900, .8, 1.6); tone('sine', 220, 120, .08, .25); },
+  yumruk: () => { tone('sine', 140, 38, .28, .9); noise(.12, 900, 200, .7, .9); },
+  terlik: () => { noise(.12, 1800, 600, 1.2, 1.4); noise(.08, 3500, 2500, 2, .4); },
+  tava: () => { [523, 1046, 1568, 2350, 3120].forEach((f, i) => tone('sine', f, f * .995, 1.4 - i * .2, .22 / (i + 1))); tone('triangle', 180, 90, .15, .5); },
+  gidik: () => { for (let i = 0; i < 4; i++) tone('square', 900 + i * 180, 1300 + i * 180, .06, .05, i * .07); },
+  opucuk: () => { tone('sine', 500, 1600, .12, .25); noise(.05, 3000, 2000, 3, .3); },
+};
+
+/* ---------- vuruş ---------- */
+let bubbleT = 0, idleT = 0;
+function say(txt, ms = 1600) {
+  const b = $('bubble'); b.textContent = txt; b.hidden = false;
+  // baloncuk kafanın sağ üstünde dursun
+  const sr = stage.getBoundingClientRect(), hr = head.getBoundingClientRect();
+  const left = Math.min(hr.left - sr.left + hr.width * .62, sr.width - b.offsetWidth - 8);
+  const top = Math.max(6, hr.top - sr.top - b.offsetHeight + hr.height * .12);
+  b.style.left = Math.max(6, left) + 'px'; b.style.top = top + 'px';
+  b.style.animation = 'none'; void b.offsetWidth; b.style.animation = '';
+  clearTimeout(bubbleT); bubbleT = setTimeout(() => b.hidden = true, ms);
+}
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+
+stage.addEventListener('pointerdown', e => {
+  if (e.button > 0) return;
+  ac();
+  const sr = stage.getBoundingClientRect();
+  const x = e.clientX - sr.left, y = e.clientY - sr.top;
+  const hr = head.getBoundingClientRect(), br = ahmet.getBoundingClientRect();
+  const onHead = e.clientX > hr.left && e.clientX < hr.right && e.clientY > hr.top && e.clientY < hr.bottom;
+  const onBody = !onHead && e.clientX > br.left + br.width * .12 && e.clientX < br.right - br.width * .12 && e.clientY > hr.bottom - 10;
+  const T = tool;   // vuruş başladığı andaki araç
+  swing(T, x, y, () => {
+    if (!onHead && !onBody) { miss(x, y); return; }
+    hit(T, onHead, e.clientX, e.clientY, x, y, hr);
+  });
+});
+
+function swing(T, x, y, impact) {
+  const fx = document.createElement('div'); fx.className = 'fx'; fx.textContent = T.e;
+  fx.style.left = x + 'px'; fx.style.top = y + 'px'; stage.appendChild(fx);
+  const from = T.kiss ? 'translate(-50%,-50%) scale(.4)' : T.tickle ? 'translate(-50%,-50%) rotate(-20deg)' : 'translate(10%,-90%) rotate(-70deg)';
+  const to = T.kiss ? 'translate(-50%,-50%) scale(1.2)' : T.tickle ? 'translate(-50%,-50%) rotate(20deg)' : 'translate(-50%,-50%) rotate(15deg)';
+  const a = fx.animate([{ transform: from, opacity: .9 }, { transform: to, opacity: 1, offset: .6 }, { transform: to, opacity: 0 }],
+    { duration: T.tickle ? 420 : 300, easing: 'ease-in' });
+  setTimeout(impact, T.tickle ? 120 : 170);
+  a.onfinish = () => fx.remove();
+}
+
+function miss(x, y) {
+  boom(x, y, rnd(['VUŞ!', 'ISKA!']));
+  if (Math.random() < .5) say(rnd(['Iska! 😝', 'Kaçtım!', 'Nişan alamıyorsun ki!']), 1100);
+  ahmet.animate([{ transform: 'translateX(-50%)' }, { transform: `translateX(calc(-50% + ${x < stage.clientWidth / 2 ? 18 : -18}px))` }, { transform: 'translateX(-50%)' }], { duration: 380, easing: 'ease-out' });
+}
+
+function boom(x, y, txt) {
+  const b = document.createElement('div'); b.className = 'boom'; b.textContent = txt;
+  b.style.left = x + 'px'; b.style.top = y + 'px'; b.style.setProperty('--r', (Math.random() * 30 - 15) + 'deg');
+  stage.appendChild(b); setTimeout(() => b.remove(), 800);
+}
+
+function hit(T, onHead, cx, cy, x, y, hr) {
+  clearTimeout(idleT); idleT = setTimeout(idleTalk, 6000);
+  $('tip').hidden = true;
+  (SFX[T.k] || (() => {}))();
+  const dir = cx < hr.left + hr.width / 2 ? 1 : -1;   // vurulan taraftan öbür tarafa savrulur
+
+  if (T.kiss) { kiss(T, cx, cy, x, y, hr, onHead); return; }
+  if (navigator.vibrate) navigator.vibrate(T.k === 'tava' ? 60 : 25);
+  boom(x, y, rnd(T.boom));
+
+  if (T.tickle) {
+    ahmet.animate([0, 1, 2, 3, 4, 5, 6].map(i => ({ transform: `translateX(calc(-50% + ${i % 2 ? 6 : -6}px)) rotate(${i % 2 ? 2 : -2}deg)` })).concat([{ transform: 'translateX(-50%)' }]), { duration: 500 });
+  } else if (onHead) {
+    const k = T.k === 'tava';
+    head.animate([
+      { transform: 'none' },
+      { transform: k ? 'scale(1.14,.78)' : `rotate(${dir * (T.k === 'yumruk' ? 26 : 18)}deg) translateX(${dir * 12}px)` },
+      { transform: k ? 'scale(.94,1.06)' : `rotate(${-dir * 7}deg)` },
+      { transform: 'none' }], { duration: k ? 650 : 520, easing: 'ease-out' });
+    if (T.mark) addMark(T.mark, (cx - hr.left) / hr.width, (cy - hr.top) / hr.height);
+    if (T.stars) stars();
+  } else {
+    ahmet.animate([{ transform: 'translateX(-50%)' }, { transform: `translateX(calc(-50% + ${dir * 16}px)) rotate(${dir * 4}deg)` }, { transform: 'translateX(-50%)' }], { duration: 420, easing: 'ease-out' });
+  }
+
+  // kızarıklık birikir, zamanla geçer
+  heat = Math.min(1, heat + (T.tickle ? .02 : .09)); $('tint').style.opacity = (heat * .55).toFixed(2);
+  session++; total++; lastHit = Date.now();
+  try { localStorage.setItem('dovmece_total', total); } catch (e) {}
+  $('total').textContent = total.toLocaleString('tr-TR');
+  if ([12, 30, 55].includes(session)) bandage();
+  if (Math.random() < .75) say(rnd(T.lines), 1500);
+  setAnger(anger - T.p);
+}
+
+function kiss(T, cx, cy, x, y, hr, onHead) {
+  for (let i = 0; i < 7; i++) {
+    const h = document.createElement('div'); h.className = 'heart'; h.textContent = rnd(['❤', '💕', '💖']);
+    h.style.left = x - 12 + 'px'; h.style.top = y - 12 + 'px'; h.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
+    h.style.animationDelay = i * 60 + 'ms'; stage.appendChild(h); setTimeout(() => h.remove(), 1700);
+  }
+  if (onHead) addMark('lips', (cx - hr.left) / hr.width, (cy - hr.top) / hr.height);
+  head.animate([{ transform: 'none' }, { transform: 'scale(1.06) rotate(-3deg)' }, { transform: 'none' }], { duration: 500 });
+  heat = Math.max(0, heat - .35); $('tint').style.opacity = (heat * .55).toFixed(2);
+  const b = bands.pop(); if (b) b.remove();
+  say(rnd(T.lines), 1500);
+  setAnger(anger - 3);
+}
+
+function addMark(type, fx, fy) {
+  const m = document.createElement('span'); m.className = 'mark ' + type;
+  if (type === 'lips') m.textContent = '💋';
+  m.style.left = (fx * 100).toFixed(1) + '%'; m.style.top = (fy * 100).toFixed(1) + '%';
+  m.style.setProperty('--r', (Math.random() * 60 - 30) + 'deg');
+  m.style.setProperty('--d', type === 'bruise' ? '9s' : type === 'lips' ? '7s' : '5s');
+  marks.appendChild(m); setTimeout(() => m.remove(), 9500);
+}
+function bandage() {
+  const spots = [[30, 30], [72, 58], [45, 82]];
+  const [l, t] = spots[bands.length % spots.length];
+  const b = document.createElement('span'); b.className = 'band'; b.textContent = '🩹';
+  b.style.left = l + '%'; b.style.top = t + '%'; b.style.setProperty('--r', (Math.random() * 60 - 30) + 'deg');
+  marks.appendChild(b); bands.push(b);
+  say(rnd(['Yara bandı lazım!', 'Hemşire! Ay pardon, fizyoterapist!', 'Bu iz kalacak…']), 1600);
+}
+function stars() {
+  const s = document.createElement('div'); s.className = 'stars';
+  s.innerHTML = ['⭐', '💫', '⭐'].map((c, i) => `<span style="animation-delay:-${i * .37}s">${c}</span>`).join('');
+  head.appendChild(s); setTimeout(() => s.remove(), 1800);
+}
+setInterval(() => { if (heat > 0 && Date.now() - lastHit > 1500) { heat = Math.max(0, heat - .04); $('tint').style.opacity = (heat * .55).toFixed(2); } }, 400);
+function idleTalk() { if ($('end').hidden) say(rnd(IDLE), 2200); idleT = setTimeout(idleTalk, 9000); }
+
+/* ---------- sinir ölçeri ---------- */
+function setAnger(v) {
+  anger = Math.max(0, Math.min(100, v));
+  $('mBar').style.width = anger + '%';
+  $('mLbl').textContent = `Sinir: %${Math.round(anger)}`;
+  $('mFace').textContent = anger > 75 ? '😤' : anger > 50 ? '😠' : anger > 25 ? '😒' : anger > 0 ? '🙂' : '🥰';
+  if (anger <= 0 && $('end').hidden) setTimeout(finish, 600);
+}
+function finish() {
+  $('endP').textContent = `Bu turda ${session} darbe. Toplamda Ahmet ${total.toLocaleString('tr-TR')} kez dövüldü.`;
+  $('end').hidden = false;
+  tone('sine', 660, 660, .15, .2); tone('sine', 880, 880, .25, .2, .15);
+}
+$('forgive').onclick = () => {
+  $('end').hidden = true;
+  marks.innerHTML = ''; bands = []; heat = 0; $('tint').style.opacity = 0; session = 0;
+  setAnger(100);   // önce doldur: öpücük sinirden düşünce bitiş ekranı tekrar açılmasın
+  pick(TOOLS.length - 1);
+  const r = head.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+  kiss(tool, r.left + r.width / 2, r.top + r.height * .6, r.left - sr.left + r.width / 2, r.top - sr.top + r.height * .6, r, false);
+  say('Seni seviyorum Sinemcik ❤', 2600);
+  clearTimeout(idleT); idleT = setTimeout(idleTalk, 9000);   // bu cümlenin üstüne başka laf gelmesin
+  setAnger(100); pick(0);
+};
+$('more').onclick = () => { $('end').hidden = true; setAnger(50); say('Ama barışmıştık?! 😱', 1800); };
+
+setAnger(100);
+idleT = setTimeout(idleTalk, 5000);
+</script>
+</body>
+</html>
